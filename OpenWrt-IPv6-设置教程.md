@@ -7,7 +7,7 @@
 强烈建议使用三大运行商通告的 DNS，不论是解析速度还是结果的科学性，都不是第三方 DNS 可以比拟的。  
 且运行商 DNS 只用于解析中国大陆域名，不存在污染问题，没必要折腾 DNS 插件去搞所谓的优选。   
 ## 关于 IPv6  
-现在三大运行商的家宽基本都提供 IPv6 地址，首先确定你的宽带能够获得 IPv6-PD 地址才能适用本教程。如果不能的话，请寻求其他的解决方案。  
+现在三大运行商的家宽基本都提供 IPv6 地址，首先确定你的宽带能够获得 IPv6-PD 地址才能适用本教程。如果不能的话，暂时请寻求其他的解决方案。日后我会更新无 PD 地址的设置方案。  
 
 # IPv6 设置教程  
 由于 OpenWrt 和 Lean's Lede 的设置界面不同，两种固件都提供了相应的截图，请根据你的设置界面在下方教程中找对应的设置。  
@@ -15,15 +15,49 @@
 ## OpenWrt  
 本人使用的是 ImmortalWrt 的 SNAPSHOT 版本，OpenWrt 设置同理  
 
-### WAN 口设置  
+### 1. Dnsmasq 设置  
+关闭 Dnsmasq 的“过滤 IPv6 AAAA 记录”功能。如果不关闭此项，Dnsmasq 解析的地址中不会返回 IPv6 地址，也就无法访问 IPv6 网站。  
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-7.png)  
+
+### 2. WAN 口设置 IPv6 地址  
 不需要新建 WAN6，已有的 WAN6 接口要删除。  
 然后直接在 WAN 口的高级设置中，开启 IPv6 的选项，并勾选使用运行商通告的 DNS。  
 注意 IPv6 分配长度设为禁用。委托 IPv6 前缀勾选(不勾的话 lan 是没有 IPv6 地址的)。下面的 IPv6 首选项不要填，填了会获取不到地址的。  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-1.png)  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-2.png)  
 在 WAN 接口的 DHCP 中检查设置，确保 DHCP > IPv6 设置已经关闭  
-![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-3.png)  
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-3.png)    
 保存并应用设置后，你的接口界面中应该会出现一个虚拟的 wan_6接口。注意此接口是无法编辑设置的。    
-![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/wan.png)  
-注意红框中的 IPv6-PD 地址，获取到了这个地址才能进行下一步操作。 
-如果你没有 PD 地址，说明你的 PD 地址被上一级路由占用了，或者干脆你的运行商没给。如果是前者，不适用本教程。如果是后者，直接打你光猫上的电话联系运维师傅（不要打10000号等电话，浪费时间），和运维师傅确认宽带是否能提供 IPv6-PD 地址。 
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/wan.png)   
+注意红框中的 IPv6-PD 地址，获取到了这个地址才能进行下一步操作。   
+如果你没有 PD 地址，说明你的 PD 地址被上一级路由占用了，或者干脆你的运行商没给。  
+如果是前者，不适用本教程。如果是后者，直接打你光猫上的电话联系运维师傅（不要打10000号等电话，浪费时间），和运维师傅确认宽带是否能提供 IPv6-PD 地址。   
+
+### 3. LAN 口设置下发 IPv6 地址  
+完成 WAN 设置后，接着进行 LAN 设置。如果你没有二级路由的话，不要勾选“委托 IPv6 前缀”  
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-4.png)  
+接着设置 LAN 口的 IPv6 DHCP 服务，让局域网设备可以取得 IPv6 地址。   
+需要说明的是，IPv6 有两种获取 IP 的方式  
+1. SLAAC（无状态）：IP 由局域网设备自身完全随机生成。  
+2. DHCPv6（有状态）：IP 由路由器统一管理。  
+图中为 DHCPv6 的设置，如果你需要启用 SLACC 功能，勾选 SLACC 即可，建议开启 SLACC 功能    
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-5.png)    
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-6.png)    
+如此设置之后，局域网内的设备将获取 OpenWrt 分配的 IPv6 地址（如果启用了 SLACC 则为随机生成的地址）以及 DNS 服务器地址，DNS 服务器地址通常为 OpenWrt 自身的局域网 IPv6 地址。  
+
+### 4. 测试  
+访问 IPv6 测试网站来验证设置是否正确：  
+[https://testipv6.cn/](https://testipv6.cn/)  
+正常情况下，会取得全部通过的结果  
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/ipv6test.png)  
+
+至此，OpenWrt 的 IPv6 功能设置完毕。  
+
+### 关于本地的 IPv6 DNS  
+需要说明一点，能否解析 IPv6 的 AAAA 地址并不取决于服务器自身是否有 IPv6 地址。比如当你的 OpenWrt 的上游 DNS 服务器提供 AAAA 记录解析时，你的 OpenWrt 的 Dnsmasq 就可以提供 IPv6 网站的解析服务。  
+也就是说，当 OpenWrt 作为你的 DNS 服务器时，只要你的局域网设备获得了 IPv6 地址并且可以正常访问 IPv6 网络，即使局域网设备只取得了 IPv4 的 DNS 地址（比如 192.168.1.1），仍然可以通过 IPv4 的 DNS（192.168.1.1）去解析获得 AAAA 记录从而正常访问 IPv6 网站。  
+在我实际使用的过程中，Win11 就会偶尔出现可以 ping 通 OpenWrt 的 IPv4 局域网地址（192.168.1.1）但是无法 ping 通 OpenWrt 的 IPv6 局域网地址（fda6:xxxx:xxxx::1）的情况，此时只要取消“本地 IPv6 DNS 服务器”勾选，并在“RA 标记”中取消“其他配置”的勾选，即让 OpenWrt 分配给 Win11 的 IPv6 DNS 地址为空，从而强迫系统以 IPv4 DNS（192.168.1.1）来解析 IPv6 网站的域名来正常进行访问。  
+
+有点拗口是不是，那么无脑按照图中内容设置即可。  
+
+## Lean's LEDE 设置教程  
