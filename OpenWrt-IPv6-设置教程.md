@@ -38,9 +38,11 @@
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-4.png)  
 接着设置 LAN 口的 IPv6 DHCP 服务，让局域网设备可以取得 IPv6 地址。  
 需要说明的是，IPv6 有两种获取 IP 的方式  
-1. SLAAC（无状态）：IP 由局域网设备自身完全随机生成。  
-2. DHCPv6（有状态）：IP 由路由器统一管理。  
-图中为 DHCPv6 的设置，如果你需要启用 SLACC 功能，勾选 SLACC 即可，建议开启 SLACC 功能  
+1、SLAAC（无状态）：IP 由局域网设备自身完全随机生成。  
+2、DHCPv6（有状态）：IP 由 OpenWrt 统一管理。  
+图中为 DHCPv6 的设置，如果你需要启用 SLACC 功能，勾选 SLACC 即可。  
+如果你需要局域网设备的 IPv6 地址整齐划一以及设置固定 IP 便于管理，那么请不要勾选 SLACC，在 Dnsmasq 中的静态地址分配页面可以设置每一个设备分配的 IPv6 地址后缀。  
+个人建议建议开启 SLACC 功能，简单方便。  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-5.png)  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-6.png)  
 如此设置之后，局域网内的设备将获取 OpenWrt 分配的 IPv6 地址（如果启用了 SLACC 则为随机生成的地址）以及 DNS 服务器地址，DNS 服务器地址通常为 OpenWrt 自身的局域网 IPv6 地址。  
