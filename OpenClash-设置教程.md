@@ -93,6 +93,7 @@ OpenClash 一些兜底的分流名单，保持最新没坏处。按照图中设�
 如果你坚持不愿意使用运营商提供的 DNS，则在 NameServer 中保留第一个勾选，并填入你要使用的国内第三方 DNS 的地址，例如 223.5.5.5  
 注意 NameServer 只用做 OpenClash 的规则判断的，而且本教程中 OpenClash 配置了绕过大陆功能，所以此处填入多个服务器并没有任何意义，更不要自作聪明的填写国外 DNS 服务器  
 **再一次强烈建议此处全部取消勾选，配合上面一页设置的“追加上游 DNS”来使用运营商 DNS 从而提高解析速度！**  
+为什么要取消 Fallback 服务器？在取消 Fallback 服务器勾选的情况下，OpenClash 会把域名发送到远端的机场服务器上进行解析，只有这样才会根据不同区域的节点取得理论上的最佳接卸结果  
 设置完成后，点击页面下方的“保存配置”按钮  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/dns1.png)  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/dns2.png)
