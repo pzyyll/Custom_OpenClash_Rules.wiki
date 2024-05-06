@@ -4,8 +4,9 @@
 1. **完美的 DNS 解析分流**,大陆域名使用运行商 DNS 或者你设置的 DNS 进行解析，国外域名使用节点服务器的 DNS 进行解析，取得理论上的最佳解析结果；  
 2. **DNS 无污染，无泄漏**；  
 3. **丰富的分流规则**，具备大陆和国外分流功能，流媒体/ChatGPT 等服务均可以选择特定地区节点分流或者特定节点分流，可以搭配 OpenClash 的流媒体解锁探测功能使用。  
-4. **大陆域名和 IP 均会绕过 OpenClash 内核**，加快访问速度提升下载性能；  
-5. 在宽带拥有 IPv6 以及机场支持 IPv6 的情况下，**实现 OpenClash 和 IPv6 的完美兼容**。  
+4. **节点自动测速优选**
+5. **大陆域名和 IP 均会绕过 OpenClash 内核**，加快访问速度提升下载性能；  
+6. 在宽带拥有 IPv6 以及机场支持 IPv6 出站的情况下，**实现 OpenClash 和 IPv6 的完美兼容**。  
 * ### 关于 IPv6
 在确保你的节点支持 IPv6 出站的情况下，搭配本仓库另一个教程实现 OpenClash 和 IPv6 的完美兼容  
 https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置教程  
@@ -18,7 +19,7 @@ https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置�
 按照本仓库教程，只使用 OpenClash 一个插件，且中国大陆域名均绕过了 OpenClash 内核，因此无法依靠 OpenClash 的规则来完成广告拦截  
 所以本教程使用了 Dnsmasq 的 hosts 文件来实现广告拦截功能  
 具体见本人的另一个仓库：[https://github.com/Aethersailor/OpenWrt-AutoUpdateHosts](https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-AutoUpdateHosts)  
-使用以上仓库的一键安装脚本，即可实现每日自动合并[秋风广告规则](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)以及 [GitHub520](https://github.com/521xueweihan/GitHub520) 加速规则的 hosts 信息至 OpenWrt 的功能  
+使用以上仓库的一键安装脚本，即可实现每日自动合并[秋风广告规则](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)以及 [GitHub520](https://github.com/521xueweihan/GitHub520) 加速规则的 hosts 信息至 OpenWrt 的功能，可与本教程的 OpenClash 完美搭配使用    
 # OpenClash 设置教程  
 严格按照文字和图片中的内容进行设置，其他选项不清楚如何设置的，照抄即可。  
 ## 准备工作  
@@ -118,4 +119,35 @@ https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/C
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/start.png)  
 
 * 运行日志  
-查看 OpenClash 的运行日志，最后
+在上一步操作中点击“更新配置”后，切换到运行日志页面观察 OpenClash 的启动情况  
+出现“OpenClash 启动成功，请等待服务器上线！”后，即表示 OpenClash 已经启动成功，但大陆域名绕过内核功能尚在生效中  
+稍等片刻，出现“提示：检测到 Dnsmasq 正常工作，还原防火墙 DNS 劫持规则...”，则为大陆域名绕过内核功能已经生效  
+开始愉快的体验吧！  ：）
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/ok.png)  
+
+* Dashboard 控制面板  
+在 OpenClash 的运行状态页面中，点击 Dashboard 控制面板按钮启动控制面板  
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/db1.png)  
+在控制面版中你可以更改对应分流策略的节点  
+本仓库的订阅转换模板中包括的策略已经足以应对大部分的分流需求  
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/db2.png)
+
+至此，OpenClash 已经完美设置完毕！日常使用中几乎不需要打理，相关规则会每日自动更新。  
+
+## 检验结果  
+### 检查 DNS 是否存在泄漏  
+访问 IPLEAK.NET 检查 DNS 是否存在泄漏  
+https://ipleak.net/  
+正常情况下，页面上方应当出现你的机场节点的 IPv4 和 IPv6 地址，页面下方无中国大陆 DNS 出现即为 DNS 无泄漏情况  
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/ipleak.png)  
+### 检查 IPv6 分流情况  
+分别访问 IPv6 测试网站 test-ipv6 的国内镜像站点和国外镜像站点  
+国内站点：https://testipv6.cn/  
+国外站点：http://test-ipv6.com/  
+访问国内镜像站点时，检测页面上应当出现你的宽带的 IPv4 和 IPv6 地址以及国内运营商名称（比如 CHINA UNICOM 即为中国联通），并且以10/10的评分通过测试  
+访问国外镜像站点时，检测页面上应当出现你的机场节点的 IPv4 和 IPv6 地址以及节点服务器的网络运营商名称（比如 Akari Networks 之类的境外网络运营商），并且以10/10的评分通过测试  
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/ipv61.png)  
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/ipv62.png)  
+出现以上结果，即为 IPv6 已经完美分流  
+
+**至此，你的 OpenWrt 上已经拥有了绝对完美、秒杀全网一切教程贴的完美设置，且所有的细节设置都已经尽力为性能和安全而优化，尽情享受吧！**
