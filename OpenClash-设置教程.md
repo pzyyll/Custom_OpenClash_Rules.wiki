@@ -24,7 +24,9 @@ https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置�
 严格按照文字和图片中的内容进行设置，其他选项不清楚如何设置的，照抄即可。  
 ## 准备工作  
 ### 查看运行商通告的 DNS  
-在 OpenWrt 的首页查看并记录运营商下发给你的 DNS，如果你打算使用其他的国内第三方 DNS，可以跳过此步骤。  
+首选确保你的 WAN 口设置中勾选了“自动获取 DNS 服务器”，这样才能获取到运营商下发的 DNS    
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/wan1.png)
+然后在 OpenWrt 的首页查看并记录运营商下发给你的 DNS，如果你打算使用其他的国内第三方 DNS，可以跳过此步骤。  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/wan-dns.png)  
 ### 确保 OpenWrt 可以正常访问 Github  
 **如果你的 OpenWrt 一直可以正常访问 Github 可以跳过此步骤**  
@@ -33,10 +35,12 @@ https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置�
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/0.png)  
 准备工作完成，开始设置 OpenClash  
 ## 设置 OpenClash 常规设置  
-以下列出了 OpenClash 的设置内容，每个需要设置的页面均有图文说明，按照教程逐页进行设置即可    
+以下列出了 OpenClash 的设置内容，每个需要设置的页面均有图文说明，按照教程逐页进行设置即可 
+所有未提及的页面，均不需要设置     
 * 模式设置  
-首先设置运行模式，在页面下方点击切换到 Fake-IP 模式，然后上方的运行模式选择 **Fake-IP（增强）** ，然后点击页面下方的“保存配置” 
+首先设置运行模式，在页面下方点击切换到 Fake-IP 模式，然后上方的运行模式选择 **Fake-IP（增强）** ，勾选使用 Meta 内核，然后点击页面下方的“保存配置” 
 Fake-IP（增强）模式可以提供最佳的性能，如果出现了 NAT 问题，可以尝试切换为 Fake-IP（混合）模式。记得要勾选 UDP 转发，如果你的固件包含了 Docker 功能，直接选择 Fake-IP（混合）模式即可  
+为什么使用 Meta 内核？因为 Premium 早已不更新，且 Meta 内核有嗅探功能  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/1.png)  
 * 流量控制  
 按照图中设置进行勾选设置，并填写大陆域名 DNS 为运营商 DNS，如果你不想使用运营商的 DNS，此处可以填写你想使用的国内第三方 DNS，比如 223.5.5.5
@@ -53,6 +57,7 @@ Fake-IP（增强）模式可以提供最佳的性能，如果出现了 NAT 问�
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/unlock-media.png)  
 * IPv6 设置
 按照本仓库的教程中的 IPv6 设置教程完成 OpenWrt 的 IPv6 设置后，再设置此页面即可。  
+https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置教程  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/4.png)  
 * GEO 数据库订阅
 OpenClash 一些兜底的分流数据库，保持最新没有坏处。按照图中设置即可，具体用途不多做解释，可以自行查找相关资料。  
@@ -74,11 +79,29 @@ OpenClash 一些兜底的分流名单，保持最新没坏处。按照图中设�
 * DNS 设置
 此处勾选按照图中进行勾选。如果你不打算使用运营商通告的 DNS 服务器，则不要勾选“追加上游 DNS”。如果你有DDNS 服务的域名，填写进下方的 Filter 中。  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/7.png)  
-注意，页面下方有 NameServer、Fallback 和 Default-NameServer 三个服务器分组，在本教程中应当取消全部的服务器勾选。
+页面下方有 NameServer、Fallback 和 Default-NameServer 三个服务器分组，在本教程中应当取消全部的服务器勾选。
 如果你坚持不愿意使用运营商提供的 DNS，则在 NameServer 中保留第一个勾选，并填入你要使用的国内第三方 DNS 的地址，例如 223.5.5.5  
-注意 NameServer 只用做 OpenClash 规则判断的，而且本教程中 OpenClash 配置了绕过大陆功能，所以此处填入多个服务器并没有任何意义，更不要自作聪明的填写国外 DNS 服务器  
-**再一次强烈建议此处全部取消勾选，配合上面一页设置的“追加上游 DNS”来使用运营商 DNS 从而提高解析速度！ ** 
+注意 NameServer 只用做 OpenClash 的规则判断的，而且本教程中 OpenClash 配置了绕过大陆功能，所以此处填入多个服务器并没有任何意义，更不要自作聪明的填写国外 DNS 服务器  
+**再一次强烈建议此处全部取消勾选，配合上面一页设置的“追加上游 DNS”来使用运营商 DNS 从而提高解析速度！**  
 设置完成后，点击页面下方的“保存配置”按钮  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/dns1.png)
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/dns2.png)
-![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/dns3.png)
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/dns3.png)  
+* Meta 设置
+所有设置按照图中进行即可  
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/8.png)  
+* 开发者选项
+按照图中内容，找到 Hash Demo 下的对应代码，取消注释并修改 true 为 false  
+`ruby_edit "$CONFIG_FILE" "['experimental']" "{'sniff-tls-sni'=>false}"`  
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/9.png)  
+* 配置订阅
+在页面中设置一个更新时间，因为本教程中使用的订阅模板使用了大量的第三方规则，而这些规则中的大部分是每天更新的，因此建议同样设置订阅更新时间为每天更新。  
+OpenClash 在更新订阅的过程中会短暂中断，所以建议设置在不用网的时间段内更新，比如凌晨  
+设置好后点击“保存配置”，然后点击“添加”按钮，添加一个订阅  
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/10.png)  
+按照图中内容填入订阅信息即可，配置文件名随意填写。注意订阅转换模板选择“自定义模板”然后在下方填入本仓库的自定义模板地址，  
+https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/Custom_Clash.ini  
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/11.png)  
+
+最后点击下方的“保存配置”返回到配置订阅页面，此时整个设置工作已完成，点击“更新配置”按钮，OpenClash 即可开始工作！  
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/start.png)  
