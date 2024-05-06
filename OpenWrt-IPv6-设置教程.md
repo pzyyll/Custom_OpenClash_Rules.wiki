@@ -57,7 +57,7 @@
 至此，OpenWrt 的 IPv6 功能设置完毕。  
 
 ## Lean's LEDE 设置教程  
-
+这几天没空，等有空再写……  
 
 ## 关于本地的 IPv6 DNS  
 需要说明一点，能否解析 IPv6 的 AAAA 地址并不取决于服务器自身是否有 IPv6 地址。比如当你的 OpenWrt 的上游 DNS 服务器提供 AAAA 记录解析时，你的 OpenWrt 的 Dnsmasq 就可以提供 IPv6 网站的解析服务。  
