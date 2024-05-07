@@ -139,7 +139,7 @@ https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/C
 至此，OpenClash 已经完美设置完毕！日常使用中几乎不需要打理，相关规则会根据你的设置每日自动更新，理论上只要不遇到bug，永远不用去人为操作。  
 
 ## 检验结果  
-下面检查以下你按照本项目教程实现的效果吧！  
+下面检查以下你按照本教程实现的效果吧！  
 ### 检查 DNS 是否存在泄漏  
 访问 IPLEAK.NET 检查 DNS 是否存在泄漏  
 https://ipleak.net/  
