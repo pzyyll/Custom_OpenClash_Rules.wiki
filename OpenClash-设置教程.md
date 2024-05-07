@@ -148,11 +148,12 @@ https://ipleak.net/
 ### 检查 IPv6 分流情况  
 分别访问 IPv6 测试网站 test-ipv6 的国内镜像站点和国外镜像站点  
 国内站点：https://testipv6.cn/  
-国外站点：http://test-ipv6.com/  
 访问国内镜像站点时，检测页面上应当出现你的宽带的 IPv4 和 IPv6 地址以及国内运营商名称（比如 CHINA UNICOM 即为中国联通），并且以10/10的评分通过测试  
-访问国外镜像站点时，检测页面上应当出现你的机场节点的 IPv4 和 IPv6 地址以及节点服务器的网络运营商名称（比如 Akari Networks 之类的境外网络运营商），并且以10/10的评分通过测试  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/ipv61.png)  
+国外站点：http://test-ipv6.com/  
+访问国外镜像站点时，检测页面上应当出现你的机场节点的 IPv4 和 IPv6 地址以及节点服务器的网络运营商名称（比如 Akari Networks 之类的境外网络运营商），并且以10/10的评分通过测试  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/ipv62.png)  
-出现以上结果，即为 IPv6 已经完美分流  
+
+如果以上两个网站测试均通过，即为 IPv6 已经完美分流  
 
 **至此，你的 OpenWrt 上已经拥有了绝对完美、秒杀全网一切教程贴的 OpenClash 完美设置，且所有的细节设置都已经尽力为性能、安全和效率而优化，尽情享受吧！**
