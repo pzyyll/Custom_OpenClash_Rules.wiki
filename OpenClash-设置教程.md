@@ -21,7 +21,7 @@ https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置�
 所以本教程使用了 Dnsmasq 的 hosts 文件来实现广告拦截功能  
 具体见本人的另一个仓库：[https://github.com/Aethersailor/OpenWrt-AutoUpdateHosts](https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-AutoUpdateHosts)  
 使用以上仓库的一键安装脚本，即可实现每日自动合并[秋风广告规则](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)以及 [GitHub520](https://github.com/521xueweihan/GitHub520) 加速规则的 hosts 信息至 OpenWrt 的功能，可与本教程的 OpenClash 完美搭配使用    
-# OpenClash 设置教程  
+# OpenClash 图文设置教程  
 严格按照文字和图片中的内容进行设置，其他选项不清楚如何设置的，照抄即可。  
 ## 准备工作  
 ### 查看运行商通告的 DNS  
