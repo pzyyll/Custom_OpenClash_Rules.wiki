@@ -31,7 +31,7 @@ https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置�
 ## 准备工作  
 ### 查看运行商通告的 DNS  
 首选确保你的 WAN 口设置中勾选了“自动获取 DNS 服务器”，这样才能获取到运营商下发的 DNS    
-![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/wan1.png)
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/wan1.png)  
 然后在 OpenWrt 的首页查看并记录运营商下发给你的 DNS，如果你打算使用其他的国内第三方 DNS，可以跳过此步骤。  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/wan-dns.png)  
 ### 确保 OpenWrt 可以正常访问 Github  
