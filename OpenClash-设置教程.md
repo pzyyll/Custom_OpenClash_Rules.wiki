@@ -14,13 +14,13 @@ https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置�
 不清楚自己的节点是否支持 IPv6 的话，可以向机场客服发工单来确定，或者按照教程内容进行设置后测试节点如果不具备 IPv6 出站能力再关闭 OpenClash 的 IPv6 功能  
 * ### 关于 DNS  
 强烈建议使用运营商通告的 DNS，不论是解析速度还是结果的科学性，都不是第三方 DNS 可以比拟的 
-三大运营商的 DNS 都不存在对国内域名的污染，而且绝对是你的线路的最优解析，根本不需要用第三方 DNS 替代，更不需要用 SmartDNS 或 Mosdns 之类的工具选用  
+三大运营商的 DNS 都不存在对国内域名的污染，而且绝对是你的线路的最优解析，根本不需要用第三方 DNS 替代，更不需要用 SmartDNS 或 Mosdns 之类的工具选优  
 以本人所在的城市为例，电信和联通线路的 DNS 延迟都非常低，及时是高峰时段，延迟也只有1-2毫秒，白天的话可以稳定只有 1 毫秒的延迟，这时候还去用 DNS 插件纯粹是负优化  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/pingdns.png)
 而且根据本人长期测试，运营商 DNS 提供的国内域名解析服务永远是最优解，和 DNS 插件优选的解析结果一致 
 按照本人的教程设置后，运行商 DNS 只用于解析中国大陆域名，不存在污染问题，海外域名全部远端解析取得离机场最近的 CDN，更没有污染  
 除非你是使用的长城宽带之类的存在流量穿透的宽带，DNS 延迟很高或无法正确解析到离你地理位置最近的 CDN，否则根本就没有必要用 DNS 优化插件
-如果一定要使用第三方 DNS，教程中对应步骤会提及如何进行设置  
+**如果一定要使用第三方 DNS 或者 DNS 优化插件，教程中对应步骤会提及如何进行设置**  
 * ### 关于广告拦截  
 按照本仓库教程，只使用 OpenClash 一个插件，且中国大陆域名均绕过了 OpenClash 内核，因此无法依靠 OpenClash 的规则来完成广告拦截  
 所以本教程使用了 Dnsmasq 的 hosts 文件来实现广告拦截功能  
@@ -50,7 +50,9 @@ Fake-IP（增强）模式可以提供最佳的性能，如果出现了 NAT 问�
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/1.png)  
 
 ### 流量控制  
-按照图中设置进行勾选设置，并填写大陆域名 DNS 为运营商 DNS，如果你不想使用运营商的 DNS，此处可以填写你想使用的国内第三方 DNS，比如 223.5.5.5
+按照图中设置进行勾选设置，并填写大陆域名 DNS 为运营商 DNS  
+如果你不想使用运营商的 DNS，此处可以填写你想使用的国内第三方 DNS，比如 223.5.5.5  
+如果你使用了 SmartDNS 之类的 DNS 优化插件，这里填写 127.0.0.1:[SmartDNS 端口]
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/2.png)  
 
 ### DNS 设置  
@@ -93,10 +95,12 @@ OpenClash 一些兜底的分流名单，保持最新没坏处。按照图中设�
 
 ## 设置 OpenClash 覆写设置  
 ### DNS 设置  
-此处勾选按照图中进行勾选。如果你不打算使用运营商通告的 DNS 服务器，则不要勾选“追加上游 DNS”。如果你有DDNS 服务的域名，填写进下方的 Filter 中。  
+此处勾选按照图中进行勾选。使用运营商通告的 DNS，勾选“追加上游 DNS”。  
+如果你不打算使用运营商通告的 DNS 服务器，则不要勾选“追加上游 DNS”。如果你有DDNS 服务的域名，填写进下方的 Filter 中。  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/7.png)  
-页面下方有 NameServer、Fallback 和 Default-NameServer 三个服务器分组，在本教程中应当取消全部的服务器勾选。
-如果你坚持不愿意使用运营商提供的 DNS，则在 NameServer 中保留第一个勾选，并填入你要使用的国内第三方 DNS 的地址，例如 223.5.5.5  
+**页面下方有 NameServer、Fallback 和 Default-NameServer 三个服务器分组，在本教程中应当取消全部的服务器勾选。**
+如果你坚持不愿意使用运营商提供的 DNS，则在 NameServer 中保留第一个勾选，并填入你要使用的国内第三方 DNS 的地址，例如 223.5.5.5，并且不要勾选“追加上游 DNS”。  
+如果你使用 DNS 优化插件（如 SmartDNS 等），则在 NameServer 中保留第一个勾选，并填入 127.0.0.1:[Smart DNS 端口号]，并且不要勾选“追加上游 DNS”。  
 注意 NameServer 只用做 OpenClash 的规则判断的，而且本教程中 OpenClash 配置了绕过大陆功能，所以此处填入多个服务器并没有任何意义，更不要自作聪明的填写国外 DNS 服务器  
 **再一次强烈建议此处全部取消勾选，配合上面一页设置的“追加上游 DNS”来使用运营商 DNS 从而提高解析速度！**  
 为什么要取消 Fallback 服务器？在取消 Fallback 服务器勾选的情况下，OpenClash 会把域名发送到远端的机场服务器上进行解析，只有这样才会根据不同区域的节点取得理论上的最佳解析结果  
@@ -142,7 +146,7 @@ https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/C
 本仓库的订阅转换模板中包括的策略已经足以应对大部分的分流需求  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/db2.png)
 
-至此，OpenClash 已经完美设置完毕！日常使用中几乎不需要打理，相关规则会根据你的设置每日自动更新，理论上只要不遇到bug，永远不用去人为操作。  
+至此，OpenClash 已经完美设置完毕！日常使用中几乎不需要打理，相关规则会根据你的设置每日自动更新上游规则，理论上只要不遇到bug，永远不用去人为操作。  
 
 ## 检验结果  
 下面检查以下你按照本教程实现的效果吧！  
