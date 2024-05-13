@@ -28,6 +28,8 @@ https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置�
 使用以上仓库的一键安装脚本，即可实现每日自动合并[秋风广告规则](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)以及 [GitHub520](https://github.com/521xueweihan/GitHub520) 加速规则的 hosts 信息至 OpenWrt 的功能，可与本教程的 OpenClash 完美搭配使用    
 # OpenClash 图文设置教程  
 严格按照文字和图片中的内容进行设置，其他选项不清楚如何设置的，照抄即可。  
+一定要认真阅读，一定要认真阅读，一定要认真阅读，不要跳着看，否则可能会错过关键设置！  
+个别需要你自己根据实际情况进行选择的步骤，会讲明原理，只要智商正常都能看懂，仔细阅读即可。  
 ## 准备工作  
 ### 查看运行商通告的 DNS  
 首选确保你的 WAN 口设置中勾选了“自动获取 DNS 服务器”，这样才能获取到运营商下发的 DNS    
@@ -46,7 +48,7 @@ https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置�
 ### 模式设置  
 首先设置运行模式，在页面下方点击切换到 Fake-IP 模式，然后上方的运行模式选择 **Fake-IP（增强）** ，勾选使用 Meta 内核，然后点击页面下方的“保存配置” 
 Fake-IP（增强）模式可以提供最佳的性能，如果出现了 NAT 问题，可以尝试切换为 Fake-IP（混合）模式。记得要勾选 UDP 转发，如果你的固件包含了 Docker 功能，直接选择 Fake-IP（混合）模式即可  
-为什么使用 Meta 内核？因为 Premium 早已不更新，且 Meta 内核有嗅探功能  
+为什么使用 Meta 内核？因为 Premium 内核和 TUN 早已不更新，且 Meta 内核有嗅探功能，几乎是唯一选择    
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/1.png)  
 
 ### 流量控制  
@@ -60,12 +62,13 @@ Fake-IP（增强）模式可以提供最佳的性能，如果出现了 NAT 问�
 注意下方的 Dnsmasq 缓存选项，实测也可以开启，根据你的喜好进行选择，不清楚就禁用  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/3.png)  
 
-### 流媒体增强  
-此处设置主要用于使 OpenClash 可在流媒体分流时上自动在多个节点中解锁对应区域的流媒体服务的节点，此功能主要用于在一些流媒体解锁不稳定且混乱的杂牌机场中寻找对应的节点。  
-**如果你所使用的机场的流媒体解锁服务相对比较稳定，或者已经知晓你所使用的机场哪些节点可以解锁流媒体，则可以跳过此页面的设置。**
-首先勾选你要使用的流媒体服务，比如 Netflix，然后按照本教程的策略组名称在“策略组筛选”中进行填写，本教程中流媒体相关的策略组包括 Netflix、YouTube、Disney+等等  
+### 流媒体增强（可选）  
+此处设置主要用于使 OpenClash 可在流媒体分流时在众多节点中自动选择解锁对应区域的流媒体服务的节点，此功能主要用于在一些流媒体解锁不稳定且混乱的杂牌机场中自动寻找对应的节点。  
+**如果你所使用的机场的流媒体解锁服务相对比较稳定，或者已经知晓你所使用的机场哪些节点可以解锁你所需要的区域的流媒体服务，则可以跳过此页面的设置，设置完成后在 Clash 的控制面板中自行选择即可。**
+如果你要使用自动选择节点的功能，首先勾选你要使用的流媒体服务，比如 Netflix，然后按照本教程的策略组名称在“策略组筛选”中进行填写，本教程中流媒体相关的策略组包括 Netflix、YouTube、Disney+等等  
 解锁区域填写你要解锁的流媒体服务区域，比如你要解锁新加坡区就填写SG。解锁节点筛选填写需要测试的节点名称的关键词，比如填写“香港|新加坡”就会在包含以上关键词的节点中进行筛选  
-设置后记得点击页面下方的“保存配置”  
+例如设置了 Netflix 和 SG，如此设置后，OpenClash 启动后就会在你订阅的节点的清单中自动寻找解锁新加坡（SG）区域的 Netflix 服务的节点作为分流策略组“Netflix”的指定节点  
+设置后记得点击页面下方的“保存配置”，再次提醒此页是可选功能，非必要不使用    
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/unlock-media.png)  
 
 ### IPv6 设置  
