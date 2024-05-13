@@ -17,7 +17,7 @@ https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置�
 三大运营商的 DNS 都不存在对国内域名的污染，而且绝对是你的线路的最优解析，根本不需要用第三方 DNS 替代，更不需要用 SmartDNS 或 Mosdns 之类的工具选优  
 以本人所在的城市为例，电信和联通线路的 DNS 延迟都非常低，及时是高峰时段，延迟也只有1-2毫秒，白天的话可以稳定只有 1 毫秒的延迟，这时候还去用 DNS 插件纯粹是负优化  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/pingdns.png)
-而且根据本人长期测试，运营商 DNS 提供的国内域名解析服务永远是最优解，和 DNS 插件优选的解析结果一致 
+而且根据本人长期测试，运营商 DNS 提供的国内域名解析服务永远是最优解，和 DNS 插件优选的解析结果一致  
 按照本人的教程设置后，运行商 DNS 只用于解析中国大陆域名，不存在污染问题，海外域名全部远端解析取得离机场最近的 CDN，更没有污染  
 除非你是使用的长城宽带之类的存在流量穿透的宽带，DNS 延迟很高或无法正确解析到离你地理位置最近的 CDN，否则根本就没有必要用 DNS 优化插件
 **如果一定要使用第三方 DNS 或者 DNS 优化插件，教程中对应步骤会提及如何进行设置**  
@@ -52,15 +52,17 @@ Fake-IP（增强）模式可以提供最佳的性能，如果出现了 NAT 问�
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/1.png)  
 
 ### 流量控制  
-按照图中设置进行勾选设置，并填写大陆域名 DNS 为运营商 DNS  
+按照图中设置进行勾选设置，并填写大陆域名 DNS 为你的运营商通告的 DNS  
 如果你不想使用运营商的 DNS，此处可以填写你想使用的国内第三方 DNS，比如 223.5.5.5  
-如果你使用了 SmartDNS 之类的 DNS 优化插件，这里填写 127.0.0.1:[SmartDNS 端口]
+如果你使用了 SmartDNS 之类的 DNS 优化插件，那么这里填写 127.0.0.1:[SmartDNS 端口号]，比如 127.0.0.1:6053  
+再次建议使用你的运营商通告的 DNS 来取的最快最准确的国内解析结果！  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/2.png)  
 
 ### DNS 设置  
 设置使用 Dnsmasq 进行转发，顺手点一下“Fake-IP 持久化缓存清理”按钮，不用管是否提示出错，然后点击页面下方的“保存配置”  
-注意下方的 Dnsmasq 缓存选项，实测也可以开启，根据你的喜好进行选择，不清楚就禁用  
-![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/3.png)  
+注意下方的 Dnsmasq 缓存选项，官方建议不要开启，实际上也可以开启，可以提升 dnsmasq 返回解析的速度（微乎其微），如需开启建议搭配后续操作中的“Fake-IP 固化”功能使用，开启缓存则要同时开启固化。根据你的喜好进行选择，不清楚就禁用  
+!  
+[](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/3.png)  
 
 ### 流媒体增强（可选）  
 此处设置主要用于使 OpenClash 可在流媒体分流时在众多节点中自动选择解锁对应区域的流媒体服务的节点，此功能主要用于在一些流媒体解锁不稳定且混乱的杂牌机场中自动寻找对应的节点。  
@@ -99,6 +101,7 @@ OpenClash 一些兜底的分流名单，保持最新没坏处。按照图中设�
 ## 设置 OpenClash 覆写设置  
 ### DNS 设置  
 此处勾选按照图中进行勾选。使用运营商通告的 DNS，勾选“追加上游 DNS”。  
+Fake-IP 固化功能可以考虑开启，不清楚它是什么作用你就禁用  
 如果你不打算使用运营商通告的 DNS 服务器，则不要勾选“追加上游 DNS”。如果你有DDNS 服务的域名，填写进下方的 Filter 中。  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/7.png)  
 **页面下方有 NameServer、Fallback 和 Default-NameServer 三个服务器分组，在本教程中应当取消全部的服务器勾选。**
