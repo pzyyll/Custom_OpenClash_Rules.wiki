@@ -60,8 +60,7 @@ Fake-IP（增强）模式可以提供最佳的性能，如果出现了 NAT 问�
 
 ### DNS 设置  
 设置使用 Dnsmasq 进行转发，顺手点一下“Fake-IP 持久化缓存清理”按钮，不用管是否提示出错，然后点击页面下方的“保存配置”  
-注意下方的 Dnsmasq 缓存选项，官方建议不要开启，实际上也可以开启，可以提升 dnsmasq 返回解析的速度（微乎其微），如需开启建议搭配后续操作中的“Fake-IP 固化”功能使用，开启缓存则要同时开启固化。根据你的喜好进行选择，不清楚就禁用  
-!  
+注意下方的 Dnsmasq 缓存选项，官方建议不要开启，实际上也可以开启，可以提升 dnsmasq 返回解析的速度（微乎其微），如需开启建议搭配后续操作中的“Fake-IP 持久化”功能使用，开启缓存则要同时开启持久化。根据你的喜好进行选择，不清楚就禁用  
 [](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/3.png)  
 
 ### 流媒体增强（可选）  
@@ -101,8 +100,8 @@ OpenClash 一些兜底的分流名单，保持最新没坏处。按照图中设�
 ## 设置 OpenClash 覆写设置  
 ### DNS 设置  
 此处勾选按照图中进行勾选。使用运营商通告的 DNS，勾选“追加上游 DNS”。  
-Fake-IP 固化功能可以考虑开启，不清楚它是什么作用你就禁用  
-如果你不打算使用运营商通告的 DNS 服务器，则不要勾选“追加上游 DNS”。如果你有DDNS 服务的域名，填写进下方的 Filter 中。  
+Fake-IP 持久化功能可以考虑开启，不清楚它是什么作用你就禁用，建议开启  
+如果你不打算使用运营商通告的 DNS 服务器，则不要勾选“追加上游 DNS”。如果你有 DDNS 服务的域名，填写进下方的 Filter 中。  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/7.png)  
 **页面下方有 NameServer、Fallback 和 Default-NameServer 三个服务器分组，在本教程中应当取消全部的服务器勾选。**
 如果你坚持不愿意使用运营商提供的 DNS，则在 NameServer 中保留第一个勾选，并填入你要使用的国内第三方 DNS 的地址，例如 223.5.5.5，并且不要勾选“追加上游 DNS”。  
