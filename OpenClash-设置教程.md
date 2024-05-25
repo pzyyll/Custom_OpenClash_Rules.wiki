@@ -128,8 +128,11 @@ Fake-IP 持久化功能可以考虑开启，不清楚它是什么作用你就禁
 OpenClash 在更新订阅的过程中会短暂中断，所以建议设置在不用网的时间段内更新，比如凌晨  
 设置好后点击“保存配置”，然后点击“添加”按钮，添加一个订阅  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/10.png)  
-按照图中内容填入订阅信息即可，配置文件名随意填写。注意订阅转换模板选择“自定义模板”然后在下方填入本仓库的自定义模板地址，  
+按照图中内容填入订阅信息即可  
+配置文件名随意填写。注意订阅转换模板选择“自定义模板”然后在下方填入本仓库的自定义模板地址：  
 https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/Custom_Clash.ini  
+注意！必须使用本项目的订阅转换模板才能实现免套娃无 DNS 泄露！  
+当然了你也可以自写模板或者用其他的无泄漏模板  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/11.png)  
 
 最后点击下方的“保存配置”返回到配置订阅页面，此时整个设置工作已完成  
