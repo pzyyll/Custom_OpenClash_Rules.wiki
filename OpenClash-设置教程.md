@@ -165,7 +165,7 @@ https://ipleak.net/
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/ipleak.png)  
 ### 检查 IPv6 分流情况  
 访问 IPv6 test：https://ipv6-test.com/  
-网页中应当显示节点的 IPv4 和 IPv6 地址，证明节点的 IPv4 和 IPv6 出站均正常工作  
+网页中的“Address”项目应当显示当前节点的 IPv4 和 IPv6 地址，证明节点的 IPv4 和 IPv6 出站均正常工作  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/test66.png)  
 分别访问 IPv6 测试网站 test-ipv6 的国内镜像站点和国外镜像站点  
 国内站点：https://testipv6.cn/  
