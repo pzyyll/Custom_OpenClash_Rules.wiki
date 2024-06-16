@@ -31,14 +31,18 @@ https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置�
 # OpenClash 图文设置教程  
 严格按照文字和图片中的内容进行设置，其他选项不清楚如何设置的，照抄即可。  
 一定要认真阅读，一定要认真阅读，一定要认真阅读，不要跳着看，否则可能会错过关键设置！  
+OpenWrt 做主路由和旁路由时的设置差异，相关的步骤中会提及，按照你的情况选择就行  
 不懂的情况下不要自己乱改设置！必须使用本仓库的订阅模板！否则不保证效果正常  
 个别需要你自己根据实际情况进行选择的步骤，会讲明原理，只要智商正常都能看懂，仔细阅读即可。  
 ## 准备工作  
 ### 查看运行商通告的 DNS  
+旁路由跳过此步骤  
 首选确保你的 WAN 口设置中勾选了“自动获取 DNS 服务器”，这样才能获取到运营商下发的 DNS    
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/wan1.png)  
 然后在 OpenWrt 的首页查看并记录运营商下发给你的 DNS，如果你打算使用其他的国内第三方 DNS，可以跳过此步骤。  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/wan-dns.png)  
+如果你使用的是旁路由，自行到主路由中查看运营商 DNS。  
+
 ### 确保 OpenWrt 可以正常访问 Github  
 **如果你的 OpenWrt 一直可以正常访问 Github 可以跳过此步骤**  
 确保你的路由器可以正常访问 Github，你可以提前使用上面的 hosts 一键脚本来合并 [GitHub520](https://github.com/521xueweihan/GitHub520) 加速规则至本机，或者提前在 OpenClash 中启用 Github 地址修改功能  
@@ -103,14 +107,15 @@ OpenClash 一些兜底的分流名单，保持最新没坏处。按照图中设�
 
 ## 设置 OpenClash 覆写设置  
 ### DNS 设置  
-此处勾选按照图中进行勾选。使用运营商通告的 DNS，勾选“追加上游 DNS”。  
+OpenWrt 是主路由的情况下，此处勾选按照图中进行勾选。使用运营商通告的 DNS，勾选“追加上游 DNS”。旁路由不要勾选“追加上游 DNS”  
 如果你不打算使用运营商通告的 DNS 服务器，则不要勾选“追加上游 DNS”。如果你有 DDNS 服务的域名，填写进下方的 Filter 中。  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/7.png)  
 **页面下方有 NameServer、Fallback 和 Default-NameServer 三个服务器分组，在本教程中应当取消全部的服务器勾选。**
-如果你坚持不愿意使用运营商提供的 DNS，则在 NameServer 中保留第一个勾选，并填入你要使用的国内第三方 DNS 的地址，例如 223.5.5.5，并且不要勾选“追加上游 DNS”。  
-如果你使用 DNS 优化插件（如 SmartDNS 等），则在 NameServer 中保留第一个勾选，并填入 127.0.0.1:[Smart DNS 端口号]，并且不要勾选“追加上游 DNS”。  
+**如果你坚持不愿意使用运营商提供的 DNS**，则在 NameServer 中保留第一个勾选，并填入你要使用的国内第三方 DNS 的地址，例如 223.5.5.5，并且不要勾选“追加上游 DNS”。  
+**如果你使用 DNS 优化插件（如 SmartDNS 等）**，则在 NameServer 中保留第一个勾选，并填入 127.0.0.1:[Smart DNS 端口号]，并且不要勾选“追加上游 DNS”。  
+**如果你的 OpenWrt 是旁路由**， 则在 NameServer 中保留第一个勾选，并填入运营商 DNS 或者你要使用的其他国内第三方 DNS，并且不要勾选“追加上游 DNS”。  
 注意 NameServer 只用做 OpenClash 的规则判断的，而且本教程中 OpenClash 配置了绕过大陆功能，所以此处填入多个服务器并没有任何意义，更不要自作聪明的填写国外 DNS 服务器  
-**再一次强烈建议此处全部取消勾选，配合上面一页设置的“追加上游 DNS”来使用运营商 DNS 从而提高解析速度！**  
+**再一次强烈建议此处全部取消勾选，配合上面一页设置的“追加上游 DNS”来使用运营商 DNS 从而提高解析速度！（仅限 OpenWrt 是主路由的情况下）**  
 为什么要取消 Fallback 服务器？在取消 Fallback 服务器勾选的情况下，OpenClash 会把域名发送到远端的机场服务器上进行解析，只有这样才会根据不同区域的节点取得理论上的最佳解析结果  
 设置完成后，点击页面下方的“保存配置”按钮  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/dns1.png)  
