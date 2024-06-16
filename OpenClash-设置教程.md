@@ -107,7 +107,8 @@ OpenClash 一些兜底的分流名单，保持最新没坏处。按照图中设�
 
 ## 设置 OpenClash 覆写设置  
 ### DNS 设置  
-OpenWrt 是主路由的情况下，此处勾选按照图中进行勾选。使用运营商通告的 DNS，勾选“追加上游 DNS”。旁路由不要勾选“追加上游 DNS”  
+OpenWrt 是主路由的情况下，此处勾选按照图中进行勾选。使用运营商通告的 DNS，勾选“追加上游 DNS”。  
+旁路由不要勾选“追加上游 DNS”  
 如果你不打算使用运营商通告的 DNS 服务器，则不要勾选“追加上游 DNS”。如果你有 DDNS 服务的域名，填写进下方的 Filter 中。  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/7.png)  
 **页面下方有 NameServer、Fallback 和 Default-NameServer 三个服务器分组，在本教程中应当取消全部的服务器勾选。**
