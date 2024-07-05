@@ -20,9 +20,9 @@ https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置�
 以本人所在的城市为例，电信和联通线路的 DNS 延迟都非常低，及时是高峰时段，延迟也只有1-2毫秒，白天的话可以稳定只有 1 毫秒的延迟，这时候还去用 DNS 插件纯粹是负优化  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/pingdns.png)
 而且根据本人长期测试，运营商 DNS 提供的国内域名解析服务永远是最优最近的 CDN，和 DNS 插件优选的解析结果一致  
-按照本人的教程设置后，运行商 DNS 只用于解析中国大陆域名，不存在污染问题，海外域名全部远端解析取得离机场最近的 CDN，更没有污染  
-除非你是使用的长城宽带之类的存在流量穿透的宽带，DNS 延迟很高或无法正确解析到离你地理位置最近的 CDN，否则根本就没有必要用 DNS 优化插件
-**如果一定要使用第三方 DNS 或者 DNS 优化插件，教程中对应步骤会提及如何进行设置**  
+按照本人的教程设置后，运行商 DNS 只用于解析中国大陆域名，不存在污染问题，也不用担心运营商 DNS 没有 DoT/DoH 加密。海外域名全部远端解析取得离机场最近的 CDN，更没有污染  
+除非你是使用的长城宽带之类的存在流量穿透的宽带，DNS 延迟很高或无法正确解析到离你地理位置最近的 CDN，否则根本就没有必要用 DNS 优化插件  
+**如果你非要认为 1ms 的解析时间差距会明显影响上网体验，那我无话可说，一定要使用第三方 DNS 或者 DNS 优化插件，教程中对应步骤会提及如何进行设置**  
 * ### 关于广告拦截  
 按照本仓库教程，只使用 OpenClash 一个插件，且中国大陆域名均绕过了 OpenClash 内核，因此无法依靠 OpenClash 的规则来完成广告拦截  
 所以本教程使用了 Dnsmasq 的 hosts 文件来实现广告拦截功能  
@@ -167,6 +167,7 @@ https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/C
 
 ## 检验结果  
 下面检查以下你按照本教程实现的效果吧！  
+注意，Clash 面板中，“漏网之鱼”策略组不要选择直连！
 ### 检查 DNS 是否存在泄漏  
 访问 IPLEAK.NET 检查 DNS 是否存在泄漏  
 https://ipleak.net/  
