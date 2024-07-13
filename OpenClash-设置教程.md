@@ -138,6 +138,7 @@ OpenClash 在更新订阅的过程中会短暂中断，所以建议设置在不�
 设置好后点击“保存配置”，然后点击“添加”按钮，添加一个订阅  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/10.png)  
 按照图中内容填入订阅信息即可  
+注意，填入的订阅链接，必须是普通的节点订阅链接，或者 V2RayN 使用的订阅链接，不能填入机场提供的 Clash 订阅链接，否则无法转换  
 配置文件名随意填写。注意订阅转换模板选择“自定义模板”然后在下方填入本仓库的自定义模板地址：  
 https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/Custom_Clash.ini  
 注意！必须使用本项目的订阅转换模板才能实现免套娃无 DNS 泄露！  
