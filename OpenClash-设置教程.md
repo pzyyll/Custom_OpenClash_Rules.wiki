@@ -23,11 +23,12 @@ https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置�
 按照本人的教程设置后，运行商 DNS 只用于解析中国大陆域名，不存在污染问题，也不用担心运营商 DNS 没有 DoT/DoH 加密。海外域名全部远端解析取得离机场最近的 CDN，更没有污染  
 除非你是使用的长城宽带之类的存在流量穿透的宽带，DNS 延迟很高或无法正确解析到离你地理位置最近的 CDN，否则根本就没有必要用 DNS 优化插件  
 **如果你非要认为 1ms 的解析时间差距会明显影响上网体验，那我无话可说，一定要使用第三方 DNS 或者 DNS 优化插件的话，教程中对应步骤会提及如何进行设置**  
-* ### 关于广告拦截  
-按照本仓库教程，只使用 OpenClash 一个插件，且中国大陆域名均绕过了 OpenClash 内核，因此无法依靠 OpenClash 的规则来完成广告拦截  
-所以本教程使用了 Dnsmasq 的 hosts 文件来实现广告拦截功能  
-具体见本人的另一个仓库：[https://github.com/Aethersailor/OpenWrt-AutoUpdateHosts](https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-AutoUpdateHosts)  
-使用以上仓库的一键安装脚本，即可实现每日自动合并[秋风广告规则](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)以及 [GitHub520](https://github.com/521xueweihan/GitHub520) 加速规则的 hosts 信息至 OpenWrt 的功能，可与本教程的 OpenClash 完美搭配使用    
+* ### 关于广告过滤  
+按照本仓库教程，只使用 OpenClash 一个插件，且中国大陆域名均绕过了 OpenClash 内核，因此无法依靠 OpenClash 的规则来完成广告过滤  
+所以本教程使用了 Dnsmasq 来实现广告过滤功能，借助 OpenClash 的“开发者选项”，实现 OpenClash 每次启动时，为 Dnsmasq 拉取最新的广告过滤规则。同时由于 OpenClash 每次启动会重启 Dnsmasq，可以使广告过滤规则即时生效。   
+具体本仓库Wiki中的教程：  
+[广告拦截设置方法](https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/%E6%97%A0%E6%8F%92%E4%BB%B6%E5%B9%BF%E5%91%8A%E6%8B%A6%E6%88%AA%E5%8A%9F%E8%83%BD%E8%AE%BE%E7%BD%AE%E6%95%99%E7%A8%8B)  
+
 # OpenClash 图文设置教程  
 严格按照文字和图片中的内容进行设置，其他选项不清楚如何设置的，照抄即可。  
 一定要认真阅读，一定要认真阅读，一定要认真阅读，不要跳着看，否则可能会错过关键设置！  
