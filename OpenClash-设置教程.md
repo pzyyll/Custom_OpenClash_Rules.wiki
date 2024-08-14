@@ -144,7 +144,7 @@ OpenClash 在更新订阅的过程中会短暂中断，所以建议设置在不�
 https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/Custom_Clash.ini  
 注意！必须使用本项目的订阅转换模板才能实现免套娃无 DNS 泄露！  
 当然了你也可以自写模板或者用其他的无泄漏模板  
-**注意，某些机场的订阅链接会出现订阅转换后的所有节点均无法使用的情况，请启用此处的“跳过证书验证”功能再重新更新订阅  **
+**注意，某些机场的订阅链接会出现订阅转换后的所有节点均无法使用，或者提示“校验失败”的情况，请启用此处的“跳过证书验证”功能再重新更新订阅  **
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/11-no.png)  
 
 最后点击下方的“保存配置”返回到配置订阅页面，此时整个设置工作已完成  
