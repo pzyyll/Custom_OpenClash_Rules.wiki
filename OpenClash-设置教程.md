@@ -66,6 +66,11 @@ Fake-IP（增强）模式可以提供最佳的性能，如果出现了 NAT 问�
 ### DNS 设置  
 设置使用 Dnsmasq 进行转发，顺手点一下“Fake-IP 持久化缓存清理”按钮，不用管是否提示出错，然后点击页面下方的“保存配置”  
 注意下方的 Dnsmasq 缓存选项，一定要禁用    
+
+“弃用第二 DNS 服务器“功能，可以指定一些域名强制使用你指定的 DNS 进行解析，并返回真实 IP。
+与 Fake-IP Filter 功能不同的是，第二 DNS 服务器解析的结果不受 OpenClash 的分流策略影响，而是跳过 OpenClash 直接交给指定的 DNS 服务器解析
+所以此处建议填入国内 DNS 服务器，域名填写可能会被误识别为国外域名并且需要返回真实 IP 的域名，**比如你的 DDNS 域名**
+（图片懒得更新了）
 [](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/3.png)  
 
 ### 流媒体增强（可选）  
