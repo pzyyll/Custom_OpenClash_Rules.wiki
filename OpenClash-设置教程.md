@@ -60,10 +60,7 @@ Fake-IP（增强）模式可以提供最佳的性能，如果出现了 NAT 问�
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/1.png)  
 
 ### 流量控制  
-按照图中设置进行勾选设置，并填写大陆域名 DNS 为你的运营商通告的 DNS  
-如果你不想使用运营商的 DNS，此处可以填写你想使用的国内第三方 DNS，比如 223.5.5.5  
-如果你使用了 SmartDNS 之类的 DNS 优化插件，那么这里填写 127.0.0.1:[SmartDNS 端口号]，比如 127.0.0.1:6053  
-再次建议使用你的运营商通告的 DNS 来取的最快最准确的国内解析结果！  
+按照图中设置进行勾选设置，务必勾选绕过大陆功能来提升访问和下载性能。  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/2.png)  
 
 ### DNS 设置  
@@ -100,8 +97,9 @@ OpenClash 一些兜底的分流名单，保持最新没坏处。按照图中设�
 
 ### 版本更新    
 此页面用于更新 OpenClash 的内核以及 OpenClash 自身  
-建议选择 dev 版本，然后点击下方的一键更新。在 OpenClash 的“运行日志”页面可以查看更新结果，此操作可以顺带验证你的 OpenWrt 是否能顺利访问Github 或者你在之前设置的 CDN 比如 testingcf  
-如果使用过程中遇到错误，可以选择 master 版本，再点击一键更新即可切换回稳定版  
+**务必**选择 dev 版本，然后点击下方的一键更新。在 OpenClash 的“运行日志”页面可以查看更新结果，此操作可以顺带验证你的 OpenWrt 是否能顺利访问 Github 或者你在之前设置的 CDN 比如 testingcf  
+如果使用过程中遇到错误，可以选择 master 版本，再点击一键更新即可切换回稳定版，目前来看一些新特性必须 dev 版本的 OpenClash 和 Meta 才能支持，所以非特殊情况强烈建议使用 dev 版本  
+**如果你使用 dev 版本，下图中的界面将只显示 Meta 更新选项，这是正常的，因为另外两个内核早已停止更新（跑路）**   
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/core.png)  
 
 至此，OpenClash 中的常规设置设置完成  
@@ -109,6 +107,7 @@ OpenClash 一些兜底的分流名单，保持最新没坏处。按照图中设�
 ## 设置 OpenClash 覆写设置  
 ### DNS 设置  
 OpenWrt 是主路由的情况下，此处勾选按照图中进行勾选。使用运营商通告的 DNS，勾选“追加上游 DNS”。  
+注意“追加上游 DNS”会将你的 PPPoE 网关地址也追加为 DNS，而一些运营商的网关地址也可以提供 DNS 解析服务的，想不到吧？速度无需多言  
 旁路由不要勾选“追加上游 DNS”  
 如果你不打算使用运营商通告的 DNS 服务器，则不要勾选“追加上游 DNS”。如果你有 DDNS 服务的域名，填写进下方的 Filter 中。  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/7.png)  
@@ -155,8 +154,7 @@ https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/C
 
 ### 运行日志  
 在上一步操作中点击“更新配置”后，切换到运行日志页面观察 OpenClash 的启动情况  
-出现“OpenClash 启动成功，请等待服务器上线！”后，即表示 OpenClash 已经启动成功，但大陆域名绕过内核功能尚在生效中  
-稍等片刻，出现“提示：检测到 Dnsmasq 正常工作，还原防火墙 DNS 劫持规则...”，则为大陆域名绕过内核功能已经生效  
+出现“OpenClash 启动成功，请等待服务器上线！”后，即表示 OpenClash 已经启动成功  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/ok.png)  
 
 ### Dashboard 控制面板  
