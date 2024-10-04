@@ -137,6 +137,7 @@ OpenWrt 是主路由的情况下，此处勾选按照图中进行勾选。使用
 ### 开发者选项  
 按照图中内容，找到 Hash Demo 下的对应代码，取消注释并修改 true 为 false  
 `ruby_edit "$CONFIG_FILE" "['experimental']" "{'sniff-tls-sni'=>false}"`  
+新版本中似乎没有这一行选项，忽略本条即可。  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/9.png)  
 
 ### 配置订阅  
