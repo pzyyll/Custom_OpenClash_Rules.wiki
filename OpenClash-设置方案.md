@@ -24,10 +24,13 @@ https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置�
 当然了，我这里和运营商 DNS 在同一个城市，所以延迟表现比较优秀。如果你和运营商 DNS 不是同城的话，延迟可能就没那么优秀了，但一般也会优于第三方 DNS。  
 
 不过不用担心，还有延迟更低的另一种 DNS 可以使用：  
+
 **如果你是 PPPOE 拨号+主路由环境，那么按照本方案进行设置后，你的 PPPOE 拨号网关地址也会被一同添加为上游 DNS 用于解析国内域名，而一些运行商的 PPPOE 网关是提供 DNS 解析服务的，这一点绝大多数人都不知道。**  
-这个网关地址和你之间的延迟基本上在1ms左右，不会高于2ms，有时候甚至小于1ms，而且且基本不会存在大的浮动，延迟远远小于国内第三方 DNS 和运行商通告的非同城的 DNS 地址。
-以下是在晚间时段 ping 我的宽带运营商的 PPPOE 网关地址的延迟，和域名解析结果。如果有延迟 1-2ms 的 DNS 不用而转头去用第三方 DNS，那对上网体验肯定是负优化。     
-![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/pppoe_dns.png)
+这个网关地址和你之间的延迟基本上在1ms左右，不会高于2ms，有时候甚至小于1ms，而且且基本不会存在大的浮动，延迟远远小于国内第三方 DNS 和运行商通告的非同城的 DNS 地址。  
+以下是在晚间时段 ping 我的宽带运营商的 PPPOE 网关地址的延迟，和域名解析结果。如果有延迟 1-2ms 的 DNS 不用而转头去用第三方 DNS，那对上网体验肯定是负优化。  
+    
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/pppoe_dns.png)  
+网上某些帖子教小白用 AdGuardHome 一顿折腾，添加一堆没用的第三方 DNS，然后弄出来个 5ms 甚至更高的解析延迟完全就是负优化。真要追求速度还不如直接用运营商的 PPPOE 网关解析来的快。  
 
 按照本项目的方案设置后，运行商 DNS 只用于解析中国大陆域名，不存在污染问题，也不用担心运营商 DNS 没有 DoT/DoH 加密。海外域名全部远端解析取得离机场最近的 CDN，更没有污染  
 **除非你是使用的长城宽带之类的存在流量穿透的宽带线路，DNS 延迟很高或无法正确解析到离你地理位置最近的 CDN，否则根本就没有必要用 DNS 优化插件  **
