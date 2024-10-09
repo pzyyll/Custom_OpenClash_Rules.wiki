@@ -25,7 +25,7 @@ https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置�
 
 不过不用担心，还有延迟更低的另一种 DNS 可以使用：  
 **如果你是 PPPOE 拨号+主路由环境，那么按照本方案进行设置后，你的 PPPOE 拨号网关地址也会被一同添加为上游 DNS 用于解析国内域名，而一些运行商的 PPPOE 网关是提供 DNS 解析服务的，这一点绝大多数人都不知道。**  
-这个网关地址和你之间的延迟基本上在1ms左右，不会高于2ms，有时候甚至小于1ms，而且且基本不会存在大的浮动，延迟远远小于国内第三方 DNS 和非同城的运行商通告的 DNS 地址。
+这个网关地址和你之间的延迟基本上在1ms左右，不会高于2ms，有时候甚至小于1ms，而且且基本不会存在大的浮动，延迟远远小于国内第三方 DNS 和运行商通告的非同城的 DNS 地址。
 以下是在晚间时段 ping 我的宽带运营商的 PPPOE 网关地址的延迟，和域名解析结果。如果有延迟 1-2ms 的 DNS 不用而转头去用第三方 DNS，那对上网体验肯定是负优化。     
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/pppoe_dns.png)
 
