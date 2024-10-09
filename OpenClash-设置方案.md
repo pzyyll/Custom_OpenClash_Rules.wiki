@@ -17,11 +17,15 @@ https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置�
 * ### 关于 DNS  
 **强烈建议使用运营商通告的 DNS 进行国内域名的解析**，不论是解析速度还是结果的科学性，都不是第三方 DNS 可以比拟的  
 三大运营商的 DNS 都不存在对国内域名的污染，而且绝对是你的线路的最优解析结果，根本不需要用第三方 DNS 替代，更不需要用 SmartDNS 或 Mosdns 之类的工具选优  
+根据本人长期测试，三大运营商 DNS 提供的国内域名解析服务永远是最优最近的 CDN，和 DNS 插件优选的解析结果一致。
 以本人所在的城市为例，电信和联通线路的 DNS 延迟都非常低，及时是高峰时段，延迟也只有1-2毫秒，白天的话可以稳定只有 1 毫秒的延迟，这时候还去用 DNS 插件很有可能是负优化  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/pingdns.png)
-而且根据本人长期测试，三大运营商 DNS 提供的国内域名解析服务永远是最优最近的 CDN，和 DNS 插件优选的解析结果一致。  
-**此外，如果你是 PPPOE 拨号+主路由环境，那么按照本方案进行设置后，你的 PPPOE 拨号网关地址也会被一同添加为上游 DNS 用于解析国内域名，而一些运行商的 PPPOE 网关是提供 DNS 解析服务的，这一点绝大多数人都不知道。**  
-这个网关地址和你之间的延迟基本上在1ms左右，不会高于2ms，有时候甚至小于1ms，而且且基本不会存在大的浮动，延迟远远小于国内第三方 DNS 和运行商通告的 DNS 地址。
+
+当然了，我这里和运营商 DNS 在同一个城市，所以延迟表现比较优秀。如果你和运营商 DNS 不是同城的话，延迟可能就没那么优秀了，但一般也会优于第三方 DNS。  
+
+不过不用担心，还有延迟更低的另一种 DNS 可以使用：
+**如果你是 PPPOE 拨号+主路由环境，那么按照本方案进行设置后，你的 PPPOE 拨号网关地址也会被一同添加为上游 DNS 用于解析国内域名，而一些运行商的 PPPOE 网关是提供 DNS 解析服务的，这一点绝大多数人都不知道。**  
+这个网关地址和你之间的延迟基本上在1ms左右，不会高于2ms，有时候甚至小于1ms，而且且基本不会存在大的浮动，延迟远远小于国内第三方 DNS 和非同城的运行商通告的 DNS 地址。
 以下是在晚间时段 ping 我的宽带运营商的 PPPOE 网关地址的延迟，和域名解析结果。如果有延迟 1-2ms 的 DNS 不用而转头去用第三方 DNS，那对上网体验肯定是负优化。     
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/pppoe_dns.png)
 
