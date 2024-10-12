@@ -146,6 +146,11 @@ OpenWrt 是主路由的情况下，此处勾选按照图中进行勾选。使用
 所有设置按照图中进行即可  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/8.png)  
 
+### 规则设置  
+按照图中勾选，该功能有一定的副作用，具体见 https://github.com/vernesong/OpenClash/issues/3942  
+个人建议：有 BT、PT、P2P 下载需求的开启，没有的则关闭，建议自行取舍  
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/bt.png)
+
 ### 开发者选项  
 按照图中内容，找到 Hash Demo 下的对应代码，取消注释并修改 true 为 false  
 `ruby_edit "$CONFIG_FILE" "['experimental']" "{'sniff-tls-sni'=>false}"`  
