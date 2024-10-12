@@ -147,7 +147,7 @@ OpenWrt 是主路由的情况下，此处勾选按照图中进行勾选。使用
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/8.png)  
 
 ### 规则设置  
-按照图中勾选，该功能有一定的副作用，具体见 [vernesong/OpenClash#3942(https://github.com/vernesong/OpenClash/issues/39420)  
+按照图中勾选，该功能有一定的副作用，具体见 [vernesong/OpenClash#3942](https://github.com/vernesong/OpenClash/issues/39420)  
 个人建议：有 BT、PT、P2P 下载需求的开启，没有的则关闭  
 如果开启后仍然有相关流量走了代理，可以尝试将漏网之鱼策略组指定为直连，但是漏网之鱼策略组指定为直连会导致 DNS 泄露问题（仅仅是不能通过测试网站的测试，并非真正泄露），建议自行取舍  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/bt.png)
