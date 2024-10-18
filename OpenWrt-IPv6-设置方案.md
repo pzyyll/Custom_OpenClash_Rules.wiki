@@ -46,10 +46,11 @@
 图中为 DHCPv6 的设置，如果你需要启用 SLACC 功能，勾选 SLACC 即可。  
 SLACC 和 DHCPv6 可以同时开启，也可以开启其中之一。  
 
-**建议：务必启用 SLACC 功能，因为 Android 系统以及大量的智能家居设备，均不支持 DHCPv6。DHCPv6 功能根据个人需求选择是否开启即可**
+**务必启用 SLACC 功能，因为 Android 系统以及大量的智能家居设备，均不支持 DHCPv6。DHCPv6 功能根据个人需求选择是否开启即可**
+个人建议是启用 SLACC，关闭 DHCPv6。  
 
 注意：有些教程会推荐开启 eui64 功能，eui64 功能会依据设备的 MAC 地址来生成 IPv6 地址后缀  
-eui64 的优点是生成的 IPv6 地址相对固定不会变动，且不用像 DHCPv6 那样手动指定静态地址分配。缺点则是有泄露 MAC 地址的风险，因此不建议启用 eui64 功能。  
+eui64 的优点是生成的 IPv6 地址相对固定不会变动，且不用像 DHCPv6 那样手动指定静态地址分配。缺点则是有泄露 MAC 地址的风险，因此不建议启用 eui64 功能。本方案不包含 eui64 的设置内容。  
 
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-5.png)  
