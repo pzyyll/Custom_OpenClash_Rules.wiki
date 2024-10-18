@@ -43,9 +43,8 @@
 1、SLAAC（无状态）：IP 由局域网设备自身完全随机生成。  
 2、DHCPv6（有状态）：IP 由 OpenWrt 统一管理。  
 图中为 DHCPv6 的设置，如果你需要启用 SLACC 功能，勾选 SLACC 即可。  
-如果你需要局域网设备的 IPv6 地址整齐划一以及设置固定 IP 便于管理，那么请不要勾选 SLACC，在 Dnsmasq 中的静态地址分配页面可以设置每一个设备分配的 IPv6 地址后缀。  
-
-****个人建议建议务必开启 SLACC 功能，因为 Android 系统以及大量的智能家居设备，均不支持 DHCPv6 ！！****
+SLACC 和 DHCPv6 可以同时开启，也可以开启其中之一。  
+**建议：务必启用 SLACC 功能，因为 Android 系统以及大量的智能家居设备，均不支持 DHCPv6。DHCPv6 功能根据个人需求选择是否开启即可**
  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-5.png)  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-6.png)  
