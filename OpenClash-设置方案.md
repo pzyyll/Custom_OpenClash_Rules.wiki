@@ -208,7 +208,7 @@ https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/C
 https://ipleak.net/  
 正常情况下，页面上方应当出现你的机场节点的 IPv4 和 IPv6 地址，页面下方无中国大陆 DNS 出现即为 DNS 无泄漏情况  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/ipleak.png)  
-### 检查 IPv6 分流情况  
+### 检查 IPv6 分流情况（仅限使用了支持 IPv6 出站的节点）  
 访问 IPv6 test：https://ipv6-test.com/  
 网页中的“Address”项目应当显示当前节点的 IPv4 和 IPv6 地址，证明节点的 IPv4 和 IPv6 出站均正常工作  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/test66.png)  
@@ -227,7 +227,7 @@ https://ipleak.net/
 
 # 声明 
 本方案编写于2024年4月  
-项目维护者允许转载本方案内容和以本方案内容进行二次创作，比如以本项目内容制作视频等。  
+项目维护者允许转载本方案内容和以本方案内容进行二次创作，比如以本项目内容制作视频等，但不得从事非法活动。  
 Youtube 已经有上不止一个 UP 主搬运了本方案内容，当然肯定会有人说“OpenClash 设置就摆在那里都是巧合雷同罢了”  
 内容相同我无所谓，但是连原理解释和示例操作也雷同，甚至重点强调部分都相同，开发者选项也照抄，就差照着读了。  
 **虽然如此，但是这些形式我都不反对，毕竟任何搬运行为都是有利于小白的，制作视频盈利我也不反对，毕竟这也是要花时间的，也是付出时间的劳动。**  
