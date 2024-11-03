@@ -31,14 +31,7 @@ https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置�
 
 当然了，我这里和运营商 DNS 在同一个城市，所以延迟表现比较优秀。如果你和运营商 DNS 不是同城的话，延迟可能就没那么优秀了，但一般也会优于第三方 DNS。  
 
-不过不用担心，还有延迟更低的另一种 DNS 可以使用：  
-
-**如果你是 PPPOE 拨号+主路由环境，那么按照本方案进行设置后，你的 PPPOE 拨号网关地址也会被一同添加为上游 DNS 用于解析国内域名，而一些运行商的 PPPOE 网关是提供 DNS 解析服务的，这一点绝大多数人都不知道。**  
-这个运营商的 PPPOE 网关地址和你之间的延迟基本上在1ms左右，不会高于2ms，有时候甚至小于1ms，而且基本不会存在大的浮动，延迟远远小于国内第三方 DNS 和运行商通告的非同城的 DNS 地址。  
-以下是在晚间时段 ping 我的宽带运营商的 PPPOE 网关地址的延迟，和域名解析结果。如果有延迟 1-2ms 的 DNS 不用而转头去用第三方 DNS，那对上网体验肯定是负优化。  
-    
-![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/pppoe_dns.png)  
-网上某些帖子教小白用 AdGuardHome 一顿折腾，添加一堆没用的第三方 DNS，然后弄出来个 5ms 甚至更高的解析延迟完全就是负优化。真要追求速度还不如直接用运营商的 PPPOE 网关解析来的快。  
+网上某些帖子教小白用 AdGuardHome 一顿折腾，添加一堆没用的第三方 DNS，然后弄出来个 5ms 甚至更高的解析延迟完全就是负优化。别说什么乐观缓存，路由器上什么缓存都没有浏览器自身的 DNS 缓存作用大。  
 
 按照本项目的方案设置后，运行商 DNS 只用于解析中国大陆域名，不存在污染问题，也不用担心运营商 DNS 没有 DoT/DoH 加密。海外域名全部远端解析取得离机场最近的 CDN，更没有污染  
 **除非你是使用的长城宽带之类的存在流量穿透的宽带线路，DNS 延迟很高或无法正确解析到离你地理位置最近的 CDN，否则根本就没有必要用 DNS 优化插件  **
@@ -107,6 +100,8 @@ Fake-IP（增强）模式可以提供最佳的性能，如果出现了 NAT 问�
 ### IPv6 设置  
 如果你打算启用 IPv6 功能，并且你的节点支持 IPv6 出站，则按照本项目的方案中的 IPv6 设置方案完成 OpenWrt 的 IPv6 设置后，再设置此页面即可。  
 https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置方案  
+保证设置后 OpenClash 和 IPv6 功能完美兼容。  
+旁路由建议放弃 IPv6 功能
 如果你的节点不支持 IPv6 出站，或者你的 OpenWrt 没有开启 IPv6 功能，则禁用“IPv6 流量代理”和“允许 IPv6 类型 DNS 解析”  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/4.png)  
 
@@ -126,23 +121,23 @@ OpenClash 一些兜底的分流名单，保持最新没坏处。按照图中设�
 此页面用于更新 OpenClash 的内核以及 OpenClash 自身  
 **务必**选择 dev 版本，然后点击下方的一键更新。在 OpenClash 的“运行日志”页面可以查看更新结果，此操作可以顺带验证你的 OpenWrt 是否能顺利访问 Github 或者你在之前设置的 CDN 比如 testingcf  
 如果使用过程中遇到错误，可以选择 master 版本，再点击一键更新即可切换回稳定版，目前来看一些新特性必须 dev 版本的 OpenClash 和 Meta 才能支持，所以非特殊情况强烈建议使用 dev 版本  
-**如果你使用 dev 版本，下图中的界面将只显示 Meta 更新选项，这是正常的，因为另外两个内核早已停止更新（跑路）**   
+**如果你使用 dev 版本，下图中的界面将只显示 Meta 更新选项，这是正常的，因为另外两个内核早已停止更新（删库跑路）**   
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/core.png)  
+PS：项目维护者日常使用的也是 dev 版本的 OpenClash 和 Meta 内核  
 
 至此，OpenClash 中的常规设置设置完成  
 
 ## 设置 OpenClash 覆写设置  
 ### DNS 设置  
 OpenWrt 是主路由的情况下，此处勾选按照图中进行勾选。使用运营商通告的 DNS，勾选“追加上游 DNS”。  
-注意“追加上游 DNS”会将你的 PPPoE 网关地址也追加为 DNS，而一些运营商的网关地址也可以提供 DNS 解析服务的，想不到吧？速度无需多言  
-旁路由不要勾选“追加上游 DNS”  
-如果你不打算使用运营商通告的 DNS 服务器，则不要勾选“追加上游 DNS”。如果你有 DDNS 服务的域名，填写进下方的 Filter 中。  
+旁路由以及坚持使用其他 DNS 的用户，则不要勾选“追加上游 DNS”。  
+如果你有 DDNS 服务的域名，填写进下方的 Filter 中。  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/7.png)  
 **页面下方有 NameServer、Fallback 和 Default-NameServer 三个服务器分组，在本方案中应当取消全部的服务器勾选。**
-**如果你坚持不愿意使用运营商提供的 DNS**，则在 NameServer 中保留第一个勾选，并填入你要使用的国内第三方 DNS 的地址，例如 223.5.5.5，并且不要勾选“追加上游 DNS”。  
-**如果你使用 DNS 优化插件（如 SmartDNS 等）**，则在 NameServer 中保留第一个勾选，并填入 127.0.0.1:[Smart DNS 端口号]，并且不要勾选“追加上游 DNS”。  
-**如果你的 OpenWrt 是旁路由**， 则在 NameServer 中保留第一个勾选，并填入运营商 DNS 或者你要使用的其他国内第三方 DNS，并且不要勾选“追加上游 DNS”。  
-注意 NameServer 只用做 OpenClash 的规则判断的，而且本方案中 OpenClash 配置了绕过大陆功能，所以此处填入多个服务器并没有任何意义，更不要自作聪明的填写国外 DNS 服务器  
+**如果你坚持不愿意使用运营商提供的 DNS**，则不要勾选“追加上游 DNS”，并且在 NameServer 中保留第一个勾选，填入你要使用的国内第三方 DNS 的地址，例如 223.5.5.5。  
+**如果你使用 DNS 优化插件（如 SmartDNS 等）**，则不要勾选“追加上游 DNS”，并且在 NameServer 中保留第一个勾选，填入 127.0.0.1:[Smart DNS 端口号]。  
+**如果你的 OpenWrt 是旁路由**， 则不要勾选“追加上游 DNS”，并且在 NameServer 中保留第一个勾选，填入运营商 DNS 或者你要使用的其他国内第三方 DNS。  
+注意在本方案中，NameServer 只用做 OpenClash 的规则判断以及所有的直连域名解析，且本方案中 OpenClash 配置了绕过大陆功能，所以此处填入多个服务器并没有任何意义，更不要自作聪明的填写国外 DNS 服务器。  
 **再一次强烈建议此处全部取消勾选，配合上面一页设置的“追加上游 DNS”来使用运营商 DNS 从而提高解析速度！（仅限 OpenWrt 是主路由的情况下）**  
 为什么要取消 Fallback 服务器？在取消 Fallback 服务器勾选的情况下，OpenClash 会把域名发送到远端的机场服务器上进行解析，只有这样才会根据不同区域的节点取得理论上的最佳解析结果  
 设置完成后，点击页面下方的“保存配置”按钮  
@@ -156,11 +151,13 @@ OpenWrt 是主路由的情况下，此处勾选按照图中进行勾选。使用
 
 ### 规则设置  
 按照图中勾选，该功能有一定的副作用，具体见 [vernesong/OpenClash#3942](https://github.com/vernesong/OpenClash/issues/3942)  
-个人建议：有 BT、PT、P2P 下载需求的开启，没有的则关闭  
-如果开启后仍然有相关流量走了代理，可以尝试将漏网之鱼策略组指定为直连，但是漏网之鱼策略组指定为直连会导致 DNS 泄露问题（仅仅是不能通过测试网站的测试，并非真正泄露），建议自行取舍  
+个人建议：有 BT、PT、P2P 下载的较强需求的开启，没有的则关闭  
+如果开启后仍然有相关流量走了代理，可以尝试将漏网之鱼策略组指定为直连，但是漏网之鱼策略组指定为直连会导致 DNS 泄露问题（仅仅是不能通过测试网站的测试，并非真正泄露），建议自行取舍。  
+开启后，日志中可能出现少量 MATCH 报错，无需担心，不影响日常使用。  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/bt.png)
 
 ### 开发者选项  
+此项设置来自恩山论坛相关教程贴  
 按照图中内容，找到 Hash Demo 下的对应代码，取消注释并修改 true 为 false  
 `ruby_edit "$CONFIG_FILE" "['experimental']" "{'sniff-tls-sni'=>false}"`  
 新版本中似乎没有这一行选项，忽略本条即可。  
@@ -171,7 +168,7 @@ OpenWrt 是主路由的情况下，此处勾选按照图中进行勾选。使用
 OpenClash 在更新订阅的过程中会短暂中断，所以建议设置在不用网的时间段内更新，比如凌晨  
 设置好后点击“保存配置”，然后点击“添加”按钮，添加一个订阅  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/10.png)  
-按照图中内容填入订阅信息即可  
+按照图中内容填入订阅信息即可，如果你使用的是 Vless 节点，建议使用品云的订阅后端    
 注意，填入的订阅链接，必须是普通的节点订阅链接，或者 V2RayN 使用的订阅链接，不能填入机场提供的 Clash 订阅链接，否则无法转换  
 配置文件名随意填写。注意订阅转换模板选择“自定义模板”然后在下方填入本项目的自定义模板地址：  
 https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/Custom_Clash.ini  
