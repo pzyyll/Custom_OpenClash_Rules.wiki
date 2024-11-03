@@ -46,11 +46,12 @@
 图中为 DHCPv6 的设置，如果你需要启用 SLACC 功能，勾选 SLACC 即可。  
 SLACC 和 DHCPv6 可以同时开启，也可以开启其中之一。  
 
-**务必启用 SLACC 功能，因为 Android 系统以及大量的智能家居设备，均不支持 DHCPv6。DHCPv6 功能根据个人需求选择是否开启即可**
-个人建议是启用 SLACC，关闭 DHCPv6。  
+**务必启用 SLACC 功能，因为目前 Android 系统以及大量的智能家居设备，均不支持 DHCPv6。DHCPv6 功能根据个人需求选择是否开启即可**
+个人建议是启用 SLACC，关闭 DHCPv6，亦或同时开启。  
 
 注意：有些教程会推荐开启 eui64 功能，eui64 功能会依据设备的 MAC 地址来生成 IPv6 地址后缀  
-eui64 的优点是生成的 IPv6 地址相对固定不会变动，且不用像 DHCPv6 那样手动指定静态地址分配。缺点则是有泄露 MAC 地址的风险，因此不建议启用 eui64 功能。本方案不包含 eui64 的设置内容。  
+eui64 的优点是生成的 IPv6 地址相对固定不会变动，且不用像 DHCPv6 那样手动指定静态地址分配，对需要静态地址的用户使用起来更佳便捷。缺点则是有泄露 MAC 地址的风险，因此不建议启用 eui64 功能。本方案不包含 eui64 的设置内容。  
+关于 eui64 可以参考这里的设置：https://github.com/immortalwrt/user-FAQ/blob/main/immortalwrt%20%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E6%8C%87%E5%8C%97.md
 
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-5.png)  
@@ -66,7 +67,8 @@ eui64 的优点是生成的 IPv6 地址相对固定不会变动，且不用像 D
 至此，OpenWrt 的 IPv6 功能设置完毕。  
 
 ## Lean's LEDE 设置方案  
-手头所有设备均未使用 Lean's LEDE 源码固件，请自行摸索相关设置。 
+手头所有设备均未使用 Lean's LEDE 源码固件，单纯是因为个人更喜欢官方版和 ImmortalWrt，所以以后也不会有。  
+请自行摸索相关设置，设置内容相似。   
 
 ## 关于本地的 IPv6 DNS  
 需要说明一点，能否解析 IPv6 的 AAAA 地址并不取决于服务器自身是否有 IPv6 地址。比如当你的 OpenWrt 的上游 DNS 服务器提供 AAAA 记录解析时，你的 OpenWrt 的 Dnsmasq 就可以提供 IPv6 网站的解析服务，这和你通过 IPv4 还是 IPv6 去请求 Dnsmasq 解析是无关的。  
