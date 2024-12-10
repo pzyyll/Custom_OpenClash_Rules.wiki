@@ -72,7 +72,7 @@ OpenWrt 做主路由和旁路由时的设置差异，相关的步骤中会提及
 
 ### 确保 OpenWrt 可以正常访问 Github  
 **如果你的 OpenWrt 一直可以正常访问 Github 可以跳过此步骤**  
-确保你的路由器可以正常访问 Github，你可以提前使用上面的 hosts 一键脚本来合并 [GitHub520](https://github.com/521xueweihan/GitHub520) 加速规则至本机，或者提前在 OpenClash 中启用 Github 地址修改功能  
+确保你的路由器可以，提前在 OpenClash 中启用 Github 地址修改功能  
 进入**OpenClash > 覆写设置 > 常规设置**，在 Github 地址修改功能的下拉菜单中选择一个 CDN 节点，推荐选择 testingcf，建议根据自己的实际网络情况多做尝试，点击页面下方的“应用配置”即可生效。  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/0.png)  
 准备工作完成，开始设置 OpenClash  
