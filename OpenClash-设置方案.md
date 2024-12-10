@@ -64,6 +64,11 @@ OpenWrt 做主路由和旁路由时的设置差异，相关的步骤中会提及
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/wan-dns.png)  
 如果你使用的是旁路由，自行到主路由中查看运营商 DNS。  
 
+### 关闭 Dnsmasq 自带的 DNS 重定向功能  
+该功能位于 网络 > DHCP/DNS 页面中，务必关闭  
+若不关闭，有可能会引起 DNS 解析问题，并会导致本方案的广告拦截设置无法拦截国外域名  
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/Redirect.png)
+
 ### 确保 OpenWrt 可以正常访问 Github  
 **如果你的 OpenWrt 一直可以正常访问 Github 可以跳过此步骤**  
 确保你的路由器可以正常访问 Github，你可以提前使用上面的 hosts 一键脚本来合并 [GitHub520](https://github.com/521xueweihan/GitHub520) 加速规则至本机，或者提前在 OpenClash 中启用 Github 地址修改功能  
