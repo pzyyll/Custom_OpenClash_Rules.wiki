@@ -71,7 +71,7 @@ eui64 的优点是生成的 IPv6 地址相对固定不会变动，且不用像 D
 至此，OpenWrt 的 IPv6 功能设置完毕。  
 
 ## Lean's LEDE 设置方案  
-手头所有设备目前均不再使用 Lean's LEDE 源码固件，单纯是因为个人更喜欢官方版和 ImmortalWrt，所以以后也不会有。  
+手头所有设备目前均不再使用 Lean's LEDE 源码固件，单纯是因为个人更喜欢官方版和 ImmortalWrt，所以以后也不会有 LEDE 的设置方案。  
 请自行摸索相关设置，设置内容相似。   
 图片仅供参考  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/lede/pics/lede6-1.png)  
