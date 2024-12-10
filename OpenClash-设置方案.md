@@ -81,13 +81,19 @@ OpenWrt 做主路由和旁路由时的设置差异，相关的步骤中会提及
 所有未提及的页面，均不需要设置  
 ### 模式设置  
 首先设置运行模式，在页面下方点击切换到 Fake-IP 模式，然后上方的运行模式选择 **Fake-IP（增强）** ，勾选使用 Meta 内核，然后点击页面下方的“保存配置” 
-Fake-IP（增强）模式可以提供最佳的性能，如果出现了 NAT 问题，可以尝试切换为 Fake-IP（混合）模式。记得要勾选 UDP 转发，如果你的固件包含了 Docker 功能，直接选择 Fake-IP（混合）模式即可  
-为什么使用 Meta 内核？因为 Premium 内核和 TUN 早已不更新，且 Meta 内核有嗅探功能，几乎是唯一选择    
+Fake-IP（增强）模式可以提供最佳的性能，如果出现了 NAT 问题，可以尝试切换为 Fake-IP（混合）模式。记得要勾选 UDP 转发，如果你的固件包含了 Docker 功能，直接选择 Fake-IP（TUN）模式即可  
+目前 OpenClash 默认使用 Meta 内核，如果你的页面上有“使用 Meta 内核”这个选项，说明你的 OpenClash 版本太老旧，先更新插件。      
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/1.png)  
 
 ### 流量控制  
 按照图中设置进行勾选设置，务必勾选绕过大陆功能来提升访问和下载性能。  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/2.png)  
+如果你平时要使用 Google Play，请在 流量控制 > 绕过指定区域 IPv4 黑名单中添加如下四条域名：  
+services.googleapis.cn  
+googleapis.cn  
+xn--ngstr-lra8j.com  
+clientservices.googleapis.com  
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/blacklist-ipv4.png)  
 
 ### DNS 设置  
 设置使用 Dnsmasq 进行转发，顺手点一下“Fake-IP 持久化缓存清理”按钮，不用管是否提示出错，然后点击页面下方的“保存配置”  
@@ -115,6 +121,13 @@ https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置�
 旁路由建议放弃 IPv6 功能
 如果你的节点不支持 IPv6 出站，或者你的 OpenWrt 没有开启 IPv6 功能，则禁用“IPv6 流量代理”和“允许 IPv6 类型 DNS 解析”  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/4.png)  
+如果你启用了此处的 IPv6 功能，并且平时要使用 Google Play，请绕过指定区域 IPv6 黑名单中添加如下四条域名：  
+services.googleapis.cn  
+googleapis.cn  
+xn--ngstr-lra8j.com  
+clientservices.googleapis.com  
+
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/blacklist-ipv6.png)  
 
 ### GEO 数据库订阅  
 OpenClash 一些兜底的分流数据库，保持最新没有坏处。按照图中设置即可，具体用途不多做解释，可以自行查找相关资料。  
