@@ -217,6 +217,7 @@ https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/C
 在控制面版中可以按照个人喜好以及机场节点的情况更改对应分流策略的节点  
 本项目的订阅转换模板中包括的策略已经足以应对大部分的分流需求  
 **注意！考虑到流媒体用户大多需要简体中文资源，因此流媒体服务大多设置了默认为新加坡节点，如果你没有新加坡节点，记得自己手动切换为其他地区。  **
+**如果你是使用单一自建节点的用户，请在dashboard里将所有的策略组选择为你自建的节点！**  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/db2.png)
 
 至此，OpenClash 已经完美设置完毕！日常使用中几乎不需要打理，相关规则会根据你的设置每日自动更新上游规则，理论上只要不遇到bug，永远不用去人为操作。  
