@@ -71,8 +71,11 @@ eui64 的优点是生成的 IPv6 地址相对固定不会变动，且不用像 D
 至此，OpenWrt 的 IPv6 功能设置完毕。  
 
 ## Lean's LEDE 设置方案  
-手头所有设备均未使用 Lean's LEDE 源码固件，单纯是因为个人更喜欢官方版和 ImmortalWrt，所以以后也不会有。  
+手头所有设备目前均不再使用 Lean's LEDE 源码固件，单纯是因为个人更喜欢官方版和 ImmortalWrt，所以以后也不会有。  
 请自行摸索相关设置，设置内容相似。   
+图片仅供参考  
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/lede/pics/lede6-1.png)  
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/lede/pics/dhcpv6.png)
 
 ## 关于本地的 IPv6 DNS  
 需要说明一点，能否解析 IPv6 的 AAAA 地址并不取决于服务器自身是否有 IPv6 地址。比如当你的 OpenWrt 的上游 DNS 服务器提供 AAAA 记录解析时，你的 OpenWrt 的 Dnsmasq 就可以提供 IPv6 网站的解析服务，这和你通过 IPv4 还是 IPv6 去请求 Dnsmasq 解析是无关的。  
