@@ -97,7 +97,7 @@ clientservices.googleapis.com
 
 ### DNS 设置  
 设置使用 Dnsmasq 进行转发，顺手点一下“Fake-IP 持久化缓存清理”按钮，不用管是否提示出错，然后点击页面下方的“保存配置”  
-注意下方的 Dnsmasq 缓存选项，一定要禁用    
+注意务必勾选下方的“禁止 Dnsmasq 缓存 DNS”选项   
 
 “弃用第二 DNS 服务器“功能，可以指定一些域名强制使用你指定的 DNS 进行解析，并返回真实 IP。
 与 Fake-IP Filter 功能不同的是，第二 DNS 服务器解析的结果不受 OpenClash 的分流策略影响，而是跳过 OpenClash 直接交给指定的 DNS 服务器解析
