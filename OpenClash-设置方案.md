@@ -234,6 +234,8 @@ https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/C
 https://ipleak.net/  
 正常情况下，页面上方应当出现你的机场节点的 IPv4 和 IPv6 地址，页面下方无中国大陆 DNS 出现即为 DNS 无泄漏情况  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/ipleak.png)  
+注意：泄露检测以 https://ipleak.net/ 和 https://browserleaks.com/dns 的检测结果为准  
+某些 DNS 泄漏检测网站（例如 https://www.browserscan.net/zh/dns-leak）的检测服务器使用了某些 DDNS 机构的域名，为了确保 DDNS 服务不受影响，DDNS 类域名在本项目的规则中是强制直连的也就是使用国内服务器进行解析，因此无法通过此类检测网站的测试，属于正常现象，忽略即可。  
 ### 检查 IPv6 分流情况（仅限使用了支持 IPv6 出站的节点）  
 访问 IPv6 test：https://ipv6-test.com/  
 网页中的“Address”项目应当显示当前节点的 IPv4 和 IPv6 地址，证明节点的 IPv4 和 IPv6 出站均正常工作  
@@ -241,7 +243,7 @@ https://ipleak.net/
 分别访问 IPv6 测试网站 test-ipv6 的国内镜像站点和国外镜像站点  
 国内站点：https://testipv6.cn/  
 访问国内镜像站点时，检测页面上应当出现你的宽带的 IPv4 和 IPv6 地址以及国内运营商名称（比如 CHINA UNICOM 即为中国联通），并且以10/10的评分通过测试  
-**注意：近期发现 testipv6 的国内镜像站点改用海外 API 获取 IP，因此下图中有可能会显示海外 IP 地址，如果显示了海外 IP ，请忽略 IP 地址内容，仅关注是否通过测试即可！**
+**注意：近期发现 testipv6 的国内镜像站点改用海外 API 获取 IP，因此下图中国内站点有可能会显示海外 IP 地址，如果显示了海外 IP ，请忽略 IP 地址内容，仅关注是否通过测试即可！**
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/ipv61.png)  
 国外站点：http://test-ipv6.com/  
 访问国外镜像站点时，检测页面上应当出现你的机场节点的 IPv4 和 IPv6 地址以及节点服务器的网络运营商名称（比如 Akari Networks 之类的境外网络运营商），并且以10/10的评分通过测试  
