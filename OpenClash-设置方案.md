@@ -69,20 +69,25 @@ OpenWrt 做主路由和旁路由时的设置差异，相关的步骤中会提及
 
 ### 关闭 Dnsmasq 自带的 DNS 重定向功能  
 该功能位于 网络 > DHCP/DNS 页面中，务必关闭  
-若不关闭，有可能会引起 DNS 解析问题，并会导致本方案的广告拦截设置无法拦截国外域名  
+> 若不关闭，有可能会引起 DNS 解析问题，并会导致本方案的广告拦截设置无法拦截国外域名  
+
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/Redirect.png)
 
 ### 确保 OpenWrt 可以正常访问 Github  
-**如果你的 OpenWrt 一直可以正常访问 Github 可以跳过此步骤**  
-确保你的路由器可以，提前在 OpenClash 中启用 Github 地址修改功能  
+> OpenClash 的各项数据库以及插件和内核的更新，全部需要连接 GitHub 完成  
+> **如果你的 OpenWrt 一直可以正常访问 Github 可以跳过此步骤**  
+
+如果你的网络不能正常访问 Github ，提前在 OpenClash 中启用 Github 地址修改功能  
 进入**OpenClash > 覆写设置 > 常规设置**，在 Github 地址修改功能的下拉菜单中选择一个 CDN 节点，推荐选择 testingcf，建议根据自己的实际网络情况多做尝试，点击页面下方的“应用配置”即可生效。  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/0.png)  
 准备工作完成，开始设置 OpenClash  
 ## 设置 OpenClash 常规设置  
 以下列出了 OpenClash 的设置内容，每个需要设置的页面均有图文说明，按照方案逐页进行设置即可 
 所有未提及的页面，均不需要设置  
+
 ### 模式设置  
-**注意：本方案是适用 Fake-IP 模式的，如果你不愿意使用 Fake-IP 模式，可以关闭页面了**  
+> **注意：本方案是适用 Fake-IP 模式的，如果你不愿意使用 Fake-IP 模式，可以关闭页面了**  
+
 首先设置运行模式，在页面下方点击切换到 Fake-IP 模式，然后上方的运行模式选择 **Fake-IP（增强）** ，勾选使用 Meta 内核，然后点击页面下方的“保存配置” 
 如果你的页面上没有“使用 Meta 内核”的选项，是正常的，因为后来 OpenClash 只有 Meta 一个内核可选。  
 Fake-IP（增强）模式可以提供最佳的性能，如果出现了 NAT 问题，可以尝试切换为 Fake-IP（混合）模式。记得要勾选 UDP 转发，如果你的固件包含了 Docker 功能，直接选择 Fake-IP（TUN）模式即可  
@@ -103,9 +108,9 @@ clientservices.googleapis.com
 设置使用 Dnsmasq 进行转发，顺手点一下“Fake-IP 持久化缓存清理”按钮，不用管是否提示出错，然后点击页面下方的“保存配置”  
 注意务必勾选下方的“禁止 Dnsmasq 缓存 DNS”选项   
 
-“弃用第二 DNS 服务器“功能，可以指定一些域名强制使用你指定的 DNS 进行解析，并返回真实 IP。
+“启用第二 DNS 服务器“功能，可以指定一些域名强制使用你指定的 DNS 进行解析，并返回真实 IP。
 与 Fake-IP Filter 功能不同的是，第二 DNS 服务器解析的结果不受 OpenClash 的分流策略影响，而是跳过 OpenClash 直接交给指定的 DNS 服务器解析
-所以此处建议填入国内 DNS 服务器，域名填写可能会被误识别为国外域名并且需要返回真实 IP 的域名，**比如你的 DDNS 域名**
+所以此处建议填入国内 DNS 服务器，域名填写可能会被误识别为国外域名并且需要返回真实 IP 的域名，**比如你的本机的 DDNS 域名**  
 （图片懒得更新了）
 [](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/3.png)  
 
@@ -125,7 +130,7 @@ clientservices.googleapis.com
 如果你打算启用 IPv6 功能，并且你的节点支持 IPv6 出站，则按照本项目的方案中的 IPv6 设置方案完成 OpenWrt 的 IPv6 设置后，再设置此页面即可。  
 https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置方案  
 保证设置后 OpenClash 和 IPv6 功能完美兼容。  
-旁路由建议放弃 IPv6 功能
+旁路由建议放弃 IPv6 功能，或者自己折腾寻找出路  
 如果你的节点不支持 IPv6 出站，或者你的 OpenWrt 没有开启 IPv6 功能，则禁用“IPv6 流量代理”和“允许 IPv6 类型 DNS 解析”  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/4.png)  
 如果你启用了此处的 IPv6 功能，并且平时要使用 Google Play，请绕过指定区域 IPv6 黑名单中添加如下四条域名：  
