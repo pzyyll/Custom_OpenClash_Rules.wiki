@@ -12,7 +12,8 @@
 > 7. 每日自动更新一次上游规则，一次设置，长期无人值守，不用折腾。即使 OpenClash 出现问题未能启动，也不影响正常上网。  
 
 ## 关于旁路由
-不建议部署旁路由，强烈建议使用 OpenWrt 作为唯一主路由。  
+> 不建议部署旁路由，强烈建议使用 OpenWrt 作为唯一主路由。  
+
 我个人始终坚持认为如果一个主路由可以满足使用需求的情况下，用旁路由纯粹就是脱裤子放屁。  
 在宽带已经白菜价的今天，流控和多拨从来就不是家庭环境和类家庭环境下的刚需，99%的使用需求都可以用一个 OpenWrt 主路由来解决，增加旁路由纯粹就是给自己找麻烦。  
 软路由≠旁路由，我很反感网上那些一提软路由上来就是旁路由的教程，完全就是坑小白，**如无必要，勿增实体**。  
@@ -20,6 +21,7 @@
 所以下文的设置内容虽然都是根据主路由环境而设置的，但是亦在旁路由涉及的设置差异方面进行了对应的说明，请旁路由用户根据自身理解自行修改对应的设置。未说明的部分无需改变。    
 
 本项目 issue 和 TG 群组内出现的问题，90%都是和旁路由有关，更加印证了我的观点。  
+旁路由环境的相关提问，是否解答看经验和心情。  
 
 ## 关于 IPv6
 在确保你的节点支持 IPv6 出站的情况下，搭配本项目另一个方案实现 OpenClash 和 IPv6 的完美兼容  
@@ -40,7 +42,8 @@ https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置�
 按照本项目的方案设置后，运行商 DNS 只用于解析中国大陆域名，不存在污染问题，也不用担心运营商 DNS 没有 DoT/DoH 加密。海外域名全部远端解析取得离机场最近的 CDN，更没有污染  
 **除非你是使用的长城宽带之类的存在流量穿透的宽带线路，DNS 延迟很高或无法正确解析到离你地理位置最近的 CDN，否则根本就没有必要用 DNS 优化插件**  
 **如果你非要认为 1ms 的解析时间差距会明显影响上网体验，那我无话可说，一定要使用第三方 DNS 或者 DNS 优化插件的话，方案中对应步骤会提及如何进行设置**  
-* ## 关于广告过滤  
+
+## 关于广告过滤  
 按照本项目方案，只使用 OpenClash 一个插件，且中国大陆域名均绕过了 OpenClash 内核，因此无法依靠 OpenClash 的规则来完成广告过滤  
 所以本方案使用了 Dnsmasq 来实现广告过滤功能，借助 OpenClash 的“开发者选项”，实现 OpenClash 每次启动时，为 Dnsmasq 拉取最新的广告过滤规则。同时由于 OpenClash 每次启动会重启 Dnsmasq，可以使广告过滤规则即时生效。   
 具体本项目Wiki中的方案：  
@@ -53,7 +56,8 @@ uci 一键设置脚本可以实现一键应用本方案的设置内容至 OpenCl
 (主要还是我懒，给自己找个理由)  
 
 # OpenClash 图文设置方案  
-严格按照文字和图片中的内容进行设置，其他选项不清楚如何设置的，照抄即可。  
+> 严格按照文字和图片中的内容进行设置，其他选项不清楚如何设置的，照抄即可。  
+
 **一定要认真阅读，一定要认真阅读，一定要认真阅读，不要跳着看，不要抄图片不看文字！否则可能会错过关键设置！**  
 OpenWrt 做主路由和旁路由时的设置差异，相关的步骤中会提及，按照你的情况选择就行  
 不懂的情况下不要自己乱改设置！必须使用本项目的订阅模板！否则不保证效果正常。  
@@ -63,7 +67,8 @@ OpenWrt 做主路由和旁路由时的设置差异，相关的步骤中会提及
 
 ## 准备工作  
 * ### 查看运行商通告的 DNS  
-旁路由跳过此步骤  
+> 旁路由跳过此步骤  
+
 首选确保你的 WAN 口设置中勾选了“自动获取 DNS 服务器”，这样才能获取到运营商下发的 DNS    
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/wan1.png)  
 然后在 OpenWrt 的首页查看是否取得了运营商下发的 DNS，如果你打算使用其他的国内第三方 DNS，可以跳过此步骤。  
@@ -102,10 +107,11 @@ Fake-IP（增强）模式可以提供最佳的性能，如果出现了 NAT 问�
 按照图中设置进行勾选设置，务必勾选绕过大陆功能来提升访问和下载性能。  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/2.png)  
 如果你平时要使用 Google Play，请在 流量控制 > 绕过指定区域 IPv4 黑名单中添加如下四条域名：  
-services.googleapis.cn  
-googleapis.cn  
-xn--ngstr-lra8j.com  
-clientservices.googleapis.com  
+> services.googleapis.cn  
+> googleapis.cn  
+> xn--ngstr-lra8j.com  
+> clientservices.googleapis.com  
+
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/blacklist-ipv4.png)  
 
 * ### DNS 设置  
@@ -174,10 +180,11 @@ OpenWrt 是主路由的情况下，此处勾选按照图中进行勾选。使用
 旁路由以及坚持使用其他 DNS 的用户，则不要勾选“追加上游 DNS”。  
 如果你有 DDNS 服务的域名，填写进下方的 Filter 中。  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/7.png)  
-**页面下方有 NameServer、Fallback 和 Default-NameServer 三个服务器分组，在本方案中应当取消全部的服务器勾选。**
-**如果你坚持不愿意使用运营商提供的 DNS**，则不要勾选“追加上游 DNS”，并且在 NameServer 中保留第一个勾选，填入你要使用的国内第三方 DNS 的地址，例如 223.5.5.5。  
-**如果你使用 DNS 优化插件（如 SmartDNS 等）**，则不要勾选“追加上游 DNS”，并且在 NameServer 中保留第一个勾选，填入 127.0.0.1:[Smart DNS 端口号]。  
-**如果你的 OpenWrt 是旁路由**， 则不要勾选“追加上游 DNS”，并且在 NameServer 中保留第一个勾选，填入运营商 DNS 或者你要使用的其他国内第三方 DNS。  
+> **页面下方有 NameServer、Fallback 和 Default-NameServer 三个服务器分组，在本方案中应当取消全部的服务器勾选。**
+> **如果你坚持不愿意使用运营商提供的 DNS**，则不要勾选“追加上游 DNS”，并且在 NameServer 中保留第一个勾选，填入你要使用的国内第三方 DNS 的地址，例如 223.5.5.5。  
+> **如果你使用 DNS 优化插件（如 SmartDNS 等）**，则不要勾选“追加上游 DNS”，并且在 NameServer 中保留第一个勾选，填入 127.0.0.1:[Smart DNS 端口号]。  
+> **如果你的 OpenWrt 是旁路由**， 则不要勾选“追加上游 DNS”，并且在 NameServer 中保留第一个勾选，填入运营商 DNS 或者你要使用的其他国内第三方 DNS。  
+
 注意在本方案中，NameServer 只用做 OpenClash 的规则判断以及所有的直连域名解析，且本方案中 OpenClash 配置了绕过大陆功能，所以此处填入多个服务器并没有任何意义，更不要自作聪明的填写国外 DNS 服务器。  
 **再一次强烈建议此处全部取消勾选，配合上面一页设置的“追加上游 DNS”来使用运营商 DNS 从而提高解析速度！（仅限 OpenWrt 是主路由的情况下）**  
 为什么要取消 Fallback 服务器？在取消 Fallback 服务器勾选的情况下，OpenClash 会把域名发送到远端的机场服务器上进行解析，只有这样才会根据不同区域的节点取得理论上的最佳解析结果  
