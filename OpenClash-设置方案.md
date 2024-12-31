@@ -11,7 +11,7 @@
 > 6. 在 OpenWrt 拥有 IPv6 以及节点支持 IPv6 出站的情况下，**实现 OpenClash 和 IPv6 的完美兼容和分流**；  
 > 7. 每日自动更新一次上游规则，一次设置，长期无人值守，不用折腾。即使 OpenClash 出现问题未能启动，也不影响正常上网。  
 
-* ## 关于旁路由
+## 关于旁路由
 不建议部署旁路由，强烈建议使用 OpenWrt 作为唯一主路由。  
 我个人始终坚持认为如果一个主路由可以满足使用需求的情况下，用旁路由纯粹就是脱裤子放屁。  
 在宽带已经白菜价的今天，流控和多拨从来就不是家庭环境和类家庭环境下的刚需，99%的使用需求都可以用一个 OpenWrt 主路由来解决，增加旁路由纯粹就是给自己找麻烦。  
@@ -21,11 +21,11 @@
 
 本项目 issue 和 TG 群组内出现的问题，90%都是和旁路由有关，更加印证了我的观点。  
 
-* ## 关于 IPv6
+## 关于 IPv6
 在确保你的节点支持 IPv6 出站的情况下，搭配本项目另一个方案实现 OpenClash 和 IPv6 的完美兼容  
 https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置方案  
 不清楚自己的节点是否支持 IPv6 的话，可以向机场客服发工单来确定，或者按照方案内容进行设置后测试节点如果不具备 IPv6 出站能力再关闭 OpenClash 的 IPv6 功能  
-* ## 关于 DNS  
+## 关于 DNS  
 > **强烈建议使用运营商通告的 DNS 进行国内域名的解析**，不论是解析速度还是结果的科学性，都不是第三方 DNS 可以比拟的  
 
 三大运营商的 DNS 都不存在对国内域名的污染，而且绝对是你的线路的最优解析结果，根本不需要用第三方 DNS 替代，更不需要用 SmartDNS 或 Mosdns 之类的工具选优  
@@ -46,7 +46,7 @@ https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置�
 具体本项目Wiki中的方案：  
 [广告拦截设置方法](https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/%E6%97%A0%E6%8F%92%E4%BB%B6%E5%B9%BF%E5%91%8A%E6%8B%A6%E6%88%AA%E5%8A%9F%E8%83%BD%E8%AE%BE%E7%BD%AE%E6%96%B9%E6%A1%88)  
 
-* ## 为何不提供 uci 一键设置脚本  
+## 为何不提供 uci 一键设置脚本  
 uci 一键设置脚本可以实现一键应用本方案的设置内容至 OpenClash 中，从技术上来说毫无难度。  
 但是项目维护者坚持认为，授人以鱼不如授人以渔，希望看到本方案的小白可以按图索骥，亲手完成设置，并由此延伸至了解 OpenClash 的各项设置的功能。  
 因此，暂时不提供一键设置脚本，也许以后会吧……  
@@ -62,7 +62,7 @@ OpenWrt 做主路由和旁路由时的设置差异，相关的步骤中会提及
 如果你有个性化需求，先通过本方案搞明白设置，后续 fork 本项目自己修改模板即可。  
 
 ## 准备工作  
-### 查看运行商通告的 DNS  
+* ### 查看运行商通告的 DNS  
 旁路由跳过此步骤  
 首选确保你的 WAN 口设置中勾选了“自动获取 DNS 服务器”，这样才能获取到运营商下发的 DNS    
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/wan1.png)  
@@ -70,13 +70,13 @@ OpenWrt 做主路由和旁路由时的设置差异，相关的步骤中会提及
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/wan-dns.png)  
 如果你使用的是旁路由，自行到主路由中查看运营商 DNS。  
 
-### 关闭 Dnsmasq 自带的 DNS 重定向功能  
+* ### 关闭 Dnsmasq 自带的 DNS 重定向功能  
 该功能位于 网络 > DHCP/DNS 页面中，务必关闭  
 > 若不关闭，有可能会引起 DNS 解析问题，并会导致本方案的广告拦截设置无法拦截国外域名  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/Redirect.png)
 
-### 确保 OpenWrt 可以正常访问 Github  
+* ### 确保 OpenWrt 可以正常访问 Github  
 > OpenClash 的各项数据库以及插件和内核的更新，全部需要连接 GitHub 完成  
 > **如果你的 OpenWrt 一直可以正常访问 Github 可以跳过此步骤**  
 
@@ -84,11 +84,12 @@ OpenWrt 做主路由和旁路由时的设置差异，相关的步骤中会提及
 进入**OpenClash > 覆写设置 > 常规设置**，在 Github 地址修改功能的下拉菜单中选择一个 CDN 节点，推荐选择 testingcf，建议根据自己的实际网络情况多做尝试，点击页面下方的“应用配置”即可生效。  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/0.png)  
 准备工作完成，开始设置 OpenClash  
+
 ## 设置 OpenClash 常规设置  
 以下列出了 OpenClash 的设置内容，每个需要设置的页面均有图文说明，按照方案逐页进行设置即可 
 所有未提及的页面，均不需要设置  
 
-### 模式设置  
+* ### 模式设置  
 > **注意：本方案是适用 Fake-IP 模式的，如果你不愿意使用 Fake-IP 模式，可以关闭页面了**  
 
 首先设置运行模式，在页面下方点击切换到 Fake-IP 模式，然后上方的运行模式选择 **Fake-IP（增强）** ，勾选使用 Meta 内核，然后点击页面下方的“保存配置” 
@@ -97,7 +98,7 @@ Fake-IP（增强）模式可以提供最佳的性能，如果出现了 NAT 问�
 目前 OpenClash 默认使用 Meta 内核，如果你的页面上有“使用 Meta 内核”这个选项，说明你的 OpenClash 版本太老旧，先更新插件。      
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/1.png)  
 
-### 流量控制  
+* ### 流量控制  
 按照图中设置进行勾选设置，务必勾选绕过大陆功能来提升访问和下载性能。  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/2.png)  
 如果你平时要使用 Google Play，请在 流量控制 > 绕过指定区域 IPv4 黑名单中添加如下四条域名：  
@@ -107,7 +108,7 @@ xn--ngstr-lra8j.com
 clientservices.googleapis.com  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/blacklist-ipv4.png)  
 
-### DNS 设置  
+* ### DNS 设置  
 设置使用 Dnsmasq 进行转发，顺手点一下“Fake-IP 持久化缓存清理”按钮，不用管是否提示出错，然后点击页面下方的“保存配置”  
 注意务必勾选下方的“禁止 Dnsmasq 缓存 DNS”选项   
 
@@ -117,7 +118,7 @@ clientservices.googleapis.com
 （图片懒得更新了）
 [](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/3.png)  
 
-### 流媒体增强（可选）  
+* ### 流媒体增强（可选）  
 此处设置主要用于使 OpenClash 可在流媒体分流时在众多节点中自动选择解锁对应区域的流媒体服务的节点，此功能主要用于在一些流媒体解锁不稳定且混乱的杂牌机场中自动寻找对应的节点。  
 **如果你所使用的机场的流媒体解锁服务相对比较稳定，或者已经知晓你所使用的机场哪些节点可以解锁你所需要的区域的流媒体服务，则可以跳过此页面的设置，设置完成后在 Clash 的控制面板中自行选择即可。**
 如果你要使用自动选择节点的功能，首先勾选你要使用的流媒体服务，比如 Netflix，然后按照本方案的策略组名称在“策略组筛选”中进行填写，本方案中流媒体相关的策略组包括 Netflix、YouTube、Disney+等等  
@@ -129,7 +130,7 @@ clientservices.googleapis.com
 在 OpenClash 启动后，会在日志中输出解锁结果  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/stream.png)  
 
-### IPv6 设置  
+* ### IPv6 设置  
 如果你打算启用 IPv6 功能，并且你的节点支持 IPv6 出站，则按照本项目的方案中的 IPv6 设置方案完成 OpenWrt 的 IPv6 设置后，再设置此页面即可。  
 https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置方案  
 保证设置后 OpenClash 和 IPv6 功能完美兼容。  
@@ -144,19 +145,19 @@ clientservices.googleapis.com
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/blacklist-ipv6.png)  
 
-### GEO 数据库订阅  
+* ### GEO 数据库订阅  
 OpenClash 一些兜底的分流数据库，保持最新没有坏处。按照图中设置即可，具体用途不多做解释，可以自行查找相关资料。  
 注意，每次数据库更新成功后 OpenClash 会自动重启，建议设置更新时间为不用网的时候，比如凌晨。  
 设置完后点击页面下方的“保存设置”，然后顺手把三个“检查并更新”按钮都点一遍。在 OpenClash 的“运行日志”页面可以查看更新结果，此操作可以顺带验证你的 OpenWrt 是否能顺利访问Github 或者你在之前设置的 CDN 比如 testingcf  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/5.png)  
 
-### 大陆白名单订阅  
+* ### 大陆白名单订阅  
 OpenClash 一些兜底的分流名单，保持最新没坏处。按照图中设置即可，具体用途不多做解释，可以自行查找相关资料。  
 注意，每次白名单更新成功后 OpenClash 会自动重启，建议设置更新时间为不用网的时候，比如凌晨。  
 设置完后点击页面下方的“保存设置”，然后顺手把“检查并更新”按钮点一下。在 OpenClash 的“运行日志”页面可以查看更新结果，此操作可以顺带验证你的 OpenWrt 是否能顺利访问Github 或者你在之前设置的 CDN 比如 testingcf  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/6.png)  
 
-### 版本更新    
+* ### 版本更新    
 此页面用于更新 OpenClash 的内核以及 OpenClash 自身  
 **建议**选择 dev 版本，然后点击下方的一键更新。在 OpenClash 的“运行日志”页面可以查看更新结果，此操作可以顺带验证你的 OpenWrt 是否能顺利访问 Github 或者你在之前设置的 CDN 比如 testingcf  
 如果使用过程中遇到错误，可以选择 master 版本，再点击一键更新即可切换回稳定版，目前来看一些新特性必须 dev 版本的 OpenClash 和 Meta 才能支持，所以非特殊情况强烈建议使用 dev 版本  
@@ -168,7 +169,7 @@ PS：本项目维护者日常使用的也是 dev 版本的 OpenClash 和 Meta �
 至此，OpenClash 中的常规设置设置完成  
 
 ## 设置 OpenClash 覆写设置  
-### DNS 设置  
+* ### DNS 设置  
 OpenWrt 是主路由的情况下，此处勾选按照图中进行勾选。使用运营商通告的 DNS，勾选“追加上游 DNS”。  
 旁路由以及坚持使用其他 DNS 的用户，则不要勾选“追加上游 DNS”。  
 如果你有 DDNS 服务的域名，填写进下方的 Filter 中。  
@@ -185,25 +186,27 @@ OpenWrt 是主路由的情况下，此处勾选按照图中进行勾选。使用
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/dns2.png)
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/dns3.png)  
 
-### Meta 设置  
+* ### Meta 设置  
 所有设置按照图中进行即可  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/8.png)  
 
-### 规则设置  
+* ### 规则设置  
 按照图中勾选，该功能有一定的副作用，具体见 [vernesong/OpenClash#3942](https://github.com/vernesong/OpenClash/issues/3942)  
 个人建议：有 BT、PT、P2P 下载的较强需求的开启，没有的则关闭  
 如果开启后仍然有相关流量走了代理，可以尝试将漏网之鱼策略组指定为直连，但是漏网之鱼策略组指定为直连会导致 DNS 泄露问题（仅仅是不能通过测试网站的测试，并非真正泄露），建议自行取舍。  
 开启后，日志中可能出现少量 MATCH 报错，无需担心，不影响日常使用。  
+
+下方的“自定义规则”勾选后会出现文本框，可以添加你想附加的规则，具体格式见文本框内的注释，此处不做赘述。  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/bt.png)
 
-### 开发者选项  
+* ### 开发者选项  
 此项设置来自恩山论坛相关教程贴  
 按照图中内容，找到 Hash Demo 下的对应代码，取消注释并修改 true 为 false  
 `ruby_edit "$CONFIG_FILE" "['experimental']" "{'sniff-tls-sni'=>false}"`  
 新版本中似乎没有这一行选项，忽略本条即可。  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/9.png)  
 
-### 配置订阅  
+* ### 配置订阅  
 在页面中设置一个更新时间，因为本方案中使用的订阅模板使用了大量的第三方规则，而这些规则中的大部分是每天更新的，因此建议同样设置订阅更新时间为每天更新。  
 OpenClash 在更新订阅的过程中会短暂中断，所以建议设置在不用网的时间段内更新，比如凌晨  
 设置好后点击“保存配置”，然后点击“添加”按钮，添加一个订阅  
@@ -222,12 +225,12 @@ https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/C
 点击配置订阅页面中的“更新配置”按钮，OpenClash 即可开始更新配置并启动  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/start.png)  
 
-### 运行日志  
+* ### 运行日志  
 在上一步操作中点击“更新配置”后，切换到运行日志页面观察 OpenClash 的启动情况  
 出现“OpenClash 启动成功，请等待服务器上线！”后，即表示 OpenClash 已经启动成功  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/ok.png)  
 
-### Dashboard 控制面板  
+* ### Dashboard 控制面板  
 在 OpenClash 的运行状态页面中，点击 Dashboard 控制面板按钮启动控制面板  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/db1.png)  
 在控制面版中可以按照个人喜好以及机场节点的情况更改对应分流策略的节点  
@@ -241,14 +244,14 @@ https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/C
 ## 检验结果  
 下面检查以下你按照本方案实现的效果吧！  
 注意，Clash 面板中，“漏网之鱼”策略组不要选择直连！
-### 检查 DNS 是否存在泄漏  
+* ### 检查 DNS 是否存在泄漏  
 访问 IPLEAK.NET 检查 DNS 是否存在泄漏  
 https://ipleak.net/  
 正常情况下，页面上方应当出现你的机场节点的 IPv4 和 IPv6 地址，页面下方无中国大陆 DNS 出现即为 DNS 无泄漏情况  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/ipleak.png)  
 注意：泄露检测以 https://ipleak.net/ 和 https://browserleaks.com/dns 的检测结果为准  
 某些 DNS 泄漏检测网站（例如 https://www.browserscan.net/zh/dns-leak）的检测服务器使用了某些 DDNS 机构的域名，为了确保 DDNS 服务不受影响，DDNS 类域名在本项目的规则中是强制直连的也就是使用国内服务器进行解析，因此无法通过此类检测网站的测试，属于正常现象，忽略即可。  
-### 检查 IPv6 分流情况（仅限使用了支持 IPv6 出站的节点）  
+* ### 检查 IPv6 分流情况（仅限使用了支持 IPv6 出站的节点）  
 访问 IPv6 test：https://ipv6-test.com/  
 网页中的“Address”项目应当显示当前节点的 IPv4 和 IPv6 地址，证明节点的 IPv4 和 IPv6 出站均正常工作  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/test66.png)  
