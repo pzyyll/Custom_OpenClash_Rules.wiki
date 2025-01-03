@@ -3,6 +3,7 @@
 
 ## 本方案所实现的效果  
 严格按照本方案的内容去设置你的 OpenClash 插件，无需套娃其他工具（如 Mosdns）即可实现以下功能：  
+
 > 1. **闪电般的国内访问速度**，国内域名和 IP 地址访问绕过 OpenClash 内核，对国内访问和下载的影响降低到几乎为零。
 > 2. **完美的 DNS 解析分流**，大陆域名使用运行商 DNS 或者你设置的 DNS 进行解析，国外域名使用节点服务器的 DNS 进行解析，取得理论上的最佳最快解析结果；  
 > 3. **DNS 无污染，无泄漏**；  
@@ -55,6 +56,8 @@ uci 一键设置脚本可以实现一键应用本方案的设置内容至 OpenCl
 因此，暂时不提供一键设置脚本，也许以后会吧……  
 (主要还是我懒，给自己找个理由)  
 
+***
+
 # OpenClash 图文设置方案  
 > 严格按照文字和图片中的内容进行设置，其他选项不清楚如何设置的，照抄即可。  
 
@@ -89,6 +92,8 @@ OpenWrt 做主路由和旁路由时的设置差异，相关的步骤中会提及
 进入**OpenClash > 覆写设置 > 常规设置**，在 Github 地址修改功能的下拉菜单中选择一个 CDN 节点，推荐选择 testingcf，建议根据自己的实际网络情况多做尝试，点击页面下方的“应用配置”即可生效。  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/0.png)  
 准备工作完成，开始设置 OpenClash  
+
+***
 
 ## 设置 OpenClash 常规设置  
 以下列出了 OpenClash 的设置内容，每个需要设置的页面均有图文说明，按照方案逐页进行设置即可 
@@ -137,7 +142,8 @@ Fake-IP（增强）模式可以提供最佳的性能，如果出现了 NAT 问�
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/stream.png)  
 
 * ### IPv6 设置  
-如果你打算启用 IPv6 功能，并且你的节点支持 IPv6 出站，则按照本项目的方案中的 IPv6 设置方案完成 OpenWrt 的 IPv6 设置后，再设置此页面即可。  
+> 如果你打算启用 IPv6 功能，并且你的节点支持 IPv6 出站，则按照本项目的方案中的 IPv6 设置方案完成 OpenWrt 的 IPv6 设置后，再设置此页面即可。  
+
 https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置方案  
 保证设置后 OpenClash 和 IPv6 功能完美兼容。  
 旁路由建议放弃 IPv6 功能，或者自己折腾寻找出路  
@@ -174,6 +180,8 @@ PS：本项目维护者日常使用的也是 dev 版本的 OpenClash 和 Meta �
 
 至此，OpenClash 中的常规设置设置完成  
 
+***
+
 ## 设置 OpenClash 覆写设置  
 * ### DNS 设置  
 OpenWrt 是主路由的情况下，此处勾选按照图中进行勾选。使用运营商通告的 DNS，勾选“追加上游 DNS”。  
@@ -203,8 +211,11 @@ OpenWrt 是主路由的情况下，此处勾选按照图中进行勾选。使用
 如果开启后仍然有相关流量走了代理，可以尝试将漏网之鱼策略组指定为直连，但是漏网之鱼策略组指定为直连会导致 DNS 泄露问题（仅仅是不能通过测试网站的测试，并非真正泄露），建议自行取舍。  
 开启后，日志中可能出现少量 MATCH 报错，无需担心，不影响日常使用。  
 
+  
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/bt.png)  
+
 下方的“自定义规则”勾选后会出现文本框，可以添加你想附加的规则，具体格式见文本框内的注释，此处不做赘述。  
-![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/bt.png)
+具体参考：[如何添加自定义规则](https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/%E5%85%B6%E4%BB%96%E8%AF%B4%E6%98%8E#%E5%A6%82%E4%BD%95%E6%B7%BB%E5%8A%A0%E8%87%AA%E5%AE%9A%E4%B9%89%E8%A7%84%E5%88%99)  
 
 * ### 开发者选项  
 此项设置来自恩山论坛相关教程贴  
@@ -213,20 +224,30 @@ OpenWrt 是主路由的情况下，此处勾选按照图中进行勾选。使用
 新版本中似乎没有这一行选项，忽略本条即可。  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/9.png)  
 
+***
+
 * ### 配置订阅  
+
+> 第三方订阅转换服务有泄露订阅链接的风险，且订阅转换服务异常会引起转换后的配置文件无法启动。  
+> 因此强烈建议自建订阅转换服务！既可以保证隐私安全，又可确保其稳定性从而保证 OpenClash 每日更新后正常启动，这是进阶内容，小白可以放弃。  
+> 注意：自建订阅服务请务必保证订阅转换后端所在的机器可以正常访问 Github 才能拉取订阅模板中的规则碎片，建议使用海外 VPS 进行搭建，若使用国内机器，建议搭配 Github520 加速规则确保机器可以正常访问 Github。  
+
 在页面中设置一个更新时间，因为本方案中使用的订阅模板使用了大量的第三方规则，而这些规则中的大部分是每天更新的，因此建议同样设置订阅更新时间为每天更新。  
-OpenClash 在更新订阅的过程中会短暂中断，所以建议设置在不用网的时间段内更新，比如凌晨  
+OpenClash 在更新订阅的过程中会短暂重启，所以建议设置在不用网的时间段内更新，比如凌晨  
 设置好后点击“保存配置”，然后点击“添加”按钮，添加一个订阅  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/10.png)  
-按照图中内容填入订阅信息即可，如果你使用的是 Vless 节点，建议使用品云的订阅后端    
+按照图中内容填入订阅信息即可，如果你使用的是 Vless 节点，建议使用品云的订阅后端  
 配置文件名随意填写。注意订阅转换模板选择“自定义模板”然后在下方填入本项目的自定义模板地址：  
 https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/Custom_Clash.ini  
-注意！必须使用本项目的订阅转换模板才能实现免套娃无 DNS 泄露！  
+**注意！必须使用本项目的订阅转换模板才能实现免套娃无 DNS 泄露！**  
 当然了你也可以自写模板或者用其他的无泄漏模板  
-**注意，某些机场的订阅链接会出现订阅转换后的所有节点均无法使用，或者提示“校验失败”的情况，请启用此处的“跳过证书验证”功能再重新更新订阅  **
+> **注意，某些机场的订阅链接会出现订阅转换后的所有节点均无法使用，或者提示“校验失败”的情况，请启用此处的“跳过证书验证”功能再重新更新订阅**  
+
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/11-no.png)  
 
 最后点击下方的“保存配置”返回到配置订阅页面，此时整个设置工作已完成  
+
+***
 
 ## 更新配置并启动  
 点击配置订阅页面中的“更新配置”按钮，OpenClash 即可开始更新配置并启动  
@@ -247,6 +268,8 @@ https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/C
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/db2.png)
 
 至此，OpenClash 已经完美设置完毕！日常使用中几乎不需要打理，相关规则会根据你的设置每日自动更新上游规则，理论上只要不遇到bug，永远不用去人为操作。  
+
+***
 
 ## 检验结果  
 下面检查以下你按照本方案实现的效果吧！  
@@ -275,6 +298,8 @@ https://ipleak.net/
 如果以上两个网站测试均通过，即为 IPv6 已经完美分流  
 
 **至此，你的 OpenWrt 上已经拥有了绝对完美、秒杀全网一切方案贴的 OpenClash 完美设置，且所有的细节设置都已经尽力为性能、安全和效率而优化，尽情享受吧！**  
+
+***
 
 # 声明 
 本方案编写于2024年4月，由 Wiki 的编辑历史可以检索到 Wiki 第一个版本是2024年5月6日编写，前后修订几十个版本进行了完善。  
