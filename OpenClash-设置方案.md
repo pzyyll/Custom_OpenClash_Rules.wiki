@@ -256,7 +256,7 @@ OpenClash 在更新订阅的过程中会短暂重启，所以建议设置在不�
 > 注意订阅转换模板选择“自定义模板”然后在下方填入本项目的自定义模板地址：  
 > 如果你使用的是 OpenClash 列表中/第三方/自己在海外 VPS 上搭建的订阅转换服务，订阅后端可以直连问 Github，请使用以下模板链接：  
 > https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/Custom_Clash.ini  
-> 如果你使用的是在国内服务器/自己家路由器等使用大陆网络的设备上搭建的订阅转换后端，无法直连 GitHub 请使用以下反代后的模板链接：
+> 如果你使用的是在国内服务器/自己家路由器等使用大陆网络的设备上搭建的订阅转换后端，无法直连 GitHub 请使用以下反代后的模板链接：  
 > https://gh-proxy.com/https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/refs/heads/main/cfg/Custom_Clash_Mainland.ini  
 
 **注意！必须使用本项目的订阅转换模板才能实现免套娃无 DNS 泄露！**  
