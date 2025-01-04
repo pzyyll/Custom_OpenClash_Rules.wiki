@@ -246,9 +246,19 @@ OpenWrt 是主路由的情况下，此处勾选按照图中进行勾选。使用
 OpenClash 在更新订阅的过程中会短暂重启，所以建议设置在不用网的时间段内更新，比如凌晨  
 设置好后点击“保存配置”，然后点击“添加”按钮，添加一个订阅  
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/10.png)  
-按照图中内容填入订阅信息即可，如果你使用的是 Vless 节点，建议使用品云的订阅后端  
-配置文件名随意填写。注意订阅转换模板选择“自定义模板”然后在下方填入本项目的自定义模板地址：  
-https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/Custom_Clash.ini  
+按照图中内容填入订阅信息即可，配置文件名随意填写。  
+如果你使用的是 Vless、hy2等节点，建议使用品云的订阅后端，或者自行填写其他支持你的节点格式的第三方订阅后端（包括你自己搭建的后端）  
+本项项目目前提供两个订阅转换模板，内容相同，
+| 文件名 | 说明 | 是否需要订阅后端可直连 Github |
+|:-:|:-:|:-:|
+| Custom_Clash.ini | 常规订阅转换模板 | ✅ |
+| Custom_Clash_Mainland.ini | 反代订阅转换模板 | ❌ |
+> 注意订阅转换模板选择“自定义模板”然后在下方填入本项目的自定义模板地址：  
+> 如果你使用的是 OpenClash 列表中/第三方/自己在海外 VPS 上搭建的订阅转换服务，订阅后端可以直连问 Github，请使用以下模板链接：  
+> https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/Custom_Clash.ini  
+> 如果你使用的是在国内服务器/自己家路由器等使用大陆网络的设备上搭建的订阅转换后端，无法直连 GitHub 请使用以下反代后的模板链接：
+> https://gh-proxy.com/https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/refs/heads/main/cfg/Custom_Clash_Mainland.ini  
+
 **注意！必须使用本项目的订阅转换模板才能实现免套娃无 DNS 泄露！**  
 当然了你也可以自写模板或者用其他的无泄漏模板  
 > **注意，某些机场的订阅链接会出现订阅转换后的所有节点均无法使用，或者提示“校验失败”的情况，请启用此处的“跳过证书验证”功能再重新更新订阅**  
