@@ -227,7 +227,8 @@ OpenWrt 是主路由的情况下，此处勾选按照图中进行勾选。使用
   
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/bt.png)  
 
-下方的“自定义规则”勾选后会出现文本框，可以添加你想附加的规则，具体格式见文本框内的注释，此处不做赘述。  
+下方的“自定义规则”勾选后会出现文本框，可以添加你想附加的规则，规则相当丰富，具体格式见文本框内的注释，此处不做赘述。  
+如果你的下载设备是 NAS 之类的独立设备，建议在此处通过自定义规则让下载设备的流量全部直连。  
 具体参考：[如何添加自定义规则](https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/%E5%85%B6%E4%BB%96%E8%AF%B4%E6%98%8E#%E5%A6%82%E4%BD%95%E6%B7%BB%E5%8A%A0%E8%87%AA%E5%AE%9A%E4%B9%89%E8%A7%84%E5%88%99)  
 
 * ### 开发者选项  
