@@ -218,10 +218,13 @@ Fake-IP（增强）模式可以提供最佳的性能，如果出现了 NAT 问�
 
 如果你平时要使用 Google Play，请在 流量控制 > 绕过指定区域 IPv4 黑名单中添加如下四条域名：  
 
-> services.googleapis.cn  
-> googleapis.cn  
-> xn--ngstr-lra8j.com  
-> clientservices.googleapis.com  
+```
+services.googleapis.cn
+googleapis.cn
+xn--ngstr-lra8j.com
+clientservices.googleapis.com
+```
+
 
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/blacklist-ipv4.png)  
@@ -283,10 +286,12 @@ https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置�
 
 如果你启用了此处的 IPv6 功能，并且平时要使用 Google Play，请绕过指定区域 IPv6 黑名单中添加如下四条域名：  
 
-services.googleapis.cn  
-googleapis.cn  
-xn--ngstr-lra8j.com  
-clientservices.googleapis.com  
+```
+services.googleapis.cn
+googleapis.cn
+xn--ngstr-lra8j.com
+clientservices.googleapis.com
+```  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/blacklist-ipv6.png)  
 
@@ -402,7 +407,9 @@ OpenWrt 是主路由的情况下，此处勾选按照图中进行勾选。
 
 按照图中内容，找到 Hash Demo 下的对应代码，取消注释并修改 true 为 false  
 
-`ruby_edit "$CONFIG_FILE" "['experimental']" "{'sniff-tls-sni'=>false}"`  
+```
+ruby_edit "$CONFIG_FILE" "['experimental']" "{'sniff-tls-sni'=>false}"
+```    
 
 新版本中似乎没有这一行选项，忽略本条即可。  
 
@@ -439,16 +446,19 @@ OpenClash 在更新订阅的过程中会短暂重启，所以建议设置在不�
 | Custom_Clash.ini | 常规订阅转换模板 | ✅ |
 | Custom_Clash_Mainland.ini | 反代订阅转换模板 | ❌ |  
 
-> 注意订阅转换模板选择“自定义模板”然后在下方填入本项目的自定义模板地址：  
+注意订阅转换模板选择“自定义模板”然后在下方填入本项目的自定义模板地址：  
 
-> 如果你使用的是 OpenClash 列表中/第三方/自己在海外 VPS 上搭建的订阅转换服务，订阅后端可以直连问 Github，请使用以下模板链接：  
+如果你使用的是 OpenClash 列表中/第三方/自己在海外 VPS 上搭建的订阅转换服务，订阅后端可以直连问 Github，请使用以下模板链接：  
 
-> https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/Custom_Clash.ini  
+```
+https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/Custom_Clash.ini  
+```
 
-> 如果你使用的是在国内服务器/自己家路由器等使用大陆网络的设备上搭建的订阅转换后端，无法直连 GitHub 请使用以下反代后的模板链接：  
+如果你使用的是在国内服务器/自己家路由器等使用大陆网络的设备上搭建的订阅转换后端，无法直连 GitHub 请使用以下反代后的模板链接：  
 
-> https://gh-proxy.com/https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/refs/heads/main/cfg/Custom_Clash_Mainland.ini  
-
+```
+https://gh-proxy.com/https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/refs/heads/main/cfg/Custom_Clash_Mainland.ini  
+```
 
 **注意！必须使用本项目的订阅转换模板才能实现免套娃无 DNS 泄露！**  
 
@@ -456,11 +466,14 @@ OpenClash 在更新订阅的过程中会短暂重启，所以建议设置在不�
 
 > **注意，某些机场的订阅链接会出现订阅转换后的所有节点均无法使用，或者提示“校验失败”的情况，请启用此处的“跳过证书验证”功能再重新更新订阅**  
 
-> 如果 OpenClash 自带的订阅转换服务全部不可用，你可以使用本项目提供的订阅转换服务地址：  
+如果 OpenClash 自带的订阅转换服务全部不可用，你可以使用本项目提供的订阅转换服务地址：  
 
-> `https://api.asailor.org/sub`  
+```
+https://api.asailor.org/sub
+```   
+  
 
-> 填写进“订阅转换服务地址”中即可生效  
+填写进“订阅转换服务地址”中即可生效  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/11-no.png)  
 
