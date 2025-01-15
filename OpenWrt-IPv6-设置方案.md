@@ -128,6 +128,7 @@ EUI-64 网络地址分配方式的技术解释可以看 ImmortalWrt 仓库的文
 ## Lean's LEDE 设置方案  
 
 手头所有设备目前均不再使用 Lean's LEDE 源码固件，单纯是因为个人更喜欢官方版和 ImmortalWrt，所以以后也不会有 LEDE 的设置方案。  
+
 请自行摸索相关设置，设置内容相似。   
 
 图片仅供参考  
@@ -137,13 +138,16 @@ EUI-64 网络地址分配方式的技术解释可以看 ImmortalWrt 仓库的文
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/lede/pics/dhcpv6.png)  
 
 ## IPv6 如何正确设置“端口转发”  
-局域网内设备取得了 IPv6 地址，但是你会发现从公网虽然可以 ping 通这些地址，但是并不能直接访问这些地址的端口服务。  
-原因在于 OpenWrt 默认放行转发给下游设备的 IPv6 的 ICMP 数据包，但是并没有对其他的数据进行放心。  
-因此，需要通过防火墙的“通信规则”（注意不是端口转发），对相应后缀地址 IPv6 设备的端口进行放行即可。  
 
+虽然局域网内设备取得了 IPv6 公网地址，但是你会发现从公网虽然可以 ping 通这些地址，但是并不能直接访问这些地址的端口服务。  
 
+原因在于 OpenWrt 的防火墙规则默认放行转发给下游设备的 IPv6 的 ICMP 数据包，但是并没有对其他的数据进行放行。这是一种安全的设定，可以避免下游设备在取得 IPv6 地址后不安全的暴露于公网环境中。  
+
+如果你需要从公网访问 OpenWrt 的下游设备的 IPv6 地址，需要建立相应的防火墙通信规则，对特定地址和端口进行放行。  
 
 具体设置参考：[immortalwrt/user-FAQ/IPV6如何正确配置端口转发？](https://github.com/immortalwrt/user-FAQ/blob/main/immortalwrt%20%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E6%8C%87%E5%8C%97.md#6-ipv6%E5%A6%82%E4%BD%95%E6%AD%A3%E7%A1%AE%E9%85%8D%E7%BD%AE%E7%AB%AF%E5%8F%A3%E8%BD%AC%E5%8F%91)  
+
+注意填写地址部分，只需要填写设备的 IPv6 地址的后16位，也就是 MAC 生成的部分，这样防火墙规则会按照地址后缀去匹配设备，无需担心运营商下发的地址前缀变动。  
 
 ## 关于本地的 IPv6 DNS  
 需要说明一点，能否解析 IPv6 的 AAAA 地址并不取决于服务器自身是否有 IPv6 地址。比如当你的 OpenWrt 的上游 DNS 服务器提供 AAAA 记录解析时，你的 OpenWrt 的 Dnsmasq 就可以提供 IPv6 网站的解析服务，这和你通过 IPv4 还是 IPv6 去请求 Dnsmasq 解析是无关的。  
