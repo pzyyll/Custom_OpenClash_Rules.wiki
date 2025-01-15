@@ -95,13 +95,15 @@ WAN > 高级设置 > IPv6 分配长度
 
 所以此处关闭 DHCPv6，启用 SLACC，并使用 eui64 参数来启用 EUI-64 网络地址分配方式，从而形成固定 IP。  
 
+这里参考了如下设置：[immortalwrt/user-FAQ/如何优雅的使用IPV6？](https://github.com/immortalwrt/user-FAQ/blob/main/immortalwrt%20%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E6%8C%87%E5%8C%97.md#5-%E5%A6%82%E4%BD%95%E4%BC%98%E9%9B%85%E7%9A%84%E4%BD%BF%E7%94%A8ipv60)  
+
 在 LAN > 高级设置 > IPv6 后缀 中填入 eui64  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/eui64.png)  
 
 EUI-64 可以让设备的后缀地址由 MAC 地址生成，因此可以生成唯一的后缀。  
 
-EUI-64 网络地址分配方式的技术解释可以看 ImmortalWrt 仓库的文档：[关于eui64的一些说明](https://github.com/immortalwrt/user-FAQ/blob/main/%E5%85%B3%E4%BA%8Eeui64%E7%9A%84%E4%B8%80%E4%BA%9B%E8%AF%B4%E6%98%8E.md)
+EUI-64 网络地址分配方式的技术解释可以看 ImmortalWrt 仓库的文档：[immortalwrt/user-FAQ/关于eui64的一些说明](https://github.com/immortalwrt/user-FAQ/blob/main/%E5%85%B3%E4%BA%8Eeui64%E7%9A%84%E4%B8%80%E4%BA%9B%E8%AF%B4%E6%98%8E.md)
 
 同时我们需要禁止 OpenWrt 下发 IPv6 地址的 DNS，强迫下游设备使用 OpenWrt 的 IPv4 地址（比如192.168.1.1）来解析包括 IPv6 域名在内的全部域名。这样设置可以避免很多问题。    
 
@@ -133,6 +135,15 @@ EUI-64 网络地址分配方式的技术解释可以看 ImmortalWrt 仓库的文
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/lede/pics/lede6-1.png)  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/lede/pics/dhcpv6.png)  
+
+## IPv6 如何正确设置“端口转发”  
+局域网内设备取得了 IPv6 地址，但是你会发现从公网虽然可以 ping 通这些地址，但是并不能直接访问这些地址的端口服务。  
+原因在于 OpenWrt 默认放行转发给下游设备的 IPv6 的 ICMP 数据包，但是并没有对其他的数据进行放心。  
+因此，需要通过防火墙的“通信规则”（注意不是端口转发），对相应后缀地址 IPv6 设备的端口进行放行即可。  
+
+
+
+具体设置参考：[immortalwrt/user-FAQ/IPV6如何正确配置端口转发？](https://github.com/immortalwrt/user-FAQ/blob/main/immortalwrt%20%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E6%8C%87%E5%8C%97.md#6-ipv6%E5%A6%82%E4%BD%95%E6%AD%A3%E7%A1%AE%E9%85%8D%E7%BD%AE%E7%AB%AF%E5%8F%A3%E8%BD%AC%E5%8F%91)  
 
 ## 关于本地的 IPv6 DNS  
 需要说明一点，能否解析 IPv6 的 AAAA 地址并不取决于服务器自身是否有 IPv6 地址。比如当你的 OpenWrt 的上游 DNS 服务器提供 AAAA 记录解析时，你的 OpenWrt 的 Dnsmasq 就可以提供 IPv6 网站的解析服务，这和你通过 IPv4 还是 IPv6 去请求 Dnsmasq 解析是无关的。  
