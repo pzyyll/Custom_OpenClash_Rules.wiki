@@ -547,6 +547,8 @@ https://ipleak.net/
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/test66.png)  
 
 分别访问 IPv6 测试网站 test-ipv6 的国内镜像站点和国外镜像站点  
+  
+  - 国内 IPv6 测试  
 
 国内站点：https://testipv6.cn/  
 
@@ -554,7 +556,11 @@ https://ipleak.net/
 
 **注意：近期发现 testipv6 的国内镜像站点改用海外 API 获取 IP，因此下图中国内站点有可能会显示海外 IP 地址，如果显示了海外 IP ，请忽略 IP 地址内容，仅关注是否通过测试即可！**  
 
+
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/ipv61.png)  
+
+
+  - 国外 IPv6 测试  
 
 国外站点：http://test-ipv6.com/  
 
