@@ -70,6 +70,7 @@
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-3.png)  
 
 * 保存并应用设置后，你的接口界面中应该会出现一个虚拟的 wan_6接口。注意此接口是无法编辑设置的。  
+
 * 确认红框中的 IPv6-PD 地址，获取到了这个地址才能进行下一步操作。  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/wan.png)   
@@ -79,12 +80,17 @@
 * **手动创建**  
 
 禁用以下选项：  
+
 WAN > 高级设置 > 获取 IPv6 地址  
+
 WAN > 高级设置 > IPv6 源路由
+
 WAN > 高级设置 > 委托 IPv6 前缀  
+
 WAN > 高级设置 > IPv6 分配长度  
 
 在 OpenWrt > 网络 > 接口界面，新建一个接口，并命名为 WAN6  
+
 按照图中内容对 WAN6 接口进行配置  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/wan6-1.png)  
@@ -96,6 +102,7 @@ WAN > 高级设置 > IPv6 分配长度
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/wan2.png)  
 
 如果你没有 PD 地址，说明你的 PD 地址被上一级路由占用了，或者干脆你的运行商没给。  
+
 如果是前者，不适用本方案。如果是后者，直接打你光猫上的电话联系运维师傅（不要打 10000 号等电话，浪费时间），和运维师傅确认宽带是否能提供 IPv6-PD 地址，以及你的光猫桥接设置中是否选择了 IPv4&IPv6（有些师傅会只设置 IPv4）。   
 
 ### 3. LAN 口设置下发 IPv6 地址  
