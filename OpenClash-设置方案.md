@@ -120,7 +120,7 @@ https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置�
 
 所以本方案使用了 Dnsmasq 来实现广告过滤功能，借助 OpenClash 的“开发者选项”，实现 OpenClash 每次启动时，为 Dnsmasq 拉取最新的广告过滤规则。同时由于 OpenClash 每次启动会重启 Dnsmasq，可以使广告过滤规则即时生效。  
 
-具体本项目Wiki中的方案：  
+具体本项目 Wiki 中的方案：  
 
 [广告拦截设置方法](https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/%E6%97%A0%E6%8F%92%E4%BB%B6%E5%B9%BF%E5%91%8A%E6%8B%A6%E6%88%AA%E5%8A%9F%E8%83%BD%E8%AE%BE%E7%BD%AE%E6%96%B9%E6%A1%88)  
 
@@ -158,7 +158,7 @@ OpenWrt 做主路由和旁路由时的设置差异，相关的步骤中会提及
 
 > 旁路由跳过此步骤  
 
-首选确保你的 WAN 口设置中勾选了“自动获取 DNS 服务器”，这样才能获取到运营商下发的 IPv4 DNS  
+首选确保你的 WAN 口设置中勾选了`“自动获取 DNS 服务器”`，这样才能获取到运营商下发的 IPv4 DNS  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/wan1.png)  
 
@@ -168,7 +168,7 @@ OpenWrt 做主路由和旁路由时的设置差异，相关的步骤中会提及
 
 如果你使用的是旁路由，自行到主路由中查看运营商 DNS。  
 
-* ### 关闭 Dnsmasq 自带的 DNS 重定向功能  
+* ### 关闭 Dnsmasq 自带的 `DNS 重定向`功能  
 
 该功能位于 网络 > DHCP/DNS 页面中，务必关闭  
 
@@ -184,7 +184,7 @@ OpenWrt 做主路由和旁路由时的设置差异，相关的步骤中会提及
 
 如果你的网络不能正常访问 Github ，提前在 OpenClash 中启用 Github 地址修改功能  
 
-进入**OpenClash > 覆写设置 > 常规设置**，在 Github 地址修改功能的下拉菜单中选择一个 CDN 节点，推荐选择 testingcf，建议根据自己的实际网络情况多做尝试，点击页面下方的“应用配置”即可生效。  
+进入`OpenClash > 覆写设置 > 常规设置`，在 Github 地址修改功能的下拉菜单中选择一个 CDN 节点，推荐选择 `testingcf`，建议根据自己的实际网络情况多做尝试，点击页面下方的`“应用配置”`即可生效。  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/0.png)  
 
@@ -201,9 +201,9 @@ OpenWrt 做主路由和旁路由时的设置差异，相关的步骤中会提及
 
 * ### 模式设置  
 
-> **注意：本方案是适用 Fake-IP 模式的，如果你不愿意使用 Fake-IP 模式，可以关闭页面了**  
+> **注意：本方案是适用 `Fake-IP` 模式的，如果你不愿意使用 Fake-IP 模式，可以关闭页面了**  
 
-首先设置运行模式，在页面下方点击切换到 Fake-IP 模式，然后上方的运行模式选择 **Fake-IP（增强）** ，勾选使用 Meta 内核，然后点击页面下方的“保存配置”  
+首先设置运行模式，在页面下方点击切换到 Fake-IP 模式，然后上方的运行模式选择 `**Fake-IP（增强）**` ，勾选使用 Meta 内核，然后点击页面下方的“保存配置”  
 
 如果你的页面上没有“使用 Meta 内核”的选项，是正常的，因为后来 OpenClash 只有 Meta 一个内核可选。  
 
@@ -215,11 +215,11 @@ Fake-IP（增强）模式可以提供最佳的性能，如果出现了 NAT 问�
 
 * ### 流量控制  
 
-按照图中设置进行勾选设置，务必勾选绕过大陆功能来提升访问和下载性能。  
+按照图中设置进行勾选设置，务必勾选`绕过大陆`功能来提升访问和下载性能。  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/2.png)  
 
-如果你平时要使用 Google Play，请在 流量控制 > 绕过指定区域 IPv4 黑名单中添加如下四条域名：  
+如果你平时要使用 Google Play，请在 `流量控制 > 绕过指定区域 IPv4 黑名单`中添加如下四条域名：  
 
 ```
 services.googleapis.cn
@@ -235,11 +235,11 @@ clientservices.googleapis.com
 
 * ### DNS 设置
 
-设置使用 Dnsmasq 进行转发，顺手点一下“Fake-IP 持久化缓存清理”按钮，不用管是否提示出错，然后点击页面下方的“保存配置”  
+设置使用 Dnsmasq 进行转发，顺手点一下“Fake-IP 持久化缓存清理”按钮，不用管是否提示出错，然后点击页面下方的`“保存配置”`  
 
-注意务必勾选下方的“禁止 Dnsmasq 缓存 DNS”选项   
+注意务必勾选下方的`“禁止 Dnsmasq 缓存 DNS”`选项   
 
-“启用第二 DNS 服务器“功能，可以指定一些域名强制使用你指定的 DNS 进行解析，并返回真实 IP。  
+`“启用第二 DNS 服务器”`功能，可以指定一些域名强制使用你指定的 DNS 进行解析，并返回真实 IP。  
 
 与 Fake-IP Filter 功能不同的是，第二 DNS 服务器解析的结果不受 OpenClash 的分流策略影响，而是跳过 OpenClash 直接交给指定的 DNS 服务器解析  
 
@@ -313,11 +313,11 @@ Github 或者你在之前设置的 CDN 比如 testingcf
 
 * ### 大陆白名单订阅  
 
-OpenClash 一些兜底的分流名单，保持最新没坏处。按照图中设置即可，具体用途不多做解释，可以自行查找相关资料。  
+OpenClash 一些兜底的分流名单，必须更新。按照图中设置即可，具体用途不多做解释，可以自行查找相关资料。  
 
 注意，每次白名单更新成功后 OpenClash 会自动重启，建议设置更新时间为不用网的时候，比如凌晨。  
 
-设置完后点击页面下方的“保存设置”，然后顺手把“检查并更新”按钮点一下。在 OpenClash 的“运行日志”页面可以查看更新结果，此操作可以顺带验证你的 OpenWrt 是否能顺利访问Github 或者你在之前设置的 CDN 比如 testingcf  
+设置完后点击页面下方的`“保存设置”`，然后顺手把`“检查并更新”`按钮点一下。在 OpenClash 的`“运行日志”`页面可以查看更新结果，此操作可以顺带验证你的 OpenWrt 是否能顺利访问Github 或者你在之前设置的 CDN 比如 testingcf  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/6.png)  
 
@@ -326,9 +326,9 @@ OpenClash 一些兜底的分流名单，保持最新没坏处。按照图中设�
 
 此页面用于更新 OpenClash 的内核以及 OpenClash 自身  
 
-**建议**选择 dev 版本，然后点击下方的一键更新。在 OpenClash 的“运行日志”页面可以查看更新结果，此操作可以顺带验证你的 OpenWrt 是否能顺利访问 Github 或者你在之前设置的 CDN 比如 testingcf  
+**建议**选择 `dev` 版本，然后点击下方的一键更新。在 OpenClash 的`“运行日志”`页面可以查看更新结果，此操作可以顺带验证你的 OpenWrt 是否能顺利访问 Github 或者你在之前设置的 CDN 比如 testingcf  
 
-如果使用过程中遇到错误，可以选择 master 版本，再点击一键更新即可切换回稳定版，目前来看一些新特性必须 dev 版本的 OpenClash 和 Meta 才能支持，所以非特殊情况强烈建议使用 dev 版本  
+如果使用过程中遇到错误，可以选择 `master` 版本，再点击一键更新即可切换回稳定版，目前来看一些新特性必须 dev 版本的 OpenClash 和 Meta 才能支持，所以非特殊情况强烈建议使用 dev 版本  
 
 2024年12月18日：目前 master 版本和 dev 版本没有太大区别，自行选择即可  
 
@@ -347,19 +347,19 @@ PS：本项目维护者日常使用的也是 dev 版本的 OpenClash 和 Meta �
 
 * ### DNS 设置  
 
-首先，启用“自定义上游 DNS 服务器”，取消下方的 Fallback 和 Default-NameServer 下的所有勾选。  
+首先，启用`“自定义上游 DNS 服务器”`，取消下方的 `Fallback` 和 `Default-NameServer` 下的所有勾选。  
 
 然后根据以下三种情况，选择你对应的使用环境进行设置：  
 
-1. 主路由拨号 + 使用运营商 DNS：  
+1. `主路由拨号 + 使用运营商 DNS`：  
 
-勾选“追加上游 DNS”，并取消下方 NameServer、Fallback 和 Default-NameServer 三个服务器分组的所有勾选。  
+勾选`“追加上游 DNS”`，并取消下方 `NameServer`、`Fallback` 和 `Default-NameServer` 三个服务器分组的所有勾选。  
 
-2. 旁路由或使用了 SmartDNS 之类的插件：  
+2. `旁路由`或使用了 `SmartDNS` 之类的插件：  
 
-取消勾选“追加上游 DNS”，在 NameServer 中保留第一个勾选，并将地址修改为运营商 DNS 地址，如果是使用 SmartDNS 则填入 SmartDNS 的地址或者本机地址，以及端口。同时取消 Fallback 和 Default-NameServer 下的所有勾选。  
+取消勾选`“追加上游 DNS”`，在 `NameServer` 中保留第一个勾选，并将地址修改为运营商 DNS 地址，如果是使用 `SmartDNS` 则填入` SmartDNS 的地址或者本机地址`，以及`端口`。同时取消 `Fallback` 和 `Default-NameServer` 下的所有勾选。  
 
-注意追加上游 DNS 和下方的 NameServer 只需要二选一即可。OpenWrt 是主路由的情况下，此处勾选按照图中进行勾选。  
+注意追加上游 DNS 和下方的 NameServer 只需要`二选一`即可。OpenWrt 是主路由的情况下，此处勾选按照图中进行勾选。  
 
 其余选项可以参考图中的设置进行。  
 
@@ -394,7 +394,7 @@ PS：本项目维护者日常使用的也是 dev 版本的 OpenClash 和 Meta �
 
 个人建议：有 BT、PT、P2P 下载的较强需求的开启，没有的则关闭  
 
-如果开启后仍然有相关流量走了代理，可以尝试将漏网之鱼策略组指定为直连，但是漏网之鱼策略组指定为直连会导致 DNS 泄露问题（仅仅是不能通过测试网站的测试，并非真正泄露），建议自行取舍。  
+如果开启后仍然有相关流量走了代理，可以尝试将`漏网之鱼`策略组指定为直连，但是漏网之鱼策略组指定为直连会导致 DNS 泄露问题（仅仅是不能通过测试网站的测试，并非真正泄露），建议自行取舍。  
 
 开启后，日志中可能出现少量 MATCH 报错，无需担心，不影响日常使用。  
   
@@ -470,25 +470,25 @@ https://gh-proxy.com/https://raw.githubusercontent.com/Aethersailor/Custom_OpenC
 https://api.asailor.org/sub
 ```   
 
-填写进“订阅转换服务地址”中即可生效  
+填写进`“订阅转换服务地址”`中即可生效  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/11-no.png)  
 
-最后点击下方的“保存配置”返回到配置订阅页面，此时整个设置工作已完成  
+最后点击下方的`“保存配置”`返回到配置订阅页面，此时整个设置工作已完成  
 
 
 ***
 
 ## 更新配置并启动  
 
-点击配置订阅页面中的“更新配置”按钮，OpenClash 即可开始更新配置并启动  
+点击配置订阅页面中的`“更新配置”`按钮，OpenClash 即可开始更新配置并启动  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/start.png)  
 
 
 * ### 运行日志  
 
-在上一步操作中点击“更新配置”后，切换到运行日志页面观察 OpenClash 的启动情况  
+在上一步操作中点击`“更新配置”`后，切换到运行日志页面观察 OpenClash 的启动情况  
 
 出现“OpenClash 启动成功，请等待服务器上线！”后，即表示 OpenClash 已经启动成功  
 
@@ -520,7 +520,7 @@ https://api.asailor.org/sub
 
 下面检查以下你按照本方案实现的效果吧！  
 
-注意，Clash 面板中，“漏网之鱼”策略组不要选择直连！
+注意，Clash 面板中，`“漏网之鱼”`策略组不要选择直连！
 
 * ### 检查 DNS 是否存在泄漏  
 
@@ -592,6 +592,7 @@ Youtube 已经有上不止一个 UP 主搬运了本方案内容，当然肯定�
 **你可以以任何形式，利用本项目的内容，但是请注明本项目的地址，请对项目维护者和 LICENSE 抱有最基本的尊重态度。**  
 
 **请对 ACL4SSR、blackmatrix7 等上游项目维护者有最起码的尊重。前人栽树，后人乘凉，他们是这一切的起源。**     
+
 **请注明本项目的地址！**  
 
 **请注明你引用的一切内容的来源地址！**  
