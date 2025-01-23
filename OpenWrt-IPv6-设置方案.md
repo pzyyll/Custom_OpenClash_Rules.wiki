@@ -34,7 +34,7 @@
 
 ### 1. Dnsmasq 设置  
 
-* 关闭 Dnsmasq 的“过滤 IPv6 AAAA 记录”功能。  
+* 关闭 Dnsmasq 的`“过滤 IPv6 AAAA 记录”`功能。  
 
 如果不关闭此项，Dnsmasq 解析的地址中不会返回 IPv6 地址，也就无法访问 IPv6 网站。  
 
@@ -43,7 +43,7 @@
 
 ### 2. WAN 口设置 IPv6 地址  
 
-**WAN 口方法分为，自动创建和手动创建，请二选一即可。**  
+**WAN 口方法分为，自动创建和手动创建，请`二选一`即可。**  
 
 * **自动创建**  
 
@@ -53,11 +53,11 @@
 
 2. 在 WAN 口的高级设置中，开启 IPv6 的选项，并勾选使用运行商通告的 DNS。  
 
-3. IPv6 分配长度设为禁用。
+3. 禁用`IPv6 分配长度`。
 
-4. 委托 IPv6 前缀勾选(不勾的话 lan 是没有 IPv6 地址的)。  
+4. 启用`委托 IPv6 前缀`(启用的话 lan 是没有 IPv6 地址的)。  
 
-5. IPv6 首选项不要填，填了会获取不到地址的。   
+5. `IPv6 首选项`不要填，填了会获取不到地址的。   
 
 6. 按图设置。 
 
@@ -65,13 +65,13 @@
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-2.png)  
 
-* 在 WAN 接口的 DHCP 中检查设置，确保 DHCP > IPv6 设置已经关闭  
+* 在 `WAN 接口`的 `DHCP` 中检查设置，确保 `DHCP > IPv6 设置`已经关闭  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-3.png)  
 
 * 保存并应用设置后，你的接口界面中应该会出现一个虚拟的 wan_6接口。注意此接口是无法编辑设置的。  
 
-* 确认红框中的 IPv6-PD 地址，获取到了这个地址才能进行下一步操作。  
+* 确认红框中的 `IPv6-PD` 地址，获取到了这个地址才能进行下一步操作。  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/wan.png)   
 
@@ -81,23 +81,23 @@
 
 禁用以下选项：  
 
-WAN > 高级设置 > 获取 IPv6 地址  
+`WAN > 高级设置 > 获取 IPv6 地址`  
 
-WAN > 高级设置 > IPv6 源路由
+`WAN > 高级设置 > IPv6 源路由`
 
-WAN > 高级设置 > 委托 IPv6 前缀  
+`WAN > 高级设置 > 委托 IPv6 前缀`  
 
-WAN > 高级设置 > IPv6 分配长度  
+`WAN > 高级设置 > IPv6 分配长度`  
 
-在 OpenWrt > 网络 > 接口界面，新建一个接口，并命名为 WAN6  
+在 `OpenWrt > 网络 > 接口`界面，新建一个接口，并命名为 `WAN6`  
 
-按照图中内容对 WAN6 接口进行配置  
+按照图中内容对 `WAN6` 接口进行配置  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/wan6-1.png)  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/wan6-2.png)  
 
-保存并应用配置后，检查 WAN6 接口是否取得了 IPv6-PD 地址。  
+保存并应用配置后，检查 WAN6 接口是否取得了 `IPv6-PD` 地址。  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/wan2.png)  
 
@@ -109,7 +109,7 @@ WAN > 高级设置 > IPv6 分配长度
 
 完成 WAN 设置后，接着进行 LAN 设置。
 
-* “委托 IPv6 前缀”允许下级设备再划分子网，按需勾选。    
+* `“委托 IPv6 前缀”`允许下级设备再划分子网，按需勾选。    
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-4.png)  
 
@@ -123,11 +123,11 @@ WAN > 高级设置 > IPv6 分配长度
 * 2、DHCPv6（有状态）：后缀由 OpenWrt 统一管理。  
 安卓设备以及其他的一些设备不支持该功能。
 
-所以此处关闭 DHCPv6，启用 SLACC，并使用 eui64 参数来启用 EUI-64 网络地址分配方式，从而形成固定 IP。  
+所以此处关闭 DHCPv6，启用 SLACC，并使用 `eui64` 参数来启用 EUI-64 网络地址分配方式，从而形成固定 IP。  
 
 这里参考了如下设置：[immortalwrt/user-FAQ/如何优雅的使用IPV6？](https://github.com/immortalwrt/user-FAQ/blob/main/immortalwrt%20%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E6%8C%87%E5%8C%97.md#5-%E5%A6%82%E4%BD%95%E4%BC%98%E9%9B%85%E7%9A%84%E4%BD%BF%E7%94%A8ipv60)  
 
-在 LAN > 高级设置 > IPv6 后缀 中填入 eui64  
+在 `LAN > 高级设置 > IPv6 后缀` 中填入 `eui64`  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/eui64.png)  
 
