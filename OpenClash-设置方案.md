@@ -347,27 +347,31 @@ PS：本项目维护者日常使用的也是 dev 版本的 OpenClash 和 Meta �
 
 * ### DNS 设置  
 
-OpenWrt 是主路由的情况下，此处勾选按照图中进行勾选。  
+首先，启用“自定义上游 DNS 服务器”，取消下方的 Fallback 和 Default-NameServer 下的所有勾选。  
 
-若要使用运营商通告的 DNS，勾选“追加上游 DNS”。  
+然后根据以下三种情况，选择你对应的使用环境进行设置：  
 
-旁路由以及坚持使用其他 DNS 的用户，则不要勾选“追加上游 DNS”。  
+1. 主路由拨号 + 使用运营商 DNS：  
 
-如果你有 DDNS 服务的域名，填写进下方的 Filter 中。  
+勾选“追加上游 DNS”，并取消下方 NameServer、Fallback 和 Default-NameServer 三个服务器分组的所有勾选。  
+
+2. 旁路由或使用了 SmartDNS 之类的插件：  
+
+取消勾选“追加上游 DNS”，在 NameServer 中保留第一个勾选，并将地址修改为运营商 DNS 地址，如果是使用 SmartDNS 则填入 SmartDNS 的地址或者本机地址，以及端口。同时取消 Fallback 和 Default-NameServer 下的所有勾选。  
+
+注意追加上游 DNS 和下方的 NameServer 只需要二选一即可。OpenWrt 是主路由的情况下，此处勾选按照图中进行勾选。  
+
+其余选项可以参考图中的设置进行。  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/7.png)  
-
-> **页面下方有 NameServer、Fallback 和 Default-NameServer 三个服务器分组，在本方案中应当取消全部的服务器勾选。**
-> **如果你坚持不愿意使用运营商提供的 DNS**，则不要勾选“追加上游 DNS”，并且在 NameServer 中保留第一个勾选，填入你要使用的国内第三方 DNS 的地址，例如 223.5.5.5。  
-> **如果你使用 DNS 优化插件（如 SmartDNS 等）**，则不要勾选“追加上游 DNS”，并且在 NameServer 中保留第一个勾选，填入 127.0.0.1:[Smart DNS 端口号]。  
-> **如果你的 OpenWrt 是旁路由**， 则不要勾选“追加上游 DNS”，并且在 NameServer 中保留第一个勾选，填入运营商 DNS 或者你要使用的其他国内第三方 DNS。  
-
 
 注意在本方案中，NameServer 只用做 OpenClash 的规则判断以及所有的直连域名解析，且本方案中 OpenClash 配置了绕过大陆功能，所以此处填入多个服务器并没有任何意义，更不要自作聪明的填写国外 DNS 服务器。  
 
 **再一次强烈建议此处全部取消勾选，配合上面一页设置的“追加上游 DNS”来使用运营商 DNS 从而提高解析速度！（仅限 OpenWrt 是主路由的情况下）**  
 
-为什么要取消 Fallback 服务器？在取消 Fallback 服务器勾选的情况下，OpenClash 会把域名发送到远端的机场服务器上进行解析，只有这样才会根据不同区域的节点取得理论上的最佳解析结果  
+为什么要取消 Fallback 服务器？  
+
+在 Fake-IP 模式下，如果取消了 Fallback 服务器，OpenClash 会把域名发送到远端的机场服务器上进行解析，只有这样才会根据不同区域的节点取得理论上的最佳解析结果。  
 
 设置完成后，点击页面下方的“保存配置”按钮  
 
@@ -406,7 +410,7 @@ OpenWrt 是主路由的情况下，此处勾选按照图中进行勾选。
 
 * ### 开发者选项  
 
-此项设置来自恩山论坛相关教程贴  
+此项设置来自恩山论坛相关教程贴，具体什么作用我忘记了。  
 
 按照图中内容，找到 Hash Demo 下的对应代码，取消注释并修改 true 为 false  
 
