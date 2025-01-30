@@ -15,6 +15,8 @@
 
 * **本项目订阅转换模板不含任何大陆 IP 和域名的分流规则，不要试图在 OpenClash 以外的 Clash 软件中使用，非 OpenClash 环境下使用会引发严重的分流问题。**    
 
+* **本项目维护者反对所谓的“旁路由”网络架构，本项目所有教程均以主路由环境为例，已删除所有“旁路由”相关内容。“旁路由”用户请自行融会贯通，出了问题也不要提问，谁教你用旁路由的你去找谁，感谢合作。**    
+
 ## 本方案所实现的效果  
 
 严格按照本方案的内容去设置你的 OpenClash 插件，无需套娃其他工具（如 Mosdns）即可实现以下功能：  
@@ -152,17 +154,13 @@ OpenWrt 做主路由和旁路由时的设置差异，相关的步骤中会提及
 
 * ### 查看运行商通告的 DNS  
 
-> 旁路由跳过此步骤  
-
 首选确保你的 WAN 口设置中勾选了`“自动获取 DNS 服务器”`，这样才能获取到运营商下发的 IPv4 DNS  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/wan1.png)  
 
 然后在 OpenWrt 的首页查看是否取得了运营商下发的 DNS，如果你打算使用其他的国内第三方 DNS，可以跳过此步骤。  
 
-![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/wan-dns.png)  
-
-如果你使用的是旁路由，自行到主路由中查看运营商 DNS。  
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/wan-dns.png)    
 
 * ### 关闭 Dnsmasq 自带的 `DNS 重定向`功能  
 
@@ -351,11 +349,11 @@ PS：本项目维护者日常使用的也是 dev 版本的 OpenClash 和 Meta �
 
 勾选`“追加上游 DNS”`，并取消下方 `NameServer`、`Fallback` 和 `Default-NameServer` 三个服务器分组的所有勾选。  
 
-2. `旁路由`或使用了 `SmartDNS` 之类的插件：  
+2. 使用了 `SmartDNS` 之类的插件：  
 
-取消勾选`“追加上游 DNS”`，在 `NameServer` 中保留第一个勾选，并将地址修改为运营商 DNS 地址，如果是使用 `SmartDNS` 则填入` SmartDNS 的地址或者本机地址`，以及`端口`。同时取消 `Fallback` 和 `Default-NameServer` 下的所有勾选。  
+取消勾选`“追加上游 DNS”`，在 `NameServer` 中保留第一个勾选，并将地址修改为`SmartDNS`的`地址`，以及`端口`。同时取消 `Fallback` 和 `Default-NameServer` 下的所有勾选。  
 
-注意追加上游 DNS 和下方的 NameServer 只需要`二选一`即可。OpenWrt 是主路由的情况下，此处勾选按照图中进行勾选。  
+注意`追加上游 DNS` 和下方的 `NameServer` 只需要`二选一`即可。OpenWrt 是主路由的情况下，此处勾选按照图中进行勾选。  
 
 其余选项可以参考图中的设置进行。  
 
