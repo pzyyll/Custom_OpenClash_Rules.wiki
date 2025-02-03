@@ -318,17 +318,17 @@ OpenClash 一些兜底的分流名单，必须更新。按照图中设置即可�
 
 此页面用于更新 OpenClash 的内核以及 OpenClash 自身  
 
-**建议**选择 `dev` 版本，然后点击下方的一键更新。在 OpenClash 的`“运行日志”`页面可以查看更新结果，此操作可以顺带验证你的 OpenWrt 是否能顺利访问 Github 或者你在之前设置的 CDN 比如 testingcf  
+**建议**选择 `master` 版本，稳定性没问题。然后点击下方的一键更新，将内核和主程序更新为最新版。在 OpenClash 的`“运行日志”`页面可以查看更新结果，此操作可以顺带验证你的 OpenWrt 是否能顺利访问 Github 或者你在之前设置的 CDN 比如 testingcf  
 
-如果使用过程中遇到错误，可以选择 `master` 版本，再点击一键更新即可切换回稳定版，目前来看一些新特性必须 dev 版本的 OpenClash 和 Meta 才能支持，所以非特殊情况强烈建议使用 dev 版本  
+喜欢追新可以选择 `dev` 版本，更新频率比较高，当然这样也要接受频繁升级以及偶发的 bug，项目维护者的经验看来，出现 bug 的情况并不多。 
 
 2024年12月18日：目前 master 版本和 dev 版本没有太大区别，自行选择即可  
 
-**如果你使用 dev 版本，下图中的界面将只显示 Meta 更新选项，这是正常的，因为另外两个内核早已停止更新（删库跑路）**   
+**图片未更新，当前版本的 OpenClash 中下图中的界面将只显示 Meta 更新选项，这是正常的，因为另外两个内核早已停止更新（删库跑路）**   
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/core.png)  
 
-PS：本项目维护者日常使用的也是 dev 版本的 OpenClash 和 Meta 内核  
+PS：本项目维护者日常使用的是 dev 版本的 OpenClash 和 Meta 内核  
 
 至此，OpenClash 中的常规设置设置完成  
 
