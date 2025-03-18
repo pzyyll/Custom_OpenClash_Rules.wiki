@@ -77,7 +77,7 @@
 
 ## 关于 IPv6  
 
-在确保你的节点支持 IPv6 出站的情况下，搭配本项目另一个方案实现 OpenClash 和 IPv6 的完美兼容  
+在确保你的宽带运营商提供了 IPv6 服务，且节点支持 IPv6 出站的情况下，搭配本项目另一个方案实现 OpenClash 和 IPv6 的完美兼容  
 
 https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置方案  
 
@@ -87,8 +87,7 @@ https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置�
 
 > **强烈建议使用运营商通告的 DNS 进行国内域名的解析**，不论是解析速度还是结果的科学性，都不是第三方 DNS 可以比拟的  
 
-三大运营商的 DNS 都不存在对国内域名的污染，而且绝对是你的线路的最优解析结果，根本不需要用第三方 DNS 替代，更不需要用 SmartDNS 或 Mosdns 之类的工具选优
-。  
+三大运营商的 DNS 都不存在对国内域名的污染，而且绝对是你的线路的最优解析结果，根本不需要用第三方 DNS 替代，更不需要用 SmartDNS 或 Mosdns 之类的工具进行 DNS 优选。  
 
 > 以上结论仅仅是项目维护者根据本人实际经验得出。Mosdns 和 SmartDNS 都是非常优秀的 DNS 工具，这一点毋庸置疑。  
 
@@ -100,11 +99,11 @@ https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置�
 
 当然了，我这里和运营商 DNS 在同一个城市，所以延迟表现比较优秀。如果你和运营商 DNS 不是同城的话，延迟可能就没那么优秀了，但一般也会优于第三方 DNS。  
 
-网上某些教程教小白用 AdGuardHome 等插件一顿折腾，添加一堆没用的第三方 DNS，套娃一层套一层，然后弄出来个 5ms 甚至 10ms 更高的解析延迟，再告诉你这是“优化”了，这种纯属扯淡，不信你去用最垃圾的硬路由， DHCP 直接默认就给你分配运营商 DNS 的那种，你会发现网页打开就是光速，你猜为什么。
+网上某些教程教小白用 AdGuardHome 等插件一顿折腾，添加一堆没用的第三方 DNS，套娃一层套一层，然后弄出来个 5ms 甚至 10ms 更高的解析延迟，再告诉你这是“优化”了，这种纯属扯淡，不信你去换个最垃圾的硬路由， DHCP 直接默认就给你分配运营商 DNS 的那种，你会发现网页打开就是光速，你猜为什么。
 
-还有别迷信什么乐观缓存，Fake-IP 模式下搭配其他前置缓存插件只会导致更多的问题，路由器上什么缓存都没有浏览器自身的 DNS 缓存作用大。  
+另外，请勿迷信什么乐观缓存，Fake-IP 模式下搭配其他前置缓存插件只会导致更多的问题，路由器上什么缓存都没有浏览器自身的 DNS 缓存作用大。  
 
-按照本项目的方案设置后，运行商 DNS 只用于解析中国大陆域名，不存在污染问题，完全不用担心运营商 DNS 没有 DoT/DoH 加密。海外域名全部远端解析取得离机场最近的 CDN，更没有污染。  
+按照本项目的方案设置后，运行商 DNS 只用于解析中国大陆域名，不存在污染问题，完全不用担心运营商 DNS 没有 DoT/DoH 加密。海外域名全部远端解析取得离机场最近的 CDN，更没有污染，也没有隐私泄露风险。  
 
 **除非你是使用的长城宽带之类的存在流量穿透的宽带线路，DNS 延迟很高或无法正确解析到离你地理位置最近的 CDN，否则根本就没有必要用 DNS 优化插件**  
 
@@ -152,7 +151,7 @@ OpenWrt 做主路由和旁路由时的设置差异，相关的步骤中会提及
 
 * ### 查看运行商通告的 DNS  
 
-首选确保你的 WAN 口设置中勾选了`“自动获取 DNS 服务器”`，这样才能获取到运营商下发的 IPv4 DNS  
+首选确保你的 WAN 口设置中`启用`了`“自动获取 DNS 服务器”`，这样才能获取到运营商下发的 IPv4 DNS  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/wan1.png)  
 
@@ -165,6 +164,8 @@ OpenWrt 做主路由和旁路由时的设置差异，相关的步骤中会提及
 该功能位于 网络 > DHCP/DNS 页面中，务必关闭  
 
 > 若不关闭，有可能会引起 DNS 解析问题，并会导致本方案的广告拦截设置无法拦截国外域名  
+
+某些固件中可能没有这个选项，忽略该步骤即可。  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/Redirect.png)  
 
@@ -195,19 +196,23 @@ OpenWrt 做主路由和旁路由时的设置差异，相关的步骤中会提及
 
 > **注意：本方案是适用 `Fake-IP` 模式的，如果你不愿意使用 Fake-IP 模式，可以关闭页面了**  
 
-首先设置运行模式，在页面下方点击切换到 Fake-IP 模式，然后上方的运行模式选择 `**Fake-IP（增强）**` ，勾选使用 Meta 内核，然后点击页面下方的“保存配置”  
+首先设置运行模式，在页面下方点击切换到 Fake-IP 模式，然后上方的运行模式选择 `**Fake-IP（增强）**` ，`启用`使用 Meta 内核，然后点击页面下方的“保存配置”  
 
-如果你的页面上没有“使用 Meta 内核”的选项，是正常的，因为后来 OpenClash 只有 Meta 一个内核可选。  
+如果你的页面上没有“使用 Meta 内核”的选项，是正常的，因为目前 OpenClash 只有 Meta 一个内核可选。  
 
-Fake-IP（增强）模式可以提供最佳的性能，如果出现了 NAT 问题，可以尝试切换为 Fake-IP（混合）模式。记得要勾选 UDP 转发，如果你的固件包含了 Docker 功能，直接选择 Fake-IP（TUN）模式即可  
+Fake-IP（增强）模式可以提供最佳的性能，如果出现了 NAT 问题，可以尝试切换为 Fake-IP（混合）模式。记得要`启用` UDP 转发，如果你的固件包含了 Docker 功能，直接选择 Fake-IP（TUN）模式即可。
 
-目前 OpenClash 默认使用 Meta 内核，如果你的页面上有“使用 Meta 内核”这个选项，说明你的 OpenClash 版本太老旧，先更新插件。  
+> 不推荐使用带有 Docker 的固件，会出现很多问题。    
+
+目前 OpenClash 默认使用 Meta 内核，如果你的页面上有“使用 Meta 内核”这个切换选项，说明你的 OpenClash 版本太老旧，请先更新插件到最新版。  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/1.png)  
 
 * ### 流量控制  
 
-按照图中设置进行勾选设置，务必勾选`绕过大陆`功能来提升访问和下载性能。  
+按照图中设置进行设置，务必`启用``绕过大陆`功能来提升访问和下载性能。  
+
+启用该功能后，所有包含在 GeoSite 数据库 CN 分类中的域名，都会绕过 Clash 内核进行访问。  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/2.png)  
 
@@ -221,7 +226,6 @@ clientservices.googleapis.com
 ```
 
 
-
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/blacklist-ipv4.png)  
 
 
@@ -229,7 +233,7 @@ clientservices.googleapis.com
 
 设置使用 Dnsmasq 进行转发，顺手点一下“Fake-IP 持久化缓存清理”按钮，不用管是否提示出错，然后点击页面下方的`“保存配置”`  
 
-注意务必勾选下方的`“禁止 Dnsmasq 缓存 DNS”`选项   
+注意务必启用下方的`“禁止 Dnsmasq 缓存 DNS”`选项   
 
 `“启用第二 DNS 服务器”`功能，可以指定一些域名强制使用你指定的 DNS 进行解析，并返回真实 IP。  
 
@@ -351,7 +355,7 @@ PS：本项目维护者日常使用的是 dev 版本的 OpenClash 和 Meta 内�
 
 `“追加上游 DNS”`会将你的 WAN 口取得的 IPv4 DNS、IPv6 DNS 以及 PPPoE 网关均追加为 NameServer，省去了自己手动配置的麻烦。  
 
-2. 使用 `SmartDNS` 之类的插件：  
+2. 使用 `SmartDNS` 之类的 DNS 插件（不区分主路由/旁路由）：  
 
 取消勾选`“追加上游 DNS”`，在 `NameServer` 中保留第一个勾选，并将地址修改为`SmartDNS`的`地址`，以及`端口`（例如 127.0.0.1:6053）。同时，取消 `Fallback` 和 `Default-NameServer` 下的所有勾选。  
 
@@ -364,7 +368,9 @@ SmartDNS 自身的设置中，务必关闭 DNS 劫持，且只需要保留第一
 若使用了 SmartDNS，参考上一条 SmartDNS 的设置。  
 
 
-注意`追加上游 DNS` 和下方的 `NameServer` 只需要`二选一`即可。OpenWrt 是主路由的情况下，此处勾选按照图中进行勾选。  
+注意`追加上游 DNS` 和下方的 `NameServer` 只需要`二选一`即可。OpenWrt 是主路由的情况下，此处设置按照图中进行勾选。  
+
+`追加上游 DNS`的作用：将你的 WAN 口取得的运营商通告的 IPv4 DNS 和 IPv6 DNS 以及 PPPoE 网关自动设置为设置为`NameServer`  
 
 其余选项可以参考图中的设置进行。  
 
@@ -395,7 +401,7 @@ SmartDNS 自身的设置中，务必关闭 DNS 劫持，且只需要保留第一
 
 * ### 规则设置  
 
-按照图中勾选，该功能有一定的副作用，具体见 [vernesong/OpenClash#3942](https://github.com/vernesong/OpenClash/issues/3942)  
+按照图中所示进行设置，该功能有一定的副作用，具体见 [vernesong/OpenClash#3942](https://github.com/vernesong/OpenClash/issues/3942)  
 
 个人建议：有 BT、PT、P2P 下载的较强需求的开启，没有的则关闭  
 
@@ -406,7 +412,7 @@ SmartDNS 自身的设置中，务必关闭 DNS 劫持，且只需要保留第一
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/bt.png)  
 
 
-下方的“自定义规则”勾选后会出现文本框，可以添加你想附加的规则，规则相当丰富，具体格式见文本框内的注释，此处不做赘述。  
+下方的“自定义规则”启用后会出现文本框，可以添加你想附加的规则，规则相当丰富，具体格式见文本框内的注释，此处不做赘述。  
 
 如果你的下载设备是 NAS 之类的独立设备，建议在此处通过自定义规则让下载设备的流量全部直连。  
 
