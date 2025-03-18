@@ -534,7 +534,7 @@ https://ipleak.net/
 
 注意：泄露检测以 https://ipleak.net/ 和 https://browserleaks.com/dns 的检测结果为准  
 
-某些 DNS 泄漏检测网站（例如 https://www.browserscan.net/zh/dns-leak）的检测服务器使用了某些 DDNS 机构的域名，为了确保 DDNS 服务不受影响，DDNS 类域名在本项目的规则中是强制直连的也就是使用国内服务器进行解析，因此无法通过此类检测网站的测试，属于正常现象，忽略即可。  
+某些 DNS 泄漏检测网站（例如 https://www.browserscan.net/zh/dns-leak ） 的检测服务器使用了某些 DDNS 机构的域名，为了确保 DDNS 服务不受影响，DDNS 类域名在本项目的规则中是强制直连的也就是使用国内服务器进行解析，因此无法通过此类检测网站的测试，属于正常现象，忽略即可。  
 
 * ### 检查 IPv6 分流情况（仅限使用了支持 IPv6 出站的节点）  
 
