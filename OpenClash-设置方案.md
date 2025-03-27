@@ -438,18 +438,65 @@ OpenClash 在更新订阅的过程中会短暂重启，所以建议设置在不�
 
 按照图中内容填入订阅信息即可，配置文件名随意填写。  
 
-如果你使用的是 Vless、hy2等节点，建议使用品云的订阅后端，或者自行填写其他支持你的节点格式的第三方订阅后端（包括你自己搭建的后端）。  
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/11-no.png)  
+
+如果你使用的是 Vless、hy2 等节点，建议使用品云的订阅后端，或者自行填写其他支持你的节点格式的第三方订阅后端（包括你自己搭建的后端）。  
 
 个人经验：OpenClash 下拉列表里的几个订阅转换服务，偶尔会出现掉链子的情况，请根据自己的实际网络情况进行测试和选择。  
 
-本项项目目前提供两个订阅转换模板，内容相同。
+***
+注意，订阅转换模板选择“自定义模板”，然后在下方填入本项目的自定义模板地址。
 
-| 文件名 | 说明 | 是否需要订阅后端可直连 Github |
-|:-:|:-:|:-:|
-| Custom_Clash.ini | 常规订阅转换模板 | ✅ |
-| Custom_Clash_Mainland.ini | 反代订阅转换模板 | ❌ |  
+本项项目目前提供多个订阅转换模板，内容相同，请根据自身需求，自行选择需要的订阅模板。  
 
-注意订阅转换模板选择“自定义模板”然后在下方填入本项目的自定义模板地址：  
+各模板的功能和特性如下：  
+    
+|文件名|Custom_Clash.ini|Custom_Clash_Mainland.ini|Custom_Clash_Lite.ini|Custom_Clash_GFW.ini| 
+|:-:|:-:|:-:|:-:|:-:|
+|说明|全分组模板|反代规则模板|轻量化规则模板|GFW 规则模板|
+|无 DNS 泄露|✅|✅|✅|✅|
+|能否通过 DNS 泄露测试|✅|✅|✅|❌|
+|基本国内外分流|✅|✅|✅|❌|
+|GFW代理|✅|✅|✅|✅|
+|流媒体分流|✅|✅|❌|❌|
+|AI分流|✅|✅|❌|❌|
+|海外网站处理方式|代理|代理|代理|直连|
+|是否需要订阅后端可直连 Github|是|否|是|是|   
+***
+我应该选择使用哪个模板？  
+* Custom_Clash.ini  
+本项目的标准订阅转换模板，拥有最完善的分流规则，适配所有需求，推荐使用。  
+无DNS泄露，可通过泄露检测网站的测试。  
+使用本项目推荐机场请直接使用该模板。  
+```
+https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/Custom_Clash.ini
+```
+***
+* Custom_Clash_Mainland.ini  
+针对国内自建后端用户无法访问 Github 的情况提供的反代订阅模板，由 Custom_Clash.ini 的内容经添加反代地址后自动生成。  
+无DNS泄露，可通过泄露检测网站的测试。  
+```
+https://gh-proxy.com/https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/refs/heads/main/cfg/Custom_Clash_Mainland.ini
+```
+***
+* Custom_Clash_Lite.ini  
+只具备基本的国内外分流功能，无DNS泄露，适合不需要流媒体解锁/AI分流等特殊分流功能，节点延迟较低且流量充裕的用户。  
+无DNS泄露，可通过泄露检测网站的测试。  
+```
+https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/Custom_Clash_Lite.ini
+```
+***
+* Custom_Clash_GFW.ini  
+无任何分流功能，仅代理 GFW 网站和 Telegram 相关 IP，其余连接全部直连。适合流量较少或节点较慢的垃圾机场用户。  
+无DNS泄露，但无法通过泄露检测网站的测试。  
+```
+https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/Custom_Clash_GFW.ini
+```
+***
+
+还是看不懂该选哪个怎么办？请直接使用标准订阅转换模板 Custom_Clash.ini
+
+注意，订阅转换模板选择“自定义模板”然后在下方填入本项目的自定义模板地址：  
 
 如果你使用的是 OpenClash 列表中/第三方/自己在海外 VPS 上搭建的订阅转换服务，订阅后端可以直连问 Github，请使用以下模板链接：  
 
@@ -470,10 +517,9 @@ https://gh-proxy.com/https://raw.githubusercontent.com/Aethersailor/Custom_OpenC
 ```
 https://api.asailor.org/sub
 ```   
+本项目的订阅转换后端服务支持 vless/hy2 等较新的节点类型  
 
 填写进`“订阅转换服务地址”`中即可生效  
-
-![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/11-no.png)  
 
 最后点击下方的`“保存配置”`返回到配置订阅页面，此时整个设置工作已完成  
 
