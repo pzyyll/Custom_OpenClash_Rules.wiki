@@ -395,7 +395,7 @@ SmartDNS 自身的设置中，务必关闭 DNS 劫持，且只需要保留第一
 
 * ### Meta 设置  
 
-所有设置按照图中进行即可  
+所有设置按照图中进行即可，务必启用 GeoIP Dat 数据库。  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/8.png)  
 
@@ -447,17 +447,17 @@ OpenClash 在更新订阅的过程中会短暂重启，所以建议设置在不�
 ***
 注意，订阅转换模板选择“自定义模板”，然后在下方填入本项目的自定义模板地址。
 
-本项项目目前提供多个订阅转换模板，内容相同，请根据自身需求，自行选择需要的订阅模板。  
+本项项目目前提供多个订阅转换模板，请根据自身需求，自行选择需要的订阅模板。  
 
 各模板的功能和特性如下：  
     
 |文件名|Custom_Clash.ini|Custom_Clash_Mainland.ini|Custom_Clash_Lite.ini|Custom_Clash_GFW.ini| 
 |:-:|:-:|:-:|:-:|:-:|
-|说明|全分组模板|反代规则模板|轻量化规则模板|GFW 规则模板|
+|说明|全分组模板|反代规则模板|轻量化规则模板|gfwlist 规则模板|
 |无 DNS 泄露|✅|✅|✅|✅|
 |能否通过 DNS 泄露测试|✅|✅|✅|❌|
 |基本国内外分流|✅|✅|✅|❌|
-|GFW代理|✅|✅|✅|✅|
+|gfwlist代理|✅|✅|✅|✅|
 |流媒体分流|✅|✅|❌|❌|
 |AI分流|✅|✅|❌|❌|
 |海外网站处理方式|代理|代理|代理|直连|
@@ -487,7 +487,7 @@ https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/C
 ```
 ***
 * Custom_Clash_GFW.ini  
-无任何分流功能，仅代理 GFW 网站和 Telegram 相关 IP，其余连接全部直连。适合流量较少或节点较慢的垃圾机场用户。  
+无任何分流功能，仅代理 GFWList 网站和 Telegram 相关 IP，其余连接全部直连。适合流量较少或节点较慢的垃圾机场用户。  
 无DNS泄露，但无法通过泄露检测网站的测试。  
 ```
 https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/Custom_Clash_GFW.ini
