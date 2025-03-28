@@ -395,7 +395,8 @@ SmartDNS 自身的设置中，务必关闭 DNS 劫持，且只需要保留第一
 
 * ### Meta 设置  
 
-所有设置按照图中进行即可，务必启用 GeoIP Dat 数据库。  
+按照图中内容，对红框中的选项进行设置。  
+注意，务必开启`启用 GeoIP Dat 数据库`选项。（图中未注明）    
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/8.png)  
 
