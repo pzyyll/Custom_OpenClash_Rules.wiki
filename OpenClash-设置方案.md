@@ -589,7 +589,9 @@ https://ipleak.net/
 
 * ### 检查 IPv6 分流情况（仅限使用了支持 IPv6 出站的节点）  
 
-**请使用 Edge/Chrome 或者其他 Chromium 内核浏览器进行 IPv6 测试，请勿使用 Firefox 进行测试。**  
+**请使用 `Edge/Chrome` 或者其他 `Chromium 内核浏`览器，在`关闭`了浏览器的`安全 DNS 功能`的情况下，进行 IPv6 测试。  
+
+请勿使用 Firefox 进行测试。**  
 
 访问 IPv6 test：https://ipv6-test.com/  
 
