@@ -469,31 +469,39 @@ OpenClash 在更新订阅的过程中会短暂重启，所以建议设置在不�
 |是否需要订阅后端可直连 Github|是|否|是|是|   
 ***
 我应该选择使用哪个模板？  
-* Custom_Clash.ini  
+* Custom_Clash.ini
+```
 本项目的标准订阅转换模板，拥有最完善的分流规则，适配所有需求，推荐使用。  
 无DNS泄露，可通过泄露检测网站的测试。  
 使用本项目推荐机场请直接使用该模板。  
+```
 ```
 https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/Custom_Clash.ini
 ```
 ***
 * Custom_Clash_Mainland.ini  
+```
 针对国内自建后端用户无法访问 Github 的情况提供的反代订阅模板，由 Custom_Clash.ini 的内容经添加反代地址后自动生成。  
 无DNS泄露，可通过泄露检测网站的测试。  
+```
 ```
 https://gh-proxy.com/https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/refs/heads/main/cfg/Custom_Clash_Mainland.ini
 ```
 ***
 * Custom_Clash_Lite.ini  
+```
 只具备基本的国内外分流功能，无DNS泄露，适合不需要流媒体解锁/AI分流等特殊分流功能，节点延迟较低且流量充裕的用户。  
 无DNS泄露，可通过泄露检测网站的测试。  
+```
 ```
 https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/Custom_Clash_Lite.ini
 ```
 ***
 * Custom_Clash_GFW.ini  
+```
 无任何分流功能，仅代理 GFWList 网站和 Telegram 相关 IP，其余连接全部直连。适合流量较少或节点较慢的垃圾机场用户。  
 无DNS泄露，但无法通过泄露检测网站的测试。  
+```
 ```
 https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/Custom_Clash_GFW.ini
 ```
