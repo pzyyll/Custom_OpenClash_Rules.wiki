@@ -200,7 +200,10 @@ OpenWrt 做主路由和旁路由时的设置差异，相关的步骤中会提及
 
 如果你的页面上没有“使用 Meta 内核”的选项，是正常的，因为目前 OpenClash 只有 Meta 一个内核可选。  
 
-Fake-IP（增强）模式可以提供最佳的性能，如果出现了 NAT 问题，可以尝试切换为 Fake-IP（混合）模式。记得要`启用` UDP 转发，如果你的固件包含了 Docker 功能，直接选择 Fake-IP（TUN）模式即可。
+```
+Fake-IP（增强）模式可以提供最佳的性能，如果出现了 NAT 问题，可以尝试切换为 Fake-IP（混合）模式。记得要`启用` UDP 转发，如果你的固件包含了 Docker 功能，直接选择 Fake-IP（TUN）模式即可。  
+有游戏代理需求的，请自行尝试哪个模式下 NAT 状态最佳。  
+```
 
 > 不推荐使用带有 Docker 的固件，会出现很多问题。    
 
@@ -212,7 +215,7 @@ Fake-IP（增强）模式可以提供最佳的性能，如果出现了 NAT 问�
 
 按照图中设置进行设置，务必`启用``绕过大陆`功能来提升访问和下载性能。  
 
-启用该功能后，所有包含在 GeoSite 数据库 CN 分类中的域名，都会绕过 Clash 内核进行访问。  
+启用该功能后，所有包含在 GeoSite 数据库 CN 分类中并且解析 IP 在大陆白名单范围中的域名，都会绕过 Clash 内核进行访问。  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/2.png)  
 
