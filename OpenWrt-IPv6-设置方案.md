@@ -162,6 +162,16 @@ EUI-64 网络地址分配方式的技术解释可以看 ImmortalWrt 仓库的文
 
 至此，OpenWrt 的 IPv6 功能设置完毕。  
 
+### 5. 日常使用  
+
+* 如果想了解当前访问的网页，使用的是 IPv4 还是 IPv6 线路，可以使用浏览器插件`IPvFoo`，在 Chrome/Firefox 浏览器的插件商店中均有下载。  
+
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/chrome.png)  
+
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/firefox.png)  
+
+* 使用 Firefox 浏览器，请在 `about:config` 中将 `network.dns.preferIPv6` 的值设定为 `true`，否则浏览器不会使用 IPv6 访问目标网站。  
+
 ## Lean's LEDE 设置方案  
 
 手头所有设备目前均不再使用 Lean's LEDE 源码固件，单纯是因为个人更喜欢官方版和 ImmortalWrt，所以以后也不会有 LEDE 的设置方案。  
