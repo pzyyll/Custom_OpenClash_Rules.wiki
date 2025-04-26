@@ -461,20 +461,22 @@ OpenClash 在更新订阅的过程中会短暂重启，所以建议设置在不�
     
 |文件名|Custom_Clash.ini|Custom_Clash_Mainland.ini|Custom_Clash_Lite.ini|Custom_Clash_GFW.ini| 
 |:-:|:-:|:-:|:-:|:-:|
-|说明|全分组模板|反代规则模板|轻量化规则模板|gfwlist 规则模板|
-|无 DNS 泄露|✅|✅|✅|✅|
-|能否通过 DNS 泄露测试|✅|✅|✅|❌|
-|基本国内外分流|✅|✅|✅|❌|
-|gfwlist代理|✅|✅|✅|✅|
-|流媒体分流|✅|✅|❌|❌|
-|AI分流|✅|✅|❌|❌|
-|海外网站处理方式|代理|代理|代理|直连|
-|是否需要订阅后端可直连 Github|是|否|是|是|   
+|说明|全分组模板|反代规则模板|轻量化规则模板|gfwlist 规则模板|Full 规则模板|
+|无 DNS 泄露|✅|✅|✅|✅|✅|
+|能否通过 DNS 泄露测试|✅|✅|✅|❌|✅|
+|基本国内外分流|✅|✅|✅|❌|✅|
+|gfwlist代理|✅|✅|✅|✅|✅|
+|流媒体分流|✅|✅|❌|❌|✅|
+|AI分流|✅|✅|❌|❌|✅|
+|是否接受要求增加规则|❌|❌|❌|❌|✅|
+|海外网站处理方式|代理|代理|代理|直连|代理|
+|是否需要订阅后端可直连 Github|是|否|是|是|是|
+|适用后端|远程|本地|远程|远程|远程|
 ***
 我应该选择使用哪个模板？  
 * Custom_Clash.ini
 ```
-本项目的标准订阅转换模板，拥有最完善的分流规则，适配所有需求，推荐使用。  
+本项目的标准订阅转换模板，适配所有需求，推荐使用。  
 无DNS泄露，可通过泄露检测网站的测试。  
 使用本项目推荐机场请直接使用该模板。  
 ```
@@ -508,6 +510,17 @@ https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/C
 ```
 https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/Custom_Clash_GFW.ini
 ```
+***
+* Custom_Clash_Full.ini  
+```
+重度分流规则模板，任何人都可以向该规则内添加你认为可以用的到的规则或节点分组，可以通过 PR/issue/Telegram群组 向维护者提出增加规则的请求。
+该规则模板仅追求规则覆盖面，不做任何性能上的考量。  
+无DNS泄露，可通过泄露检测网站的测试。  
+```
+```
+https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/Custom_Clash_Full.ini
+```
+
 ***
 
 还是看不懂该选哪个怎么办？请直接使用标准订阅转换模板 Custom_Clash.ini
