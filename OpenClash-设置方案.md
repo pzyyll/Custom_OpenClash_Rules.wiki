@@ -460,7 +460,7 @@ OpenClash 在更新订阅的过程中会短暂重启，所以建议设置在不�
 各模板的功能和特性如下：  
     
 |文件名|Custom_Clash.ini|Custom_Clash_Mainland.ini|Custom_Clash_Lite.ini|Custom_Clash_GFW.ini| 
-|:-:|:-:|:-:|:-:|:-:|
+|:-:|:-:|:-:|:-:|:-:|:-:|
 |说明|全分组模板|反代规则模板|轻量化规则模板|gfwlist 规则模板|Full 规则模板|
 |无 DNS 泄露|✅|✅|✅|✅|✅|
 |能否通过 DNS 泄露测试|✅|✅|✅|❌|✅|
