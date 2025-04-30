@@ -8,7 +8,7 @@
 
 * **不提供旁路由的任何设置方案**  
 
-* **强烈建议使用主路由环境，抛弃旁路由。旁路由出问题自己想办法，谁教你用旁路由的你去找谁，不要提问。**  
+* **强烈建议使用主路由环境，抛弃旁路由。旁路请自己想办法，谁教你架设旁路由的你去找谁，不要提问。**  
 
 具体原因见：[关于旁路由的一些吐槽](https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/%E5%85%B3%E4%BA%8E%E6%97%81%E8%B7%AF%E7%94%B1%E7%9A%84%E4%B8%80%E4%BA%9B%E5%90%90%E6%A7%BD)  
 
@@ -30,12 +30,15 @@
 
 ### 1. Dnsmasq 设置  
 
-* 关闭 Dnsmasq 的`“过滤 IPv6 AAAA 记录”`功能。  
+```
+关闭 Dnsmasq 的“过滤 IPv6 AAAA 记录”功能。  
+```
 
 如果不关闭此项，Dnsmasq 解析的地址中不会返回 IPv6 地址，也就无法访问 IPv6 网站。  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/v6-7.png)  
 
+***
 
 ### 2. WAN 口设置 IPv6 地址  
 
@@ -99,7 +102,9 @@
 
 如果你没有 PD 地址，说明你的 PD 地址被上一级路由占用了，或者干脆你的运行商没给。  
 
-如果是前者，不适用本方案。如果是后者，直接打你光猫上的电话联系运维师傅（不要打 10000 号等电话，浪费时间），和运维师傅确认宽带是否能提供 IPv6-PD 地址，以及你的光猫桥接设置中是否选择了 IPv4&IPv6（有些师傅会只设置 IPv4）。   
+如果是前者，不适用本方案。如果是后者，直接打你光猫上的电话联系运营商的装维人员（不要打 10000 号等电话，浪费时间），和运维师傅确认宽带是否能提供 IPv6-PD 地址，以及你的光猫桥接设置中是否选择了 IPv4&IPv6（有些装维人员会只设置 IPv4）。   
+
+***
 
 ### 3. LAN 口设置下发 IPv6 地址  
 
@@ -143,9 +148,13 @@ EUI-64 网络地址分配方式的技术解释可以看 ImmortalWrt 仓库的文
 
 如此设置之后，局域网支持 IPv6 的设备都将获得一个固定且唯一的 IPv6 地址，并且 IPv6 DNS 为空。  
 
+***
+
 ### 4. 测试  
 
-访问 IPv6 测试网站来验证设置是否正确：  
+使用 `Edge`/`Chrome` 或者其他 `Chromium 内核`的浏览器，在`关闭`浏览器`安全 DNS 功能`的情况下，访问 IPv6 测试网站来验证设置是否正确： 
+
+请勿使用 Firefox 访问测试网站！ Firefox 默认 IPv4 优先，有可能无法通过测试。  
 
 [https://testipv6.cn/](https://testipv6.cn/)  
 
@@ -154,6 +163,16 @@ EUI-64 网络地址分配方式的技术解释可以看 ImmortalWrt 仓库的文
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/ipv6test.png)  
 
 至此，OpenWrt 的 IPv6 功能设置完毕。  
+
+### 5. 日常使用  
+
+* 如果想了解当前访问的网页，使用的是 IPv4 还是 IPv6 线路，可以使用浏览器插件`IPvFoo`，在 Chrome/Firefox 浏览器的插件商店中均有下载。  
+
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/chrome.png)  
+
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/openwrt/pics/firefox.png)  
+
+* 使用 Firefox 浏览器，请在 `about:config` 中将 `network.dns.preferIPv6` 的值设定为 `true`，否则浏览器不会使用 IPv6 访问目标网站。  
 
 ## Lean's LEDE 设置方案  
 
@@ -166,6 +185,8 @@ EUI-64 网络地址分配方式的技术解释可以看 ImmortalWrt 仓库的文
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/lede/pics/lede6-1.png)  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/ipv6/lede/pics/dhcpv6.png)  
+
+***
 
 ## IPv6 如何正确设置“端口转发”  
 
@@ -180,6 +201,8 @@ EUI-64 网络地址分配方式的技术解释可以看 ImmortalWrt 仓库的文
 具体设置参考：[immortalwrt/user-FAQ/IPV6如何正确配置端口转发？](https://github.com/immortalwrt/user-FAQ/blob/main/immortalwrt%20%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E6%8C%87%E5%8C%97.md#6-ipv6%E5%A6%82%E4%BD%95%E6%AD%A3%E7%A1%AE%E9%85%8D%E7%BD%AE%E7%AB%AF%E5%8F%A3%E8%BD%AC%E5%8F%91)  
 
 注意填写地址部分，只需要填写设备的 IPv6 地址的后16位，也就是 MAC 生成的部分，这样防火墙规则会按照地址后缀去匹配设备，无需担心运营商下发的地址前缀变动。而地址后缀是根据 MAC 生成的固定后缀。    
+
+***
 
 ## 关于本地的 IPv6 DNS  
 

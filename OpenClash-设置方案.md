@@ -3,7 +3,7 @@
 
 由 Wiki 的编辑历史可以检索到 Wiki 第一个版本是2024年5月6日编写，前后修订几十个版本进行了完善。  
 [Wiki 编辑历史](https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/_history?page=6)  
-鄙视所有转载不注明出处（包括但不限于转载本项目以及转载 [ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR/tree/master)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) 等上游项目）的行为！  
+鄙视所有转载不注明出处的行为！  
 
 请尊重开源社区的基本守则！  
 
@@ -31,8 +31,8 @@
 * **傻瓜化的设置操作。**  
 鼠标点击+复制粘贴几分钟即可完成完美设置，无需手搓配置。  
 
-* **丰富的分流策略组。** 
-包含流媒体服务、AI 工具、电商、游戏平台等在内的大量常见的分流策略组。 
+* **丰富的分流策略组。**  
+包含流媒体服务、AI 工具、电商、游戏平台等在内的大量常见的分流策略组，同时也为轻量化需求用户提供简化版本的规则。
 
 * **支持节点按地区分类测速优选。**  
 自动优选最快节点，不用自己折腾切换。  
@@ -63,9 +63,9 @@
 
 ## 关于旁路由  
 
-旁路由是一种错误的使用方法，反对部署旁路由，强烈建议使用 OpenWrt 作为唯一主路由。  
+“旁路由”是一种**错误**的组网方法，**反对**部署所谓的“旁路由”，**强烈建议**使用 OpenWrt 作为唯一主路由。  
 
-我个人始终坚持认为如果一个主路由可以满足使用需求的情况下，用旁路由纯粹就是脱裤子放屁。  
+我个人始终坚持认为如果一个主路由可以满足使用需求的情况下，用旁路由纯粹就是脱裤子放屁，人为制造问题给自己找麻烦。  
 
 个人观点：[关于旁路由的一些吐槽](https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/%E5%85%B3%E4%BA%8E%E2%80%9C%E6%97%81%E8%B7%AF%E7%94%B1%E2%80%9D%E7%9A%84%E4%B8%80%E4%BA%9B%E5%90%90%E6%A7%BD)  
 
@@ -77,7 +77,7 @@
 
 ## 关于 IPv6  
 
-在确保你的节点支持 IPv6 出站的情况下，搭配本项目另一个方案实现 OpenClash 和 IPv6 的完美兼容  
+在确保你的宽带运营商提供了 IPv6 服务，且节点支持 IPv6 出站的情况下，搭配本项目另一个方案实现 OpenClash 和 IPv6 的完美兼容  
 
 https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置方案  
 
@@ -87,8 +87,7 @@ https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置�
 
 > **强烈建议使用运营商通告的 DNS 进行国内域名的解析**，不论是解析速度还是结果的科学性，都不是第三方 DNS 可以比拟的  
 
-三大运营商的 DNS 都不存在对国内域名的污染，而且绝对是你的线路的最优解析结果，根本不需要用第三方 DNS 替代，更不需要用 SmartDNS 或 Mosdns 之类的工具选优
-。  
+三大运营商的 DNS 都不存在对国内域名的污染，而且绝对是你的线路的最优解析结果，根本不需要用第三方 DNS 替代，更不需要用 SmartDNS 或 Mosdns 之类的工具进行 DNS 优选。  
 
 > 以上结论仅仅是项目维护者根据本人实际经验得出。Mosdns 和 SmartDNS 都是非常优秀的 DNS 工具，这一点毋庸置疑。  
 
@@ -100,11 +99,11 @@ https://github.com/Aethersailor/Custom_OpenClash_Rules/wiki/OpenWrt-IPv6-设置�
 
 当然了，我这里和运营商 DNS 在同一个城市，所以延迟表现比较优秀。如果你和运营商 DNS 不是同城的话，延迟可能就没那么优秀了，但一般也会优于第三方 DNS。  
 
-网上某些教程教小白用 AdGuardHome 等插件一顿折腾，添加一堆没用的第三方 DNS，套娃一层套一层，然后弄出来个 5ms 甚至 10ms 更高的解析延迟，再告诉你这是“优化”了，这种纯属扯淡，不信你去用最垃圾的硬路由， DHCP 直接默认就给你分配运营商 DNS 的那种，你会发现网页打开就是光速，你猜为什么。
+网上某些教程教小白用 AdGuardHome 等插件一顿折腾，添加一堆没用的第三方 DNS，套娃一层套一层，然后弄出来个 5ms 甚至 10ms 更高的解析延迟，再告诉你这是“优化”了，这种纯属扯淡，不信你去换个最垃圾的硬路由， DHCP 直接默认就给你分配运营商 DNS 的那种，你会发现网页打开就是光速，你猜为什么。
 
-还有别迷信什么乐观缓存，Fake-IP 模式下搭配其他前置缓存插件只会导致更多的问题，路由器上什么缓存都没有浏览器自身的 DNS 缓存作用大。  
+另外，请勿迷信什么乐观缓存，Fake-IP 模式下搭配其他前置缓存插件只会导致更多的问题，路由器上什么缓存都没有浏览器自身的 DNS 缓存作用大。  
 
-按照本项目的方案设置后，运行商 DNS 只用于解析中国大陆域名，不存在污染问题，完全不用担心运营商 DNS 没有 DoT/DoH 加密。海外域名全部远端解析取得离机场最近的 CDN，更没有污染。  
+按照本项目的方案设置后，运行商 DNS 只用于解析中国大陆域名，不存在污染问题，完全不用担心运营商 DNS 没有 DoT/DoH 加密。海外域名全部远端解析取得离机场最近的 CDN，更没有污染，也没有隐私泄露风险。  
 
 **除非你是使用的长城宽带之类的存在流量穿透的宽带线路，DNS 延迟很高或无法正确解析到离你地理位置最近的 CDN，否则根本就没有必要用 DNS 优化插件**  
 
@@ -152,7 +151,7 @@ OpenWrt 做主路由和旁路由时的设置差异，相关的步骤中会提及
 
 * ### 查看运行商通告的 DNS  
 
-首选确保你的 WAN 口设置中勾选了`“自动获取 DNS 服务器”`，这样才能获取到运营商下发的 IPv4 DNS  
+首选确保你的 WAN 口设置中`启用`了`“自动获取 DNS 服务器”`，这样才能获取到运营商下发的 IPv4 DNS  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/wan1.png)  
 
@@ -165,6 +164,8 @@ OpenWrt 做主路由和旁路由时的设置差异，相关的步骤中会提及
 该功能位于 网络 > DHCP/DNS 页面中，务必关闭  
 
 > 若不关闭，有可能会引起 DNS 解析问题，并会导致本方案的广告拦截设置无法拦截国外域名  
+
+某些固件中可能没有这个选项，忽略该步骤即可。  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/Redirect.png)  
 
@@ -195,19 +196,26 @@ OpenWrt 做主路由和旁路由时的设置差异，相关的步骤中会提及
 
 > **注意：本方案是适用 `Fake-IP` 模式的，如果你不愿意使用 Fake-IP 模式，可以关闭页面了**  
 
-首先设置运行模式，在页面下方点击切换到 Fake-IP 模式，然后上方的运行模式选择 `**Fake-IP（增强）**` ，勾选使用 Meta 内核，然后点击页面下方的“保存配置”  
+首先设置运行模式，在页面下方点击切换到 Fake-IP 模式，然后上方的运行模式选择 `**Fake-IP（增强）**` ，`启用`使用 Meta 内核，然后点击页面下方的“保存配置”  
 
-如果你的页面上没有“使用 Meta 内核”的选项，是正常的，因为后来 OpenClash 只有 Meta 一个内核可选。  
+如果你的页面上没有“使用 Meta 内核”的选项，是正常的，因为目前 OpenClash 只有 Meta 一个内核可选。  
 
-Fake-IP（增强）模式可以提供最佳的性能，如果出现了 NAT 问题，可以尝试切换为 Fake-IP（混合）模式。记得要勾选 UDP 转发，如果你的固件包含了 Docker 功能，直接选择 Fake-IP（TUN）模式即可  
+```
+Fake-IP（增强）模式可以提供最佳的性能，如果出现了 NAT 问题，可以尝试切换为 Fake-IP（混合）模式。记得要`启用` UDP 转发，如果你的固件包含了 Docker 功能，直接选择 Fake-IP（TUN）模式即可。  
+有游戏代理需求的，请自行尝试哪个模式下 NAT 状态最佳。  
+```
 
-目前 OpenClash 默认使用 Meta 内核，如果你的页面上有“使用 Meta 内核”这个选项，说明你的 OpenClash 版本太老旧，先更新插件。  
+> 不推荐使用带有 Docker 的固件，会出现很多问题。    
+
+目前 OpenClash 默认使用 Meta 内核，如果你的页面上有“使用 Meta 内核”这个切换选项，说明你的 OpenClash 版本太老旧，请先更新插件到最新版。  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/1.png)  
 
 * ### 流量控制  
 
-按照图中设置进行勾选设置，务必勾选`绕过大陆`功能来提升访问和下载性能。  
+按照图中设置进行设置，务必`启用``绕过大陆`功能来提升访问和下载性能。  
+
+启用该功能后，所有包含在 GeoSite 数据库 CN 分类中并且解析 IP 在大陆白名单范围中的域名，都会绕过 Clash 内核进行访问。  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/2.png)  
 
@@ -221,7 +229,6 @@ clientservices.googleapis.com
 ```
 
 
-
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/blacklist-ipv4.png)  
 
 
@@ -229,7 +236,7 @@ clientservices.googleapis.com
 
 设置使用 Dnsmasq 进行转发，顺手点一下“Fake-IP 持久化缓存清理”按钮，不用管是否提示出错，然后点击页面下方的`“保存配置”`  
 
-注意务必勾选下方的`“禁止 Dnsmasq 缓存 DNS”`选项   
+注意务必启用下方的`“禁止 Dnsmasq 缓存 DNS”`选项。新版本 OpenClash 中已经没有本条选项，忽略即可。 
 
 `“启用第二 DNS 服务器”`功能，可以指定一些域名强制使用你指定的 DNS 进行解析，并返回真实 IP。  
 
@@ -351,7 +358,7 @@ PS：本项目维护者日常使用的是 dev 版本的 OpenClash 和 Meta 内�
 
 `“追加上游 DNS”`会将你的 WAN 口取得的 IPv4 DNS、IPv6 DNS 以及 PPPoE 网关均追加为 NameServer，省去了自己手动配置的麻烦。  
 
-2. 使用 `SmartDNS` 之类的插件：  
+2. 使用 `SmartDNS` 之类的 DNS 插件（不区分主路由/旁路由）：  
 
 取消勾选`“追加上游 DNS”`，在 `NameServer` 中保留第一个勾选，并将地址修改为`SmartDNS`的`地址`，以及`端口`（例如 127.0.0.1:6053）。同时，取消 `Fallback` 和 `Default-NameServer` 下的所有勾选。  
 
@@ -364,7 +371,9 @@ SmartDNS 自身的设置中，务必关闭 DNS 劫持，且只需要保留第一
 若使用了 SmartDNS，参考上一条 SmartDNS 的设置。  
 
 
-注意`追加上游 DNS` 和下方的 `NameServer` 只需要`二选一`即可。OpenWrt 是主路由的情况下，此处勾选按照图中进行勾选。  
+注意`追加上游 DNS` 和下方的 `NameServer` 只需要`二选一`即可。OpenWrt 是主路由的情况下，此处设置按照图中进行勾选。  
+
+`追加上游 DNS`的作用：将你的 WAN 口取得的运营商通告的 IPv4 DNS 和 IPv6 DNS 以及 PPPoE 网关自动设置为设置为`NameServer`  
 
 其余选项可以参考图中的设置进行。  
 
@@ -389,15 +398,18 @@ SmartDNS 自身的设置中，务必关闭 DNS 劫持，且只需要保留第一
 
 * ### Meta 设置  
 
-所有设置按照图中进行即可  
+按照图中内容，对红框中的选项进行设置。  
+注意，务必开启`启用 GeoIP Dat 版数据库`选项。  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/8.png)  
 
 * ### 规则设置  
 
-按照图中勾选，该功能有一定的副作用，具体见 [vernesong/OpenClash#3942](https://github.com/vernesong/OpenClash/issues/3942)  
+按照图中所示进行设置，该功能有一定的副作用，具体见 [vernesong/OpenClash#3942](https://github.com/vernesong/OpenClash/issues/3942)  
 
 个人建议：有 BT、PT、P2P 下载的较强需求的开启，没有的则关闭  
+
+2025年3月28日：当前 master 版本 0.46.079 下开启“仅代理命中流量”会导致 GeoIP 的规则无法生效，请关闭该功能，或者升级 dev 版本 0.46.080  
 
 如果开启后仍然有相关流量走了代理，可以尝试将`漏网之鱼`策略组指定为直连，但是漏网之鱼策略组指定为直连会导致 DNS 泄露问题（仅仅是不能通过测试网站的测试，并非真正泄露），建议自行取舍。  
 
@@ -406,7 +418,7 @@ SmartDNS 自身的设置中，务必关闭 DNS 劫持，且只需要保留第一
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/bt.png)  
 
 
-下方的“自定义规则”勾选后会出现文本框，可以添加你想附加的规则，规则相当丰富，具体格式见文本框内的注释，此处不做赘述。  
+下方的“自定义规则”启用后会出现文本框，可以添加你想附加的规则，规则相当丰富，具体格式见文本框内的注释，此处不做赘述。  
 
 如果你的下载设备是 NAS 之类的独立设备，建议在此处通过自定义规则让下载设备的流量全部直连。  
 
@@ -424,7 +436,9 @@ SmartDNS 自身的设置中，务必关闭 DNS 劫持，且只需要保留第一
 
 在页面中设置一个更新时间，因为本方案中使用的订阅模板使用了大量的第三方规则，而这些规则中的大部分是每天更新的，因此建议同样设置订阅更新时间为每天更新。  
 
-OpenClash 在更新订阅的过程中会短暂重启，所以建议设置在不用网的时间段内更新，比如凌晨  
+OpenClash 在更新订阅的过程中会短暂重启，所以建议设置在不用网的时间段内更新，比如凌晨。
+
+注意：开启“绕过中国大陆”后，OpenClash 重启不会影响国内连接。   
 
 设置好后点击“保存配置”，然后点击“添加”按钮，添加一个订阅  
 
@@ -432,18 +446,85 @@ OpenClash 在更新订阅的过程中会短暂重启，所以建议设置在不�
 
 按照图中内容填入订阅信息即可，配置文件名随意填写。  
 
-如果你使用的是 Vless、hy2等节点，建议使用品云的订阅后端，或者自行填写其他支持你的节点格式的第三方订阅后端（包括你自己搭建的后端）。  
+![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/11-no.png)  
+
+如果你使用的是 Vless、hy2 等较新的格式的节点，请自行测试哪些后端支持此类节点，或者自行填写其他支持你的节点格式的第三方订阅后端（包括你自己搭建的后端）。  
 
 个人经验：OpenClash 下拉列表里的几个订阅转换服务，偶尔会出现掉链子的情况，请根据自己的实际网络情况进行测试和选择。  
 
-本项项目目前提供两个订阅转换模板，内容相同。
+***
+注意，订阅转换模板选择“自定义模板”，然后在下方填入本项目的自定义模板地址。
 
-| 文件名 | 说明 | 是否需要订阅后端可直连 Github |
-|:-:|:-:|:-:|
-| Custom_Clash.ini | 常规订阅转换模板 | ✅ |
-| Custom_Clash_Mainland.ini | 反代订阅转换模板 | ❌ |  
+本项项目目前提供多个订阅转换模板，请根据自身需求，自行选择需要的订阅模板。  
 
-注意订阅转换模板选择“自定义模板”然后在下方填入本项目的自定义模板地址：  
+各模板的功能和特性如下：  
+    
+|文件名|Custom_Clash.ini|Custom_Clash_Mainland.ini|Custom_Clash_Lite.ini|Custom_Clash_GFW.ini|Custom_Clash_Full.ini| 
+|:-:|:-:|:-:|:-:|:-:|:-:|
+|说明|全分组模板⭐|反代规则模板|轻量化规则模板|gfwlist 规则模板|Full 规则模板|
+|无 DNS 泄露|✅|✅|✅|✅|✅|
+|能否通过 DNS 泄露测试|✅|✅|✅|❌|✅|
+|基本国内外分流|✅|✅|✅|❌|✅|
+|gfwlist代理|✅|✅|✅|✅|✅|
+|流媒体分流|✅|✅|❌|❌|✅|
+|AI分流|✅|✅|❌|❌|✅|
+|海外网站处理方式|代理|代理|代理|直连|代理|
+|后端必须直连 Github|是|否|是|是|是|
+|适用后端|远程|本地|远程|远程|远程|
+***
+我应该选择使用哪个模板？  
+* Custom_Clash.ini
+```
+本项目的标准订阅转换模板，适配所有需求，推荐使用。  
+无DNS泄露，可通过泄露检测网站的测试。  
+使用本项目推荐机场请直接使用该模板。  
+```
+```
+https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/Custom_Clash.ini
+```
+***
+* Custom_Clash_Mainland.ini  
+```
+针对国内自建后端用户无法访问 Github 的情况提供的反代订阅模板，由 Custom_Clash.ini 的内容经添加反代地址后自动生成，仅供本地自建后端用户使用。  
+无DNS泄露，可通过泄露检测网站的测试。  
+```
+```
+https://gh-proxy.com/https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/refs/heads/main/cfg/Custom_Clash_Mainland.ini
+```
+***
+* Custom_Clash_Lite.ini  
+```
+只具备基本的国内外分流功能，无DNS泄露，适合不需要流媒体解锁/AI分流等特殊分流功能，节点延迟较低且流量充裕的用户。  
+无DNS泄露，可通过泄露检测网站的测试。  
+```
+```
+https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/Custom_Clash_Lite.ini
+```
+***
+* Custom_Clash_GFW.ini  
+```
+无任何分流功能，仅代理 GFWList 网站和 Telegram 相关 IP，其余连接全部直连。适合流量较少或节点较慢的垃圾机场用户。  
+无DNS泄露，但无法通过泄露检测网站的测试。  
+```
+```
+https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/Custom_Clash_GFW.ini
+```
+***
+* Custom_Clash_Full.ini  
+```
+重度分流规则模板，任何人都可以向该规则内添加你认为可以用的到的规则或节点分组，可以通过 PR/issue/Telegram群组 向维护者提出增加规则的请求。
+该规则模板仅追求规则覆盖面，不做任何性能上的考量。  
+无DNS泄露，可通过泄露检测网站的测试。  
+```
+```
+https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/Custom_Clash_Full.ini
+```
+
+***
+
+还是看不懂该选哪个怎么办？请直接使用标准订阅转换模板 Custom_Clash.ini
+
+注意，订阅转换模板选择“自定义模板”然后在下方填入本项目的自定义模板地址：  
 
 如果你使用的是 OpenClash 列表中/第三方/自己在海外 VPS 上搭建的订阅转换服务，订阅后端可以直连问 Github，请使用以下模板链接：  
 
@@ -451,7 +532,7 @@ OpenClash 在更新订阅的过程中会短暂重启，所以建议设置在不�
 https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/Custom_Clash.ini
 ```
 
-如果你使用的是在国内服务器/自己家路由器等使用大陆网络的设备上搭建的订阅转换后端，无法直连 GitHub 请使用以下反代后的模板链接：  
+如果你使用的是在国内和本地设备上搭建的订阅转换后端，无法直连 GitHub，请使用以下反代后的模板链接：  
 
 ```
 https://gh-proxy.com/https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/refs/heads/main/cfg/Custom_Clash_Mainland.ini
@@ -459,15 +540,14 @@ https://gh-proxy.com/https://raw.githubusercontent.com/Aethersailor/Custom_OpenC
 
 **注意！必须使用本项目的订阅转换模板才能实现免套娃无 DNS 泄露！**  
 
-如果 OpenClash 自带的订阅转换服务全部不可用，你可以使用本项目提供的订阅转换服务地址：  
+如果在你的网络环境下， OpenClash 自带的订阅转换服务全部不可用，你可以使用本项目提供的订阅转换服务地址：  
 
 ```
 https://api.asailor.org/sub
 ```   
+本项目的订阅转换后端服务支持 vless/hy2 等较新的节点类型  
 
 填写进`“订阅转换服务地址”`中即可生效  
-
-![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/11-no.png)  
 
 最后点击下方的`“保存配置”`返回到配置订阅页面，此时整个设置工作已完成  
 
@@ -528,13 +608,18 @@ https://ipleak.net/
 
 注意：泄露检测以 https://ipleak.net/ 和 https://browserleaks.com/dns 的检测结果为准  
 
-某些 DNS 泄漏检测网站（例如 https://www.browserscan.net/zh/dns-leak）的检测服务器使用了某些 DDNS 机构的域名，为了确保 DDNS 服务不受影响，DDNS 类域名在本项目的规则中是强制直连的也就是使用国内服务器进行解析，因此无法通过此类检测网站的测试，属于正常现象，忽略即可。  
+某些 DNS 泄漏检测网站（例如 https://www.browserscan.net/zh/dns-leak ） 的检测服务器使用了某些 DDNS 机构的域名，为了确保 DDNS 服务不受影响，DDNS 类域名在本项目的规则中是强制直连的也就是使用国内服务器进行解析，因此无法通过此类检测网站的测试，属于正常现象，忽略即可。  
 
 * ### 检查 IPv6 分流情况（仅限使用了支持 IPv6 出站的节点）  
+
+**请使用 `Edge/Chrome` 或者其他 `Chromium 内核浏`览器，在`关闭`了浏览器的`安全 DNS 功能`的情况下，进行 IPv6 测试。  
+
+请勿使用 Firefox 进行测试。**  
 
 访问 IPv6 test：https://ipv6-test.com/  
 
 网页中的“Address”项目应当显示当前节点的 IPv4 和 IPv6 地址，证明节点的 IPv4 和 IPv6 出站均正常工作  
+
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/test66.png)  
 
@@ -548,6 +633,7 @@ https://ipleak.net/
 
 **注意：近期发现 testipv6 的国内镜像站点改用海外 API 获取 IP，因此下图中国内站点有可能会显示海外 IP 地址，如果显示了海外 IP ，请忽略 IP 地址内容，仅关注是否通过测试即可！**  
 
+2025.4.12 更新： 国内 IPv6 test 镜像站似乎有问题，如果测试无法通过，可以关闭 OpenClash 然后使用海外测试站点替代国内站点进行测试。  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/ipv61.png)  
 
@@ -556,7 +642,7 @@ https://ipleak.net/
 
 国外站点：http://test-ipv6.com/  
 
-访问国外镜像站点时，检测页面上应当出现你的机场节点的 IPv4 和 IPv6 地址以及节点服务器的网络运营商名称（比如 Akari Networks 之类的境外网络运营商），并且以10/10的评分通过测试  
+开启 OpenClash 的情况下，访问国外镜像站点时，检测页面上应当出现你的机场节点的 IPv4 和 IPv6 地址以及节点服务器的网络运营商名称（比如 Akari Networks 之类的境外网络运营商），并且以10/10的评分通过测试  
 
 注意，由于上游分流规则的变化，国外镜像站点有可能检测到的仍然是国内的 IPv6 地址，忽略这种情况即可，以“IPv6 test”网站的检测结果为准  
 
