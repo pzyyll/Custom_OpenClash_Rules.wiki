@@ -540,14 +540,15 @@ https://gh-proxy.com/https://raw.githubusercontent.com/Aethersailor/Custom_OpenC
 
 **注意！必须使用本项目的订阅转换模板才能实现免套娃无 DNS 泄露！**  
 
-如果在你的网络环境下， OpenClash 自带的订阅转换服务全部不可用，你可以使用本项目提供的订阅转换服务地址：  
+如果在你的网络环境下， OpenClash 自带的订阅转换服务全部不可用，你可以使用本项目提供的订阅转换服务  
+![Website](https://img.shields.io/website?url=https%3A%2F%2Fapi.asailor.org%2Fversion&up_message=%E5%9C%A8%E7%BA%BF&down_message=%E7%A6%BB%E7%BA%BF&style=for-the-badge&label=%E5%90%8E%E7%AB%AF%E6%9C%8D%E5%8A%A1%E5%BD%93%E5%89%8D%E7%8A%B6%E6%80%81)  
+
+复制以下地址，填写进`“订阅转换服务地址”`中即可生效：  
 
 ```
 https://api.asailor.org/sub
 ```   
 本项目的订阅转换后端服务支持 vless/hy2 等较新的节点类型  
-
-填写进`“订阅转换服务地址”`中即可生效  
 
 最后点击下方的`“保存配置”`返回到配置订阅页面，此时整个设置工作已完成  
 
