@@ -585,6 +585,8 @@ https://api.asailor.org/sub
 
 在 OpenClash 的运行状态页面中，点击 Dashboard 控制面板按钮启动控制面板，并观察 dashboard 中的策略组是否和截图中的本项目模板大体一致（因为截图未更新，会有一定不同） 
 
+如果区别很大，说明你使用的后端未能正确拉取远程模板。此问题多见于自建后端，请自行解决网络问题确保后端可以访问远程模板。  
+
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/db1.png)  
 
 在控制面版中可以按照个人喜好以及机场节点的情况更改对应分流策略的节点  
