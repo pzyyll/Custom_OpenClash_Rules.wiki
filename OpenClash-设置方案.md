@@ -350,25 +350,27 @@ PS：本项目维护者日常使用的是 dev 版本的 OpenClash 和 Meta 内�
 
 ### 3.1. DNS 设置  
 
-首先，启用`“自定义上游 DNS 服务器”`，并禁用下方的 `Fallback` 和 `Default-NameServer` 下的所有服务器。  
+首先，启用`“自定义上游 DNS 服务器”`，并禁用下方的 `NameServer` 和 `Fallback` 下的所有服务器。  
 
 然后根据以下三种情况，选择你对应的使用环境进行设置：  
 
 * `主路由拨号 + 使用运营商 DNS`  
 
-启用`“追加上游 DNS”`，并禁用下方 `NameServer`、`Fallback` 和 `Default-NameServer` 三个服务器分组的所有服务器。  
+启用`“追加上游 DNS”`，并禁用下方 `NameServer`、`Fallback` 两个个服务器分组的所有服务器。  
 
 `“追加上游 DNS”`会将你的 WAN 口取得的 IPv4 DNS、IPv6 DNS 以及 PPPoE 网关均追加为 NameServer，省去了自己手动配置的麻烦。  
 
-* 使用 `SmartDNS` 之类的 DNS 插件（不区分主路由/旁路由）  
+* 使用 `SmartDNS` 之类的 DNS 插件或其他公共 DNS 服务器（不区分主路由/旁路由）  
 
-禁用`“追加上游 DNS”`，启用 `NameServer` 中第一个服务器，并将地址修改为`SmartDNS`的`地址`，以及`端口`（例如 127.0.0.1:6053）。同时，禁用 `Fallback` 和 `Default-NameServer` 下的所有服务器。  
+禁用`“追加上游 DNS”`，启用 `NameServer` 中第一个服务器，并将地址修改为`SmartDNS`的`地址`，以及`端口`（例如 127.0.0.1:6053）。同时，禁用 `Fallback` 下的所有服务器。  
 
 SmartDNS 自身的设置中，务必关闭 DNS 劫持，且只需要保留第一服务器组，并且只能添加国内 DNS。  
 
+若要使用其他公共 DNS 服务器，在 `NameServer` 中填入对应的服务器信息并启用即可。  
+
 * “旁路由”用户  
   
-禁用`“追加上游 DNS”`，在 `NameServer` 中保留第一个服务器，并将地址修改为你的运营商 DNS 地址。同时，禁用 `Fallback` 和 `Default-NameServer` 下的所有服务器。  
+禁用`“追加上游 DNS”`，在 `NameServer` 中保留第一个服务器，并将地址修改为你的运营商 DNS 地址或其他你要使用的 DNS。同时，禁用 `Fallback` 下的所有服务器。  
 
 若使用了 SmartDNS，参考上一条 SmartDNS 的设置。  
 
@@ -394,9 +396,6 @@ SmartDNS 自身的设置中，务必关闭 DNS 劫持，且只需要保留第一
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/dns1.png)  
 
 ![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/dns2.png)  
-
-![](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/doc/openclash/pics/dns3.png)  
-
 
 ### 3.2. Meta 设置  
 
