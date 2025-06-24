@@ -460,18 +460,16 @@ OpenClash 在更新订阅的过程中会短暂重启，所以建议设置在不�
 
 各模板的功能和特性如下：  
     
-|规则名|Custom_Clash|Custom_Clash_Mainland|Custom_Clash_Lite|Custom_Clash_GFW|Custom_Clash_Full| 
-|:-:|:-:|:-:|:-:|:-:|:-:|
-|说明|全分组模板⭐|反代规则模板|轻量化规则模板|gfwlist 规则模板|Full 规则模板|
-|无 DNS 泄露|✅|✅|✅|✅|✅|
-|能否通过 DNS 泄露测试|✅|✅|✅|❌|✅|
-|基本国内外分流|✅|✅|✅|❌|✅|
-|gfwlist代理|✅|✅|✅|✅|✅|
-|流媒体分流|✅|✅|❌|❌|✅|
-|AI分流|✅|✅|❌|❌|✅|
-|海外网站处理方式|代理|代理|代理|直连|代理|
-|后端必须直连 Github|是|否|是|是|是|
-|适用后端|远程|本地|远程|远程|远程|
+|规则名|Custom_Clash|Custom_Clash_Lite|Custom_Clash_GFW|Custom_Clash_Full| 
+|:-:|:-:|:-:|:-:|:-:|
+|说明|全分组模板⭐|轻量化规则模板|gfwlist 规则模板|Full 规则模板|
+|无 DNS 泄露|✅|✅|✅|✅|
+|能否通过 DNS 泄露测试|✅|✅|❌|✅|
+|基本国内外分流|✅|✅|❌|✅|
+|gfwlist代理|✅|✅|✅|✅|
+|流媒体分流|✅|❌|❌|✅|
+|AI分流|✅|❌|❌|✅|
+|海外网站处理方式|代理|代理|直连|代理|
 ***
 我应该选择使用哪个模板？  
 * Custom_Clash.ini
@@ -481,27 +479,17 @@ OpenClash 在更新订阅的过程中会短暂重启，所以建议设置在不�
 使用本项目推荐机场建议直接使用该模板，复刻维护者的使用体验。  
 ```
 ```
-https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/Custom_Clash.ini
+https://testingcf.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/cfg/Custom_Clash.ini
 ```
 ***
-* Custom_Clash_Mainland.ini  
-```
-针对国内自建后端用户无法访问 Github 的情况提供的反代订阅模板，由 Custom_Clash.ini 的内容经添加反代地址后自动生成
-仅供本地自建后端用户使用，使用第三方后端请勿使用该模板。  
-无DNS泄露，可通过泄露检测网站的测试。  
-```
-非自建后端不要使用这个模板！
-```
-https://testingcf.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@refs/heads/main/cfg/Custom_Clash_Mainland.ini
-```
-***
+
 * Custom_Clash_Lite.ini  
 ```
 只具备基本的国内外分流功能，无DNS泄露，适合不需要流媒体解锁/AI分流等特殊分流功能，节点延迟较低且流量充裕的用户。  
 无DNS泄露，可通过泄露检测网站的测试。  
 ```
 ```
-https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/Custom_Clash_Lite.ini
+https://testingcf.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/cfg/Custom_Clash_Lite.ini
 ```
 ***
 * Custom_Clash_GFW.ini  
@@ -510,7 +498,7 @@ https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/C
 无DNS泄露，但无法通过泄露检测网站的测试。  
 ```
 ```
-https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/Custom_Clash_GFW.ini
+https://testingcf.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/cfg/Custom_Clash_GFW.ini
 ```
 ***
 * Custom_Clash_Full.ini  
@@ -520,25 +508,17 @@ https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/C
 无DNS泄露，可通过泄露检测网站的测试。  
 ```
 ```
-https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/Custom_Clash_Full.ini
+https://testingcf.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/cfg/Custom_Clash_Full.ini
 ```
 
 ***
 
 还是看不懂该选哪个怎么办？请直接使用标准订阅转换模板 Custom_Clash.ini
 
-注意，订阅转换模板选择“自定义模板”然后在下方填入本项目的自定义模板地址：  
-
-如果你使用的是 OpenClash 列表中/第三方/自己在海外 VPS 上搭建的订阅转换服务，订阅后端可以直连问 Github，请使用以下模板链接：  
+订阅转换模板选择“自定义模板”然后在下方填入本项目的自定义模板地址：  
 
 ```
 https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/cfg/Custom_Clash.ini
-```
-
-如果你使用的是在国内和本地设备上搭建的订阅转换后端，无法直连 GitHub，请使用以下反代后的模板链接：  
-
-```
-https://testingcf.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@refs/heads/main/cfg/Custom_Clash_Mainland.ini
 ```
 
 **注意！必须使用本项目的订阅转换模板才能实现免套娃无 DNS 泄露！**  
@@ -552,6 +532,8 @@ https://testingcf.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@refs/heads
 ```
 https://api.asailor.org/sub
 ```   
+
+**使用本项目的订阅后端，“自定义模板”地址中无需再填写冗长的模板文件的远程地址，仅需填写文件名如 `Custom_Clash.ini` ，即可调用对应的模板文件。  **
 
 本项目的订阅转换后端服务支持 vless/hy2 等较新的节点类型。**用爱发电，且用且珍惜。**  
 
