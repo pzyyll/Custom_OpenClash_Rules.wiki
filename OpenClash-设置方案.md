@@ -487,7 +487,7 @@ https://testingcf.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/cfg/C
 * Custom_Clash_Lite.ini  
 ```
 只具备基本的国内外分流功能，无DNS泄露，适合不需要流媒体解锁/AI分流等特殊分流功能，节点延迟较低且流量充裕的用户。  
-无DNS泄露，可通过泄露检测网站的测试。  
+无 DNS 泄露，可通过泄露检测网站的测试。  
 ```
 ```
 https://testingcf.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/cfg/Custom_Clash_Lite.ini
@@ -496,7 +496,7 @@ https://testingcf.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/cfg/C
 * Custom_Clash_GFW.ini  
 ```
 无任何分流功能，仅代理 GFWList 网站和 Telegram 相关 IP，其余连接全部直连。适合流量较少或节点较慢的垃圾机场用户。  
-无DNS泄露，但无法通过泄露检测网站的测试。  
+无 DNS 泄露，但无法通过泄露检测网站的测试。  
 ```
 ```
 https://testingcf.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/cfg/Custom_Clash_GFW.ini
@@ -504,9 +504,9 @@ https://testingcf.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/cfg/C
 ***
 * Custom_Clash_Full.ini  
 ```
-重度分流规则模板，任何人都可以向该规则内添加你认为可以用的到的规则或节点分组，可以通过 PR/issue/Telegram群组 向维护者提出增加规则的请求。
+重度分流规则模板，任何人都可以向该规则内添加你认为可以用的到的规则或节点分组，可以通过 PR/issue/Telegram 群组 向维护者提出增加规则的请求。
 该规则模板仅追求规则覆盖面，不做任何性能上的考量。  
-无DNS泄露，可通过泄露检测网站的测试。  
+无 DNS 泄露，可通过泄露检测网站的测试。  
 ```
 ```
 https://testingcf.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/cfg/Custom_Clash_Full.ini
